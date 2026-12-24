@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>똑살마루 통합 스튜디오 v1.1</title>
+  <title>똑살마루 통합 스튜디오 v1.2</title>
   <style>
     :root {
       --bg: #0f172a; --card: #1e293b; --border: #334155;
@@ -51,7 +51,7 @@
     .btn-green { background: var(--accent); color: #052e16; }
     .btn-warn { background: var(--warn); color: #1f2937; }
     .btn-purple { background: var(--purple); color: #fff; }
-    .btn-sm { padding: 6px 10px; font-size: 0.78rem; margin-top: 0; }
+    .btn-sm { padding: 6px 10px; font-size: 0.78rem; margin-top: 0; white-space: nowrap; }
     .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
     .status-bar {
       padding: 10px 14px; border-radius: 8px; background: #0b1220; border-left: 4px solid var(--primary);
@@ -97,18 +97,17 @@
 </head>
 <body>
   <header>
-    <h1>🏠 똑살마루 통합 스튜디오 <span>v1.1 (호점별 키 분리 · 빙/플로우 연동)</span></h1>
+    <h1>🏠 똑살마루 통합 스튜디오 <span id="verTag">v1.2 (최신연도 자동반영 · 자동재시도)</span></h1>
     <button class="btn btn-sm btn-outline" onclick="toggleSettings()">⚙️ 1~6호점 API 키 설정</button>
   </header>
 
   <div class="container">
-    <!-- API 설정 패널 (1~6호점별 분리 저장) -->
     <div id="settingsPanel" class="card" style="display:none;">
       <h3 style="margin-top:0;">🔑 호점별 API 키 설정 (빈칸이면 1호점 키를 자동 사용합니다)</h3>
       <div id="keyRowsContainer"></div>
       <button class="btn btn-green" onclick="saveKeys()">💾 전체 호점 키 저장하기</button>
       <p style="font-size:0.8rem; color:var(--muted); margin-bottom:0;">
-        * 각 호점 브라우저(D:\똑살마루\브라우저\X호점)에 맞게 해당 호점 키만 넣으시거나, 1~6호점 키를 모두 넣어두고 호점을 바꿔가며 쓰실 수 있습니다.
+        * API 키는 현재 기기 브라우저 내부에만 안전하게 저장됩니다.
       </p>
     </div>
 
@@ -126,7 +125,7 @@
       <div class="card">
         <div class="row">
           <div><label>호점 선택</label><select id="t1Branch"></select></div>
-          <div><label>키워드 / 계절 / 뉴스 힌트 (선택)</label><input type="text" id="t1Hint" placeholder="예: 5월 지원금, 자취 필수템, 일본 뉴스" /></div>
+          <div><label>키워드 / 계절 / 뉴스 힌트 (선택)</label><input type="text" id="t1Hint" placeholder="예: 정부지원금, 자취 필수템, 일본 뉴스" /></div>
         </div>
         <button class="btn" id="btnGenTopics" onclick="generateTopics()">✨ 호점 맞춤 주제 10개 생성</button>
       </div>
@@ -264,6 +263,14 @@ const BRANCHES = {
 let lastGeneratedData = null;
 let processedImages = [];
 
+function getTodayInfo() {
+  const now = new Date();
+  return {
+    year: now.getFullYear(),
+    full: `${now.getFullYear()}년 ${now.getMonth() + 1}월 ${now.getDate()}일`
+  };
+}
+
 window.onload = () => {
   const bKeys = Object.keys(BRANCHES);
   ["t1Branch", "t2Branch", "t4Branch"].forEach(id => {
@@ -275,7 +282,6 @@ window.onload = () => {
     });
   });
 
-  // 호점별 키 입력칸 생성 + 구버전(v1.0) 키 자동 마이그레이션
   const savedKeys = JSON.parse(localStorage.getItem("ttok_branch_keys") || "{}");
   if (!savedKeys["1호점"] && localStorage.getItem("ttok_gemini")) {
     savedKeys["1호점"] = { gemini: localStorage.getItem("ttok_gemini"), pixabay: localStorage.getItem("ttok_pixabay") || "", pexels: "" };
@@ -306,7 +312,6 @@ function getApiKey(branchKey, type) {
   const saved = JSON.parse(localStorage.getItem("ttok_branch_keys") || "{}");
   if (saved[branchKey] && saved[branchKey][type]) return saved[branchKey][type].trim();
   if (saved["1호점"] && saved["1호점"][type]) return saved["1호점"][type].trim();
-  // 어느 호점이든 있는 첫 번째 키 반환
   for (const k of Object.keys(BRANCHES)) {
     if (saved[k] && saved[k][type]) return saved[k][type].trim();
   }
@@ -350,50 +355,87 @@ async function callGemini(branchKey, prompt) {
   const key = getApiKey(branchKey, "gemini");
   if (!key) { alert("Gemini API 키를 먼저 설정해 주세요!"); toggleSettings(); throw new Error("No API Key"); }
   const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${key}`;
-  const res = await fetch(url, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      contents: [{ parts: [{ text: prompt }] }],
-      generationConfig: { responseMimeType: "application/json", temperature: 0.7 }
-    })
-  });
-  if (!res.ok) throw new Error("Gemini API 오류: " + await res.text());
-  const data = await res.json();
-  let txt = data.candidates[0].content.parts[0].text.replace(/^```json\s*/i, "").replace(/```$/i, "").trim();
-  return JSON.parse(txt);
+
+  for (let attempt = 1; attempt <= 3; attempt++) {
+    const res = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        contents: [{ parts: [{ text: prompt }] }],
+        generationConfig: { responseMimeType: "application/json", temperature: 0.7 }
+      })
+    });
+
+    if (res.ok) {
+      const data = await res.json();
+      let txt = data.candidates[0].content.parts[0].text.replace(/^```json\s*/i, "").replace(/```$/i, "").trim();
+      return JSON.parse(txt);
+    }
+
+    if ((res.status === 503 || res.status === 429) && attempt < 3) {
+      showStatus(`⏳ 구글 서버 혼잡으로 3초 후 자동 재시도 중... (${attempt}/3)`, "warn");
+      await new Promise(r => setTimeout(r, 3000));
+      continue;
+    }
+    throw new Error("Gemini API 오류: " + await res.text());
+  }
 }
 
 async function generateTopics() {
   const bKey = document.getElementById("t1Branch").value;
   const hint = document.getElementById("t1Hint").value.trim();
   const b = BRANCHES[bKey];
+  const today = getTodayInfo();
   const btn = document.getElementById("btnGenTopics");
   btn.disabled = true;
-  showStatus(`⏳ ${b.name} 전용 키로 주제 10개 생성 중...`);
+  showStatus(`⏳ ${b.name} (${today.year}년 기준) 주제 10개 생성 중...`);
 
   try {
     const prompt = `
+오늘 날짜는 ${today.full} (${today.year}년)이다.
 너는 '${b.name}'의 콘텐츠 기획자다.
 성격: ${b.tone}
 카테고리 목록: ${b.cats}
 추가 힌트: ${hint || "최근 검색량이 높고 수익화에 유리한 주제"}
-위 성격과 카테고리에 맞는 주제 10개를 추천하라. 반드시 JSON으로만 응답:
+
+[중요 규칙]
+- 반드시 현재 시점인 **${today.year}년 최신 기준** 또는 연도 표기 없는 상시형 주제로 작성하라.
+- 2024년, 2025년 등 과거 연도는 절대 제목에 넣지 마라!
+
+위 성격과 카테고리에 맞는 클릭률 높은 블로그/쇼츠 주제 10개를 추천하라. 반드시 JSON으로만 응답:
 { "topics": [ {"title": "제목", "category": "영문슬러그 1개", "hook": "핵심 포인트 한 줄"} ] }`;
+
     const res = await callGemini(bKey, prompt);
     const box = document.getElementById("topicsResult");
     box.innerHTML = "";
     (res.topics || []).forEach((t, i) => {
       const div = document.createElement("div");
       div.className = "topic-item";
-      div.innerHTML = `
-        <div><strong>${i+1}. ${t.title}</strong> <span class="badge">${t.category}</span>
-        <div style="font-size:0.82rem; color:var(--muted); margin-top:4px;">${t.hook}</div></div>
-        <button class="btn btn-sm btn-green" onclick='pickTopic("${bKey}", ${JSON.stringify(t.title)}, ${JSON.stringify(t.hook)})'>이걸로 글쓰기 →</button>
-      `;
+
+      const infoDiv = document.createElement("div");
+      const titleEl = document.createElement("strong");
+      titleEl.textContent = `${i + 1}. ${t.title} `;
+      const badgeEl = document.createElement("span");
+      badgeEl.className = "badge";
+      badgeEl.textContent = t.category;
+      const hookEl = document.createElement("div");
+      hookEl.style.cssText = "font-size:0.82rem; color:var(--muted); margin-top:4px;";
+      hookEl.textContent = t.hook;
+
+      infoDiv.appendChild(titleEl);
+      infoDiv.appendChild(badgeEl);
+      infoDiv.appendChild(hookEl);
+
+      const pickBtn = document.createElement("button");
+      pickBtn.className = "btn btn-sm btn-green";
+      pickBtn.textContent = "이걸로 글쓰기 →";
+      pickBtn.addEventListener("click", () => pickTopic(bKey, t.title, t.hook));
+
+      div.appendChild(infoDiv);
+      div.appendChild(pickBtn);
       box.appendChild(div);
     });
-    showStatus("✅ 주제 10개 생성 완료!");
+    showStatus("✅ 주제 10개 생성 완료! 마음에 드는 주제의 [이걸로 글쓰기 →]를 누르세요.");
   } catch (e) { showStatus("❌ 오류: " + e.message, "error"); }
   finally { btn.disabled = false; }
 }
@@ -403,7 +445,8 @@ function pickTopic(branchKey, title, hook) {
   document.getElementById("t2Topic").value = title;
   document.getElementById("t2Memo").value = hook;
   switchTab("tab2", document.querySelectorAll(".tab-btn")[1]);
-  showStatus("📝 주제가 입력되었습니다. 링크/메모 확인 후 생성하세요!");
+  showStatus("📝 주제가 입력되었습니다. 링크/메모 확인 후 아래 초록색 생성 버튼을 누르세요!");
+  window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
 async function generateAllContent() {
@@ -415,9 +458,10 @@ async function generateAllContent() {
   if (!topic) return alert("주제나 상품명을 입력해 주세요!");
 
   const b = BRANCHES[bKey];
+  const today = getTodayInfo();
   const btn = document.getElementById("btnGenAll");
   btn.disabled = true;
-  showStatus(`⏳ ${b.name} 전용 키로 글·대본·영문프롬프트 생성 중 (약 20초)...`);
+  showStatus(`⏳ ${b.name} (${today.year}년 기준) 글·대본·영문프롬프트 생성 중 (약 20초)...`);
 
   let modeGuide = "";
   if (mode === "shopping") modeGuide = "제휴마케팅/렌탈/공동구매 구매 전환이 목적. 가격 대비 장점, 비교 포인트, 후킹을 강렬하게 작성.";
@@ -425,6 +469,7 @@ async function generateAllContent() {
 
   try {
     const prompt = `
+오늘 날짜는 ${today.full} (${today.year}년)이다. 반드시 ${today.year}년 최신 기준으로 작성하고, 2024년·2025년 등 과거 연도는 절대 쓰지 마라! (정부지원금이나 제도의 세부 금액/기한이 확실치 않으면 "최신 공고 확인 필수"로 안전하게 안내할 것)
 너는 '${b.name}'의 수석 에디터다.
 브랜드 말투: ${b.tone}
 사용 가능 카테고리 슬러그: ${b.cats}
@@ -459,7 +504,9 @@ async function generateAllContent() {
     lastGeneratedData = { branch: bKey, topic, link, createdAt: new Date().toISOString(), ...res };
 
     document.getElementById("resCategory").textContent = res.category_slug || "미지정";
-    document.getElementById("resSeoMeta").innerHTML = `<b>제목:</b> ${res.seo_title}<br><b>메타설명:</b> ${res.meta_description}<br><b>태그:</b> ${res.tags}`;
+    document.getElementById("resSeoMeta").innerHTML = "";
+    const metaDiv = document.getElementById("resSeoMeta");
+    metaDiv.innerHTML = `<b>제목:</b> ${res.seo_title}<br><b>메타설명:</b> ${res.meta_description}<br><b>태그:</b> ${res.tags}`;
 
     const sections = [
       ["1. 워드프레스 메인 SEO 글", res.wordpress_seo],
@@ -484,17 +531,18 @@ async function generateAllContent() {
       container.appendChild(div);
     });
 
-    // 8번 박스: AI 이미지/영상 원클릭 실행 카드
     const mediaDiv = document.createElement("div");
     mediaDiv.className = "result-box";
     mediaDiv.innerHTML = `
       <div class="result-head">
         <h3>8. 무료 AI 이미지·영상·음악 원클릭 발사 (원하는 AI 선택)</h3>
-        <button class="btn btn-sm btn-warn" onclick="quickSearchStock('${(res.stock_keywords_en || '').replace(/'/g, '')}')">🔍 픽사베이 바로검색</button>
+        <button class="btn btn-sm btn-warn" id="btnQuickStock">🔍 픽사베이 바로검색</button>
       </div>
       <div style="font-size:0.85rem; color:var(--muted); margin-bottom:8px;">추천 무료사진 검색어: <b>${res.stock_keywords_en || ""}</b> (버튼을 누르면 영문 프롬프트가 자동 복사되면서 선택한 AI 창이 열립니다. Ctrl+V만 누르세요!)</div>
       <div id="promptCards"></div>
     `;
+    mediaDiv.querySelector("#btnQuickStock").addEventListener("click", () => quickSearchStock(res.stock_keywords_en || ""));
+
     const pContainer = mediaDiv.querySelector("#promptCards");
     (res.media_prompts || []).forEach((item, idx) => {
       const pCard = document.createElement("div");
@@ -548,7 +596,9 @@ function downloadResult(type) {
   const safeName = (lastGeneratedData.topic || "ttoksal").replace(/[\\/:*?"<>|]/g, "").slice(0, 25);
   let content = "", mime = "text/plain", ext = "txt";
   if (type === "json") { content = JSON.stringify(lastGeneratedData, null, 2); mime = "application/json"; ext = "json"; }
-  else { content = JSON.stringify(lastGeneratedData, null, 2); }
+  else {
+    content = Object.entries(lastGeneratedData).map(([k, v]) => `=== [${k}] ===\n${typeof v === 'object' ? JSON.stringify(v, null, 2) : v}\n`).join("\n");
+  }
   const blob = new Blob([content], { type: `${mime};charset=utf-8` });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
