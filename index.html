@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>똑살마루 통합 스튜디오 v1.0</title>
+  <title>똑살마루 통합 스튜디오 v1.1</title>
   <style>
     :root {
       --bg: #0f172a; --card: #1e293b; --border: #334155;
       --text: #f1f5f9; --muted: #94a3b8; --primary: #3b82f6;
-      --accent: #10b981; --warn: #f59e0b; --danger: #ef4444;
+      --accent: #10b981; --warn: #f59e0b; --danger: #ef4444; --purple: #8b5cf6;
     }
     * { box-sizing: border-box; }
     body {
@@ -19,39 +19,39 @@
       background: #111827; border-bottom: 1px solid var(--border);
       padding: 14px 20px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
     }
-    header h1 { margin: 0; font-size: 1.2rem; color: #fff; }
+    header h1 { margin: 0; font-size: 1.15rem; color: #fff; }
     header h1 span { color: var(--accent); font-size: 0.85rem; margin-left: 6px; }
-    .container { max-width: 1100px; margin: 0 auto; padding: 16px; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 16px; }
     .card {
       background: var(--card); border: 1px solid var(--border);
       border-radius: 12px; padding: 16px; margin-bottom: 16px;
     }
     .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
     .tab-btn {
-      flex: 1; min-width: 120px; padding: 12px; border: 1px solid var(--border);
+      flex: 1; min-width: 120px; padding: 11px; border: 1px solid var(--border);
       background: var(--card); color: var(--muted); border-radius: 10px;
-      font-weight: 700; cursor: pointer; font-size: 0.95rem; transition: 0.2s;
+      font-weight: 700; cursor: pointer; font-size: 0.92rem; transition: 0.2s;
     }
     .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
     .tab-content { display: none; }
     .tab-content.active { display: block; }
-    label { display: block; font-size: 0.85rem; color: var(--muted); margin: 10px 0 4px; font-weight: 600; }
+    label { display: block; font-size: 0.83rem; color: var(--muted); margin: 10px 0 4px; font-weight: 600; }
     input, select, textarea {
       width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border);
-      background: #0f172a; color: #fff; font-size: 0.95rem; font-family: inherit;
+      background: #0f172a; color: #fff; font-size: 0.93rem; font-family: inherit;
     }
-    textarea { resize: vertical; min-height: 90px; }
-    .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
     .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      padding: 11px 18px; border: none; border-radius: 8px; font-weight: 700;
-      cursor: pointer; font-size: 0.95rem; color: #fff; background: var(--primary); margin-top: 10px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      padding: 10px 16px; border: none; border-radius: 8px; font-weight: 700;
+      cursor: pointer; font-size: 0.9rem; color: #fff; background: var(--primary); margin-top: 10px; text-decoration: none;
     }
     .btn:hover { opacity: 0.9; }
     .btn:disabled { opacity: 0.5; cursor: not-allowed; }
     .btn-green { background: var(--accent); color: #052e16; }
     .btn-warn { background: var(--warn); color: #1f2937; }
-    .btn-sm { padding: 6px 12px; font-size: 0.8rem; margin-top: 0; }
+    .btn-purple { background: var(--purple); color: #fff; }
+    .btn-sm { padding: 6px 10px; font-size: 0.78rem; margin-top: 0; }
     .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
     .status-bar {
       padding: 10px 14px; border-radius: 8px; background: #0b1220; border-left: 4px solid var(--primary);
@@ -72,105 +72,88 @@
     .result-box pre {
       white-space: pre-wrap; word-break: break-word; margin: 0; font-family: inherit; font-size: 0.9rem; color: #e2e8f0;
     }
+    .prompt-card {
+      background: #162032; border: 1px solid #3b82f655; border-radius: 8px; padding: 12px; margin-top: 10px;
+    }
+    .prompt-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
     .img-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; margin-top: 14px; }
     .img-card {
       background: #0f172a; border: 1px solid var(--border); border-radius: 8px; padding: 8px; text-align: center;
     }
     .img-card img { width: 100%; height: 140px; object-fit: cover; border-radius: 6px; }
     .drop-zone {
-      border: 2px dashed var(--primary); border-radius: 12px; padding: 30px; text-align: center;
+      border: 2px dashed var(--primary); border-radius: 12px; padding: 28px; text-align: center;
       background: rgba(59, 130, 246, 0.08); cursor: pointer; margin-top: 10px;
     }
     .badge {
       display: inline-block; padding: 2px 8px; border-radius: 99px; font-size: 0.75rem;
       background: #1d4ed8; color: #fff; margin-left: 6px;
     }
+    .key-row {
+      display: grid; grid-template-columns: 90px 1fr 1fr 1fr; gap: 8px; align-items: center; margin-bottom: 8px;
+    }
+    @media (max-width: 700px) { .key-row { grid-template-columns: 1fr; border-bottom: 1px solid var(--border); padding-bottom: 8px; } }
   </style>
 </head>
 <body>
   <header>
-    <h1>🏠 똑살마루 통합 스튜디오 <span>v1.0 (무설치·PC/모바일 겸용)</span></h1>
-    <button class="btn btn-sm btn-outline" onclick="toggleSettings()">⚙️ API 키 설정</button>
+    <h1>🏠 똑살마루 통합 스튜디오 <span>v1.1 (호점별 키 분리 · 빙/플로우 연동)</span></h1>
+    <button class="btn btn-sm btn-outline" onclick="toggleSettings()">⚙️ 1~6호점 API 키 설정</button>
   </header>
 
   <div class="container">
-    <!-- API 설정 패널 -->
+    <!-- API 설정 패널 (1~6호점별 분리 저장) -->
     <div id="settingsPanel" class="card" style="display:none;">
-      <h3 style="margin-top:0;">🔑 API 키 설정 (현재 브라우저에만 안전하게 저장됨)</h3>
-      <div class="row">
-        <div>
-          <label>Google Gemini API Key (필수 - 무료)</label>
-          <input type="password" id="geminiKey" placeholder="AIzaSy... 입력" />
-        </div>
-        <div>
-          <label>Pixabay API Key (선택 - 무료 이미지 검색용)</label>
-          <input type="password" id="pixabayKey" placeholder="선택사항 (pixabay.com/api/docs 에서 무료발급)" />
-        </div>
-      </div>
-      <button class="btn btn-green" onclick="saveKeys()">💾 키 저장하기</button>
+      <h3 style="margin-top:0;">🔑 호점별 API 키 설정 (빈칸이면 1호점 키를 자동 사용합니다)</h3>
+      <div id="keyRowsContainer"></div>
+      <button class="btn btn-green" onclick="saveKeys()">💾 전체 호점 키 저장하기</button>
       <p style="font-size:0.8rem; color:var(--muted); margin-bottom:0;">
-        * API 키는 깃허브 서버로 전송되지 않고 내 컴퓨터/스마트폰 브라우저 내부에만 저장됩니다.
+        * 각 호점 브라우저(D:\똑살마루\브라우저\X호점)에 맞게 해당 호점 키만 넣으시거나, 1~6호점 키를 모두 넣어두고 호점을 바꿔가며 쓰실 수 있습니다.
       </p>
     </div>
 
-    <!-- 메인 탭 -->
     <div class="tabs">
       <button class="tab-btn active" onclick="switchTab('tab1', this)">1. 주제 10개 뽑기</button>
-      <button class="tab-btn" onclick="switchTab('tab2', this)">2. 글·대본·프롬프트 생성</button>
+      <button class="tab-btn" onclick="switchTab('tab2', this)">2. 글·대본·AI이미지 프롬프트</button>
       <button class="tab-btn" onclick="switchTab('tab3', this)">3. 이미지 WebP 중복제거</button>
-      <button class="tab-btn" onclick="switchTab('tab4', this)">4. 무료 이미지 검색</button>
+      <button class="tab-btn" onclick="switchTab('tab4', this)">4. 무료 이미지 검색 (픽사/픽셀)</button>
     </div>
 
     <div id="statusBar" class="status-bar"></div>
 
-    <!-- 탭 1: 주제 10개 생성 -->
+    <!-- 탭 1 -->
     <div id="tab1" class="tab-content active">
       <div class="card">
         <div class="row">
-          <div>
-            <label>호점 선택</label>
-            <select id="t1Branch"></select>
-          </div>
-          <div>
-            <label>키워드 / 계절 / 뉴스 힌트 (선택)</label>
-            <input type="text" id="t1Hint" placeholder="예: 5월 정부지원금, 자취생 필수템, 일본 편의점 신상 등" />
-          </div>
+          <div><label>호점 선택</label><select id="t1Branch"></select></div>
+          <div><label>키워드 / 계절 / 뉴스 힌트 (선택)</label><input type="text" id="t1Hint" placeholder="예: 5월 지원금, 자취 필수템, 일본 뉴스" /></div>
         </div>
         <button class="btn" id="btnGenTopics" onclick="generateTopics()">✨ 호점 맞춤 주제 10개 생성</button>
       </div>
       <div id="topicsResult"></div>
     </div>
 
-    <!-- 탭 2: 원스톱 콘텐츠 생성 -->
+    <!-- 탭 2 -->
     <div id="tab2" class="tab-content">
       <div class="card">
         <div class="row">
-          <div>
-            <label>호점 선택</label>
-            <select id="t2Branch"></select>
-          </div>
+          <div><label>호점 선택</label><select id="t2Branch"></select></div>
           <div>
             <label>콘텐츠 작성 모드</label>
             <select id="t2Mode">
               <option value="standard">일반 정보/리뷰형 (1~6호점 기본)</option>
               <option value="shopping">6호점 쇼핑쇼츠·제휴·렌탈 전환 집중형</option>
-              <option value="global_news">일본 구글뉴스 / 해외 트렌드 재해석형 (한국어+일본어 대본)</option>
+              <option value="global_news">일본 구글뉴스 / 해외 트렌드 재해석형 (한/일 대본)</option>
             </select>
           </div>
         </div>
         <label>주제 또는 상품명 (필수)</label>
         <input type="text" id="t2Topic" placeholder="주제를 입력하거나 [1. 주제 10개 뽑기]에서 선택하세요" />
         <div class="row">
-          <div>
-            <label>제휴링크 / 랜딩URL (선택)</label>
-            <input type="text" id="t2Link" placeholder="예: https://ttoksal.infostoriz.com/... 또는 https://nagom7.github.io/shop" />
-          </div>
-          <div>
-            <label>핵심 특징 / 가격 / 타겟 메모 (또는 원문 기사 붙여넣기)</label>
-            <input type="text" id="t2Memo" placeholder="특징, 장단점, 가격, 뉴스 핵심 내용 등" />
-          </div>
+          <div><label>제휴링크 / 랜딩URL (선택)</label><input type="text" id="t2Link" placeholder="https://ttoksal.infostoriz.com/... 또는 https://nagom7.github.io/shop" /></div>
+          <div><label>핵심 특징 / 가격 / 타겟 메모</label><input type="text" id="t2Memo" placeholder="특징, 장단점, 가격, 뉴스 원문 핵심 등" /></div>
         </div>
-        <button class="btn btn-green" id="btnGenAll" onclick="generateAllContent()">🚀 플랫폼별 글·대본·영문프롬프트 원클릭 생성</button>
+        <button class="btn btn-green" id="btnGenAll" onclick="generateAllContent()">🚀 플랫폼별 글·대본·AI프롬프트 원클릭 생성</button>
       </div>
 
       <div id="contentResult" style="display:none;">
@@ -180,33 +163,26 @@
             <div style="font-size:0.85rem; color:var(--muted); margin-top:4px;" id="resSeoMeta"></div>
           </div>
           <div style="display:flex; gap:8px;">
-            <button class="btn btn-sm btn-warn" onclick="downloadResult('json')">💾 JSON 저장 (D:\똑살마루\글저장)</button>
+            <button class="btn btn-sm btn-warn" onclick="downloadResult('json')">💾 JSON 저장 (글저장\X호점)</button>
             <button class="btn btn-sm btn-outline" onclick="downloadResult('txt')">📄 TXT 전체저장</button>
           </div>
         </div>
-
         <div id="resultBlocks"></div>
       </div>
     </div>
 
-    <!-- 탭 3: 이미지 WebP 변환 & 중복 제거 -->
+    <!-- 탭 3 -->
     <div id="tab3" class="tab-content">
       <div class="card">
         <h3 style="margin-top:0;">🖼️ 이미지 WebP 자동 변환 + 메타정보 삭제 + 중복 방지 보정</h3>
         <div class="row">
-          <div>
-            <label>저장할 파일명 접두어 (영문 추천)</label>
-            <input type="text" id="imgPrefix" value="ttoksal" placeholder="예: food_trash_01" />
-          </div>
-          <div>
-            <label>우측 하단 워터마크 텍스트 (비워두면 안 넣음)</label>
-            <input type="text" id="imgWatermark" value="똑살마루" placeholder="예: 똑살마루 / 인포스토리즈" />
-          </div>
+          <div><label>저장할 파일명 접두어 (영문 추천)</label><input type="text" id="imgPrefix" value="ttoksal" /></div>
+          <div><label>우측 하단 워터마크 텍스트 (비우면 생략)</label><input type="text" id="imgWatermark" value="똑살마루" /></div>
           <div>
             <label>변환 옵션</label>
             <select id="imgMode">
-              <option value="anti_dup">중복 제거 (2% 미세 크롭 + 밝기/색감 미세조정 + 메타삭제)</option>
-              <option value="clean">순수 WebP 변환 (크롭 없이 메타데이터만 완전 삭제)</option>
+              <option value="anti_dup">중복 제거 (2% 미세 크롭 + 밝기/색감 보정 + 메타삭제)</option>
+              <option value="clean">순수 WebP 변환 (크롭 없이 메타데이터만 삭제)</option>
             </select>
           </div>
         </div>
@@ -214,32 +190,38 @@
           📁 여기를 클릭하거나 이미지 여러 장(.jpg, .png, .webp, .avif)을 끌어다 놓으세요
           <input type="file" id="imgInput" multiple accept="image/*" style="display:none;" onchange="processImages(this.files)" />
         </div>
-        <button class="btn btn-green" id="btnDownloadAllImg" style="display:none;" onclick="downloadAllImages()">⬇️ 변환된 WebP 전부 저장 (D:\똑살마루\이미지)</button>
+        <button class="btn btn-green" id="btnDownloadAllImg" style="display:none;" onclick="downloadAllImages()">⬇️ 변환된 WebP 전부 저장 (이미지\X호점)</button>
       </div>
       <div id="imgPreviewGrid" class="img-grid"></div>
     </div>
 
-    <!-- 탭 4: 무료 이미지 검색 (Pixabay) -->
+    <!-- 탭 4 -->
     <div id="tab4" class="tab-content">
       <div class="card">
         <div class="row">
+          <div><label>기준 호점 (해당 호점 API 키 사용)</label><select id="t4Branch"></select></div>
           <div>
-            <label>검색어 (영문 입력 시 훨씬 많이 나옵니다)</label>
-            <input type="text" id="pxQuery" placeholder="예: kitchen organizer, minimal living room" />
+            <label>검색 사이트 선택</label>
+            <select id="pxSource">
+              <option value="pixabay">Pixabay (일러스트·사진 많음)</option>
+              <option value="pexels">Pexels (고화질 감성 실사 많음)</option>
+            </select>
           </div>
           <div>
             <label>비율 필터</label>
             <select id="pxOrient">
               <option value="all">전체</option>
-              <option value="horizontal">가로형 (블로그 본문용)</option>
+              <option value="horizontal">가로형 (블로그용)</option>
               <option value="vertical">세로형 (쇼츠/카드뉴스용)</option>
             </select>
           </div>
         </div>
-        <button class="btn" onclick="searchPixabay()">🔍 Pixabay 무료 이미지 검색</button>
-        <p style="font-size:0.8rem; color:var(--muted);">
-          * 상단 [API 키 설정]에 무료 Pixabay API Key를 넣으시면 바로 검색됩니다. (저장 후 3번 탭에서 WebP 변환 가능)
-        </p>
+        <label>검색어 (영문 입력 권장)</label>
+        <div style="display:flex; gap:8px;">
+          <input type="text" id="pxQuery" placeholder="예: modern kitchen, smart home gadget" />
+          <button class="btn" style="margin-top:0; white-space:nowrap;" onclick="searchFreeImages()">🔍 검색</button>
+          <a class="btn btn-purple" style="margin-top:0; white-space:nowrap;" href="https://www.lummi.ai/" target="_blank">✨ Lummi 열기</a>
+        </div>
       </div>
       <div id="pxGrid" class="img-grid"></div>
     </div>
@@ -249,7 +231,7 @@
 const BRANCHES = {
   "1호점": {
     name: "1호점 인포스토리즈 (infostoriz.com)",
-    tone: "신뢰감을 주는 클래식하고 논리적인 톤. 정부지원금, 생활경제, 실생활 팁을 명확히 정리.",
+    tone: "신뢰감을 주는 클래식하고 논리적인 톤. 정부지원금, 생활경제, 실생활 팁 명확 정리.",
     cats: "policy-guide, life-support, housing-finance, life-stage, life-tips, saving, civil-services, digital-life, local-info, economy-guide, finance, saving-tax, job-side-hustle, travel-leisure, festivals, home-life, pet-life, mobility, review-zone, recommended-items, smart-shopping, life-safety, resource-library, qna, recommended-videos"
   },
   "2호점": {
@@ -259,22 +241,22 @@ const BRANCHES = {
   },
   "3호점": {
     name: "3호점 맛드리지 (푸드·건강)",
-    tone: "식욕을 돋우는 따뜻하고 다정한 톤. 레시피, 제철식품, 자연건강, 한방상식을 친절히 설명.",
+    tone: "식욕을 돋우는 따뜻하고 다정한 톤. 레시피, 제철식품, 자연건강, 한방상식 설명.",
     cats: "korean-food, world-food, traditional-food, recipes, restaurant-guide, ingredient-benefits, seasonal-food, food-storage, nutrition, food-safety, food-guide, health-info, nutrition-vitamins, health-supplements, fitness-diet, healthy-living, herb-benefits, herb-guide, herb-uses, oriental-medicine, herbal-medicine, healthy-tea, health-encyclopedia, health-qna, healthy-home, recommended-videos, reviews, healthy-items, smart-shopping"
   },
   "4호점": {
     name: "4호점 스페이스토리 (space.infostoriz.com)",
-    tone: "차분하고 세련된 내추럴 감성 톤. 공간별 인테리어, 가구·가전, 리빙, 렌탈 정보 전달.",
+    tone: "차분하고 세련된 내추럴 감성 톤. 공간별 인테리어, 가구·가전, 리빙, 렌탈 정보.",
     cats: "studio-apartment, living-room, bedroom-guide, kitchen-interior, bathroom, balcony-garden, commercial-interior, diy-guide, lighting, interior-film, storage-solutions, minimal-style, modern-style, scandinavian-style, vintage-style, natural-style, global-interiors, furniture, appliances-home, digital-home, smart-home, rental-service, moving-cleaning, internet-telecom, home-security, local-contractors, editors-pick, review-guide, living-picks, video-showroom"
   },
   "5호점": {
     name: "5호점 리얼인사이트 (real.infostoriz.com)",
-    tone: "지적이고 전문적인 부동산 애널리스트 톤. 정책, 청약, 대출, 시장 분석을 객관적으로 정리.",
+    tone: "지적이고 전문적인 부동산 애널리스트 톤. 정책, 청약, 대출, 시장 분석 객관적 정리.",
     cats: "estate-news, gov-policy, tax-tips, sale-info, subscription-guide, unranked, home-loans, rent-info, safe-contract, area-analysis, market-trend, redevelopment, global-real-estate, invest-tips, income-property, court-auctions, residential, country-homes, land, commercial-buildings, industrial-properties, law-knowledge, land-info, terms, forms, recommended-videos, qna, realty-lounge"
   },
   "6호점": {
     name: "6호점 똑살마루 (ttoksal.infostoriz.com)",
-    tone: "똑똑하고 실속 있는 생활 밀착형 컨설턴트 톤. 장단점, 가격, 혜택, 생활맥가이버 꿀팁을 명쾌하게 비교 정리.",
+    tone: "똑똑하고 실속 있는 생활 밀착형 컨설턴트 톤. 장단점, 가격, 혜택, 생활맥가이버 꿀팁.",
     cats: "daily-musthaves, smart-items, reviews-comparisons, benefits-services, digital-deals, 꿀팁모음, 생활맥가이버"
   }
 };
@@ -284,7 +266,7 @@ let processedImages = [];
 
 window.onload = () => {
   const bKeys = Object.keys(BRANCHES);
-  ["t1Branch", "t2Branch"].forEach(id => {
+  ["t1Branch", "t2Branch", "t4Branch"].forEach(id => {
     const sel = document.getElementById(id);
     bKeys.forEach(k => {
       const opt = document.createElement("option");
@@ -292,13 +274,44 @@ window.onload = () => {
       sel.appendChild(opt);
     });
   });
-  document.getElementById("geminiKey").value = localStorage.getItem("ttok_gemini") || "";
-  document.getElementById("pixabayKey").value = localStorage.getItem("ttok_pixabay") || "";
-  if (!localStorage.getItem("ttok_gemini")) {
+
+  // 호점별 키 입력칸 생성 + 구버전(v1.0) 키 자동 마이그레이션
+  const savedKeys = JSON.parse(localStorage.getItem("ttok_branch_keys") || "{}");
+  if (!savedKeys["1호점"] && localStorage.getItem("ttok_gemini")) {
+    savedKeys["1호점"] = { gemini: localStorage.getItem("ttok_gemini"), pixabay: localStorage.getItem("ttok_pixabay") || "", pexels: "" };
+    localStorage.setItem("ttok_branch_keys", JSON.stringify(savedKeys));
+  }
+
+  const container = document.getElementById("keyRowsContainer");
+  bKeys.forEach(k => {
+    const cur = savedKeys[k] || {};
+    const div = document.createElement("div");
+    div.className = "key-row";
+    div.innerHTML = `
+      <strong style="color:#93c5fd;">${k}</strong>
+      <input type="password" id="key_gem_${k}" value="${cur.gemini || ''}" placeholder="${k} Gemini Key" />
+      <input type="password" id="key_pix_${k}" value="${cur.pixabay || ''}" placeholder="${k} Pixabay Key (선택)" />
+      <input type="password" id="key_pex_${k}" value="${cur.pexels || ''}" placeholder="${k} Pexels Key (선택)" />
+    `;
+    container.appendChild(div);
+  });
+
+  if (!getApiKey("1호점", "gemini")) {
     document.getElementById("settingsPanel").style.display = "block";
-    showStatus("⚠️ 먼저 위 [API 키 설정]에 무료 Gemini API Key를 입력하고 저장해 주세요.", "warn");
+    showStatus("⚠️ 먼저 [1~6호점 API 키 설정]에 최소 1개 이상의 Gemini API 키를 저장해 주세요.", "warn");
   }
 };
+
+function getApiKey(branchKey, type) {
+  const saved = JSON.parse(localStorage.getItem("ttok_branch_keys") || "{}");
+  if (saved[branchKey] && saved[branchKey][type]) return saved[branchKey][type].trim();
+  if (saved["1호점"] && saved["1호점"][type]) return saved["1호점"][type].trim();
+  // 어느 호점이든 있는 첫 번째 키 반환
+  for (const k of Object.keys(BRANCHES)) {
+    if (saved[k] && saved[k][type]) return saved[k][type].trim();
+  }
+  return "";
+}
 
 function toggleSettings() {
   const p = document.getElementById("settingsPanel");
@@ -306,10 +319,17 @@ function toggleSettings() {
 }
 
 function saveKeys() {
-  localStorage.setItem("ttok_gemini", document.getElementById("geminiKey").value.trim());
-  localStorage.setItem("ttok_pixabay", document.getElementById("pixabayKey").value.trim());
+  const data = {};
+  Object.keys(BRANCHES).forEach(k => {
+    data[k] = {
+      gemini: document.getElementById(`key_gem_${k}`).value.trim(),
+      pixabay: document.getElementById(`key_pix_${k}`).value.trim(),
+      pexels: document.getElementById(`key_pex_${k}`).value.trim()
+    };
+  });
+  localStorage.setItem("ttok_branch_keys", JSON.stringify(data));
   document.getElementById("settingsPanel").style.display = "none";
-  showStatus("✅ API 키가 현재 기기에 안전하게 저장되었습니다!");
+  showStatus("✅ 1~6호점 API 키가 현재 브라우저에 안전하게 저장되었습니다!");
 }
 
 function switchTab(tabId, btn) {
@@ -326,8 +346,8 @@ function showStatus(msg, type="info") {
   bar.textContent = msg;
 }
 
-async function callGemini(prompt) {
-  const key = localStorage.getItem("ttok_gemini");
+async function callGemini(branchKey, prompt) {
+  const key = getApiKey(branchKey, "gemini");
   if (!key) { alert("Gemini API 키를 먼저 설정해 주세요!"); toggleSettings(); throw new Error("No API Key"); }
   const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${key}`;
   const res = await fetch(url, {
@@ -338,13 +358,9 @@ async function callGemini(prompt) {
       generationConfig: { responseMimeType: "application/json", temperature: 0.7 }
     })
   });
-  if (!res.ok) {
-    const err = await res.text();
-    throw new Error("Gemini API 오류: " + err);
-  }
+  if (!res.ok) throw new Error("Gemini API 오류: " + await res.text());
   const data = await res.json();
-  let txt = data.candidates[0].content.parts[0].text;
-  txt = txt.replace(/^```json\s*/i, "").replace(/```$/i, "").trim();
+  let txt = data.candidates[0].content.parts[0].text.replace(/^```json\s*/i, "").replace(/```$/i, "").trim();
   return JSON.parse(txt);
 }
 
@@ -354,43 +370,32 @@ async function generateTopics() {
   const b = BRANCHES[bKey];
   const btn = document.getElementById("btnGenTopics");
   btn.disabled = true;
-  showStatus(`⏳ ${b.name} 맞춤 주제 10개를 생성 중입니다...`);
+  showStatus(`⏳ ${b.name} 전용 키로 주제 10개 생성 중...`);
 
   try {
     const prompt = `
 너는 '${b.name}'의 콘텐츠 기획자다.
 성격: ${b.tone}
 카테고리 목록: ${b.cats}
-추가 힌트: ${hint || "최근 대중의 검색량이 높고 수익화에 유리한 주제"}
-
-위 사이트 성격과 카테고리에 딱 맞는 클릭률 높은 블로그/쇼츠 주제 10개를 추천하라.
-반드시 아래 JSON 형식으로만 응답하라:
-{
-  "topics": [
-    {"title": "매력적인 제목", "category": "목록 중 영문 슬러그 1개", "hook": "핵심 포인트 한 줄"}
-  ]
-}`;
-    const res = await callGemini(prompt);
+추가 힌트: ${hint || "최근 검색량이 높고 수익화에 유리한 주제"}
+위 성격과 카테고리에 맞는 주제 10개를 추천하라. 반드시 JSON으로만 응답:
+{ "topics": [ {"title": "제목", "category": "영문슬러그 1개", "hook": "핵심 포인트 한 줄"} ] }`;
+    const res = await callGemini(bKey, prompt);
     const box = document.getElementById("topicsResult");
     box.innerHTML = "";
     (res.topics || []).forEach((t, i) => {
       const div = document.createElement("div");
       div.className = "topic-item";
       div.innerHTML = `
-        <div>
-          <strong>${i+1}. ${t.title}</strong> <span class="badge">${t.category}</span>
-          <div style="font-size:0.82rem; color:var(--muted); margin-top:4px;">${t.hook}</div>
-        </div>
+        <div><strong>${i+1}. ${t.title}</strong> <span class="badge">${t.category}</span>
+        <div style="font-size:0.82rem; color:var(--muted); margin-top:4px;">${t.hook}</div></div>
         <button class="btn btn-sm btn-green" onclick='pickTopic("${bKey}", ${JSON.stringify(t.title)}, ${JSON.stringify(t.hook)})'>이걸로 글쓰기 →</button>
       `;
       box.appendChild(div);
     });
-    showStatus("✅ 주제 10개 생성 완료! 마음에 드는 주제의 [이걸로 글쓰기]를 누르세요.");
-  } catch (e) {
-    showStatus("❌ 오류: " + e.message, "error");
-  } finally {
-    btn.disabled = false;
-  }
+    showStatus("✅ 주제 10개 생성 완료!");
+  } catch (e) { showStatus("❌ 오류: " + e.message, "error"); }
+  finally { btn.disabled = false; }
 }
 
 function pickTopic(branchKey, title, hook) {
@@ -398,7 +403,7 @@ function pickTopic(branchKey, title, hook) {
   document.getElementById("t2Topic").value = title;
   document.getElementById("t2Memo").value = hook;
   switchTab("tab2", document.querySelectorAll(".tab-btn")[1]);
-  showStatus("📝 주제가 입력되었습니다. 링크/메모를 보완한 뒤 생성 버튼을 누르세요!");
+  showStatus("📝 주제가 입력되었습니다. 링크/메모 확인 후 생성하세요!");
 }
 
 async function generateAllContent() {
@@ -412,45 +417,45 @@ async function generateAllContent() {
   const b = BRANCHES[bKey];
   const btn = document.getElementById("btnGenAll");
   btn.disabled = true;
-  showStatus(`⏳ ${b.name} 원스톱 멀티 콘텐츠 생성 중 (약 15~25초 소요)...`);
+  showStatus(`⏳ ${b.name} 전용 키로 글·대본·영문프롬프트 생성 중 (약 20초)...`);
 
   let modeGuide = "";
-  if (mode === "shopping") {
-    modeGuide = "특히 제휴마케팅/렌탈/공동구매 구매 전환이 목적이다. 가격 대비 장점, 추천 대상, 비교 포인트를 강조하고 쇼츠와 카드뉴스를 아주 강렬한 후킹으로 작성하라.";
-  } else if (mode === "global_news") {
-    modeGuide = "해외/일본 뉴스나 트렌드를 한국인 시각에서 흥미롭게 재해석하는 컨셉이다. shorts_script 안에 [한국어 대본]과 [일본어 유튜브/쇼츠용 대본(일본어+한국어해석)]을 모두 작성하라.";
-  }
+  if (mode === "shopping") modeGuide = "제휴마케팅/렌탈/공동구매 구매 전환이 목적. 가격 대비 장점, 비교 포인트, 후킹을 강렬하게 작성.";
+  else if (mode === "global_news") modeGuide = "일본/해외 뉴스 재해석 컨셉. shorts_script 안에 [한국어 대본]과 [일본어 유튜브/쇼츠용 대본(일본어+해석)] 모두 작성.";
 
   try {
     const prompt = `
-너는 '${b.name}'의 수석 에디터이자 멀티플랫폼 마케터다.
+너는 '${b.name}'의 수석 에디터다.
 브랜드 말투: ${b.tone}
 사용 가능 카테고리 슬러그: ${b.cats}
 특별 지시: ${modeGuide}
+주제/상품: ${topic} | 홍보링크: ${link || "프로필/허브 안내"} | 메모: ${memo}
 
-[입력 정보]
-- 주제/상품: ${topic}
-- 홍보/연결 링크: ${link || "링크 없음(프로필/허브 안내)"}
-- 핵심 메모: ${memo}
-
-[필수 규칙: 검색엔진 중복 문서 회피를 위해 워드프레스/티스토리·블로거/네이버 3개 글의 서론, 소제목, 문체, 문장 순서를 반드시 다르게 변형할 것!]
+[필수: 검색엔진 중복 회피를 위해 워드프레스/티스토리/네이버 3개 글의 서론·문체·구조를 완전히 다르게 작성]
 반드시 아래 JSON 키로만 응답하라:
 {
-  "category_slug": "목록 중 가장 알맞은 슬러그 1개",
-  "seo_title": "검색 클릭률 높은 최종 제목",
-  "meta_description": "구글 검색용 메타 설명 140자 이내",
-  "tags": "쉼표로 구분된 SEO 태그 8개",
-  "wordpress_seo": "워드프레스 메인용 심층 SEO 글 (<h2>, <h3> HTML 태그 또는 ## 마크다운 포함, 1,500자 내외, 논리적 전문가 톤, 링크 자연 삽입)",
-  "tistory_blogger": "티스토리 및 구글블로거용 변형 글 (워드프레스와 다른 문체와 구성, 요약표/핵심체크리스트 중심 1,000자 내외)",
-  "naver_cafe_band": "네이버 블로그·카페·밴드용 친근한 내돈내산/정보공유 구어체(~해요, 이모지 활용, 800자 내외, 외부링크 직접 삽입 금지하고 댓글/프로필 유도 멘트 사용)",
-  "card_news": "인스타/스레드 카드뉴스 5장 구성 (1장 표지 카피 ~ 5장 CTA 마무리까지 한눈에 보기 쉽게)",
-  "shorts_script": "45~55초 쇼츠/릴스 대본 (첫 3초 강력 후킹 + [화면자막] + [성우내레이션] 구분)",
-  "sns_short": "스레드/X/페이스북용 단문 바이럴 글 250자 이내 + 질문 마무리 + 해시태그 5개 + 링크",
-  "sales_copy": "당근마켓 비즈소식/카톡채널/라인용 300자 이내 전환 문구",
-  "image_prompts_en": "플로우/피클AI/제미나이/Lummi에 바로 붙여넣을 고화질 이미지·영상 생성 영문 프롬프트 5개 (16:9 블로그용 2개, 9:16 쇼츠용 3개, 각 용도 표기) + 픽사베이 영문 검색 키워드 3개"
+  "category_slug": "목록 중 영문 슬러그 1개",
+  "seo_title": "최종 제목",
+  "meta_description": "메타 설명 140자 이내",
+  "tags": "쉼표 구분 태그 8개",
+  "wordpress_seo": "워드프레스용 심층 SEO 글 (<h2>, <h3> 태그 포함, 1500자 내외, 링크 자연 삽입)",
+  "tistory_blogger": "티스토리/구글블로거용 변형 글 (표/체크리스트 중심 1000자 내외)",
+  "naver_cafe_band": "네이버 블로그/카페/밴드용 친근 구어체(~해요, 이모지, 800자 내외, 외부링크 직접삽입 금지)",
+  "card_news": "인스타/스레드 카드뉴스 5장 구성",
+  "shorts_script": "45~55초 쇼츠 대본 (첫3초 후킹 + [화면자막] + [성우내레이션])",
+  "sns_short": "스레드/X/페북용 250자 이내 단문 + 질문 + 해시태그 5개 + 링크",
+  "sales_copy": "당근비즈/카톡채널/라인용 300자 이내 전환 문구",
+  "stock_keywords_en": "픽사베이/픽셀스 검색용 영문 키워드 3개 (쉼표 구분)",
+  "media_prompts": [
+    {"use": "블로그 대표 썸네일 (16:9)", "prompt": "Detailed photorealistic English prompt for Bing Image / Gemini..."},
+    {"use": "블로그 본문 삽화 (16:9)", "prompt": "Detailed English image prompt..."},
+    {"use": "쇼츠 도입부 영상/이미지 (9:16)", "prompt": "Vertical 9:16 dynamic scene English prompt for Google Flow / Pika..."},
+    {"use": "쇼츠 실사용 느낌 컷 (9:16)", "prompt": "Vertical 9:16 close-up lifestyle English prompt..."},
+    {"use": "배경음악 프롬프트 (Muse AI용)", "prompt": "Upbeat cozy lo-fi lifestyle background music, no vocals..."}
+  ]
 }`;
 
-    const res = await callGemini(prompt);
+    const res = await callGemini(bKey, prompt);
     lastGeneratedData = { branch: bKey, topic, link, createdAt: new Date().toISOString(), ...res };
 
     document.getElementById("resCategory").textContent = res.category_slug || "미지정";
@@ -458,13 +463,12 @@ async function generateAllContent() {
 
     const sections = [
       ["1. 워드프레스 메인 SEO 글", res.wordpress_seo],
-      ["2. 티스토리 / 구글블로거 변형 글 (중복 회피)", res.tistory_blogger],
-      ["3. 네이버 블로그 / 카페 / 밴드용 (친근 구어체)", res.naver_cafe_band],
-      ["4. 카드뉴스 5장 기획안 (인스타/스레드)", res.card_news],
-      ["5. 쇼츠·릴스 영상 대본 (유튜브/인스타/틱톡/클립)", res.shorts_script],
-      ["6. 스레드 / X / 페북 단문 바이럴", res.sns_short],
-      ["7. 당근 / 카톡채널 / 라인 판매 문구", res.sales_copy],
-      ["8. 플로우·피클·제미나이 영문 프롬프트 & 픽사베이 키워드", res.image_prompts_en]
+      ["2. 티스토리 / 구글블로거 변형 글", res.tistory_blogger],
+      ["3. 네이버 블로그 / 카페 / 밴드용", res.naver_cafe_band],
+      ["4. 카드뉴스 5장 기획안", res.card_news],
+      ["5. 쇼츠·릴스 영상 대본", res.shorts_script],
+      ["6. 스레드 / X / 페북 단문", res.sns_short],
+      ["7. 당근 / 카톡채널 / 라인 판매 문구", res.sales_copy]
     ];
 
     const container = document.getElementById("resultBlocks");
@@ -473,23 +477,65 @@ async function generateAllContent() {
       const div = document.createElement("div");
       div.className = "result-box";
       div.innerHTML = `
-        <div class="result-head">
-          <h3>${title}</h3>
-          <button class="btn btn-sm btn-outline" onclick="copyBlock(${idx})">📋 복사</button>
-        </div>
+        <div class="result-head"><h3>${title}</h3><button class="btn btn-sm btn-outline" onclick="copyBlock(${idx})">📋 복사</button></div>
         <pre id="block_${idx}"></pre>
       `;
       div.querySelector("pre").textContent = text || "";
       container.appendChild(div);
     });
 
+    // 8번 박스: AI 이미지/영상 원클릭 실행 카드
+    const mediaDiv = document.createElement("div");
+    mediaDiv.className = "result-box";
+    mediaDiv.innerHTML = `
+      <div class="result-head">
+        <h3>8. 무료 AI 이미지·영상·음악 원클릭 발사 (원하는 AI 선택)</h3>
+        <button class="btn btn-sm btn-warn" onclick="quickSearchStock('${(res.stock_keywords_en || '').replace(/'/g, '')}')">🔍 픽사베이 바로검색</button>
+      </div>
+      <div style="font-size:0.85rem; color:var(--muted); margin-bottom:8px;">추천 무료사진 검색어: <b>${res.stock_keywords_en || ""}</b> (버튼을 누르면 영문 프롬프트가 자동 복사되면서 선택한 AI 창이 열립니다. Ctrl+V만 누르세요!)</div>
+      <div id="promptCards"></div>
+    `;
+    const pContainer = mediaDiv.querySelector("#promptCards");
+    (res.media_prompts || []).forEach((item, idx) => {
+      const pCard = document.createElement("div");
+      pCard.className = "prompt-card";
+      pCard.innerHTML = `
+        <div style="font-size:0.82rem; color:#6ee7b7; font-weight:700;">[${item.use}]</div>
+        <div style="font-size:0.88rem; margin:4px 0; color:#f8fafc;" id="mp_${idx}"></div>
+        <div class="prompt-actions">
+          <button class="btn btn-sm btn-outline" onclick="launchAI(${idx}, '')">📋 복사만</button>
+          <button class="btn btn-sm" onclick="launchAI(${idx}, 'https://www.bing.com/images/create')">🟦 Bing 이미지(무제한)</button>
+          <button class="btn btn-sm btn-green" onclick="launchAI(${idx}, 'https://labs.google/fx/tools/flow')">🎬 구글 Flow</button>
+          <button class="btn btn-sm btn-purple" onclick="launchAI(${idx}, 'https://gemini.google.com/')">✨ 제미나이</button>
+          <button class="btn btn-sm btn-warn" onclick="launchAI(${idx}, 'https://pika.art/')">⚡ 피카/피클</button>
+          <button class="btn btn-sm btn-outline" onclick="launchAI(${idx}, 'https://muse.ai/')">🎵 뮤즈AI</button>
+        </div>
+      `;
+      pCard.querySelector(`#mp_${idx}`).textContent = item.prompt;
+      pContainer.appendChild(pCard);
+    });
+    container.appendChild(mediaDiv);
+
     document.getElementById("contentResult").style.display = "block";
-    showStatus("✅ 모든 플랫폼 콘텐츠가 생성되었습니다! [JSON 저장]을 누르면 나중에 자동 등록에 쓸 수 있습니다.");
-  } catch (e) {
-    showStatus("❌ 생성 오류: " + e.message, "error");
-  } finally {
-    btn.disabled = false;
-  }
+    showStatus("✅ 생성 완료! 원하는 AI 버튼을 눌러 이미지/영상을 바로 만들어 보세요.");
+  } catch (e) { showStatus("❌ 오류: " + e.message, "error"); }
+  finally { btn.disabled = false; }
+}
+
+function launchAI(idx, targetUrl) {
+  const txt = document.getElementById(`mp_${idx}`).textContent;
+  if (targetUrl) window.open(targetUrl, "_blank");
+  navigator.clipboard.writeText(txt).then(() => {
+    showStatus(targetUrl ? "📋 프롬프트 복사 완료! 새 창 입력칸에 Ctrl+V(붙여넣기) 하세요." : "📋 프롬프트가 복사되었습니다.");
+  });
+}
+
+function quickSearchStock(keywords) {
+  const firstKw = keywords.split(",")[0].trim();
+  document.getElementById("t4Branch").value = document.getElementById("t2Branch").value;
+  document.getElementById("pxQuery").value = firstKw;
+  switchTab("tab4", document.querySelectorAll(".tab-btn")[3]);
+  if (firstKw) searchFreeImages();
 }
 
 function copyBlock(idx) {
@@ -501,12 +547,8 @@ function downloadResult(type) {
   if (!lastGeneratedData) return;
   const safeName = (lastGeneratedData.topic || "ttoksal").replace(/[\\/:*?"<>|]/g, "").slice(0, 25);
   let content = "", mime = "text/plain", ext = "txt";
-  if (type === "json") {
-    content = JSON.stringify(lastGeneratedData, null, 2);
-    mime = "application/json"; ext = "json";
-  } else {
-    content = Object.entries(lastGeneratedData).map(([k, v]) => `=== [${k}] ===\n${v}\n`).join("\n");
-  }
+  if (type === "json") { content = JSON.stringify(lastGeneratedData, null, 2); mime = "application/json"; ext = "json"; }
+  else { content = JSON.stringify(lastGeneratedData, null, 2); }
   const blob = new Blob([content], { type: `${mime};charset=utf-8` });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
@@ -514,7 +556,6 @@ function downloadResult(type) {
   a.click();
 }
 
-// 이미지 WebP 변환 & 중복 제거
 function processImages(files) {
   if (!files || !files.length) return;
   processedImages = [];
@@ -531,48 +572,30 @@ function processImages(files) {
       img.onload = () => {
         const canvas = document.createElement("canvas");
         const ctx = canvas.getContext("2d");
-
-        // 중복 제거 모드 시 상하좌우 2% 크롭
         const cropRatio = mode === "anti_dup" ? 0.02 : 0;
-        const sx = img.width * cropRatio;
-        const sy = img.height * cropRatio;
-        const sw = img.width * (1 - cropRatio * 2);
-        const sh = img.height * (1 - cropRatio * 2);
-
-        canvas.width = Math.round(sw);
-        canvas.height = Math.round(sh);
-
-        if (mode === "anti_dup") {
-          ctx.filter = "brightness(1.02) contrast(1.03) saturate(1.03)";
-        }
+        const sx = img.width * cropRatio, sy = img.height * cropRatio;
+        const sw = img.width * (1 - cropRatio * 2), sh = img.height * (1 - cropRatio * 2);
+        canvas.width = Math.round(sw); canvas.height = Math.round(sh);
+        if (mode === "anti_dup") ctx.filter = "brightness(1.02) contrast(1.03) saturate(1.03)";
         ctx.drawImage(img, sx, sy, sw, sh, 0, 0, canvas.width, canvas.height);
         ctx.filter = "none";
 
         if (wm) {
-          const fontSize = Math.max(16, Math.round(canvas.width * 0.032));
-          ctx.font = `bold ${fontSize}px sans-serif`;
-          ctx.fillStyle = "rgba(255,255,255,0.65)";
-          ctx.strokeStyle = "rgba(0,0,0,0.45)";
-          ctx.lineWidth = 3;
+          const fs = Math.max(16, Math.round(canvas.width * 0.032));
+          ctx.font = `bold ${fs}px sans-serif`;
+          ctx.fillStyle = "rgba(255,255,255,0.65)"; ctx.strokeStyle = "rgba(0,0,0,0.45)"; ctx.lineWidth = 3;
           ctx.textAlign = "right";
-          const x = canvas.width - 14;
-          const y = canvas.height - 14;
-          ctx.strokeText(wm, x, y);
-          ctx.fillText(wm, x, y);
+          ctx.strokeText(wm, canvas.width - 14, canvas.height - 14);
+          ctx.fillText(wm, canvas.width - 14, canvas.height - 14);
         }
 
         canvas.toBlob((blob) => {
           const url = URL.createObjectURL(blob);
           const filename = `${prefix}_${String(i + 1).padStart(2, "0")}.webp`;
-          processedImages.push({ url, filename, sizeKB: Math.round(blob.size / 1024) });
-
+          processedImages.push({ url, filename });
           const card = document.createElement("div");
           card.className = "img-card";
-          card.innerHTML = `
-            <img src="${url}" />
-            <div style="font-size:0.78rem; margin:6px 0;">${filename} (${Math.round(blob.size/1024)}KB)</div>
-            <a class="btn btn-sm btn-green" href="${url}" download="${filename}">저장</a>
-          `;
+          card.innerHTML = `<img src="${url}" /><div style="font-size:0.78rem; margin:6px 0;">${filename} (${Math.round(blob.size/1024)}KB)</div><a class="btn btn-sm btn-green" href="${url}" download="${filename}">저장</a>`;
           grid.appendChild(card);
           document.getElementById("btnDownloadAllImg").style.display = "inline-flex";
         }, "image/webp", 0.85);
@@ -585,43 +608,48 @@ function processImages(files) {
 }
 
 function downloadAllImages() {
-  processedImages.forEach((item, i) => {
-    setTimeout(() => {
-      const a = document.createElement("a");
-      a.href = item.url; a.download = item.filename;
-      a.click();
-    }, i * 300);
-  });
+  processedImages.forEach((item, i) => setTimeout(() => {
+    const a = document.createElement("a"); a.href = item.url; a.download = item.filename; a.click();
+  }, i * 300));
 }
 
-// Pixabay 무료 이미지 검색
-async function searchPixabay() {
-  const key = localStorage.getItem("ttok_pixabay");
-  if (!key) { alert("상단 [API 키 설정]에 무료 Pixabay API 키를 먼저 넣어주세요!"); toggleSettings(); return; }
-  const q = encodeURIComponent(document.getElementById("pxQuery").value.trim());
-  if (!q) return alert("검색어를 입력하세요!");
+async function searchFreeImages() {
+  const bKey = document.getElementById("t4Branch").value;
+  const source = document.getElementById("pxSource").value;
+  const q = document.getElementById("pxQuery").value.trim();
   const orient = document.getElementById("pxOrient").value;
+  if (!q) return alert("검색어를 입력하세요!");
 
-  showStatus("🔍 Pixabay에서 무료 이미지를 찾고 있습니다...");
+  const grid = document.getElementById("pxGrid");
+  grid.innerHTML = "";
+  showStatus(`🔍 ${source}에서 이미지를 검색 중입니다...`);
+
   try {
-    const res = await fetch(`https://pixabay.com/api/?key=${key}&q=${q}&orientation=${orient}&per_page=12&safesearch=true`);
-    const data = await res.json();
-    const grid = document.getElementById("pxGrid");
-    grid.innerHTML = "";
-    (data.hits || []).forEach((hit, i) => {
-      const card = document.createElement("div");
-      card.className = "img-card";
-      card.innerHTML = `
-        <img src="${hit.webformatURL}" />
-        <div style="font-size:0.75rem; color:var(--muted); margin:4px 0;">${hit.imageWidth}x${hit.imageHeight}</div>
-        <a class="btn btn-sm" href="${hit.largeImageURL}" target="_blank" download="pixabay_${i}.jpg">원본 열기/저장</a>
-      `;
-      grid.appendChild(card);
-    });
-    showStatus(`✅ ${data.hits.length}개의 상업적 무료 이미지를 찾았습니다.`);
-  } catch (e) {
-    showStatus("❌ 검색 오류: " + e.message, "error");
-  }
+    if (source === "pixabay") {
+      const key = getApiKey(bKey, "pixabay");
+      if (!key) { alert("Pixabay API 키를 먼저 설정해 주세요!"); toggleSettings(); return; }
+      const res = await fetch(`https://pixabay.com/api/?key=${key}&q=${encodeURIComponent(q)}&orientation=${orient}&per_page=12&safesearch=true`);
+      const data = await res.json();
+      (data.hits || []).forEach((hit, i) => {
+        const card = document.createElement("div"); card.className = "img-card";
+        card.innerHTML = `<img src="${hit.webformatURL}" /><div style="font-size:0.75rem; color:var(--muted); margin:4px 0;">${hit.imageWidth}x${hit.imageHeight}</div><a class="btn btn-sm" href="${hit.largeImageURL}" target="_blank" download="pixabay_${i}.jpg">원본 저장</a>`;
+        grid.appendChild(card);
+      });
+      showStatus(`✅ Pixabay에서 ${data.hits.length}개를 찾았습니다.`);
+    } else {
+      const key = getApiKey(bKey, "pexels");
+      if (!key) { alert("Pexels API 키를 먼저 설정해 주세요! (pexels.com/api 무료 발급)"); toggleSettings(); return; }
+      const oParam = orient === "all" ? "" : (orient === "horizontal" ? "&orientation=landscape" : "&orientation=portrait");
+      const res = await fetch(`https://api.pexels.com/v1/search?query=${encodeURIComponent(q)}&per_page=12${oParam}`, { headers: { Authorization: key } });
+      const data = await res.json();
+      (data.photos || []).forEach((p, i) => {
+        const card = document.createElement("div"); card.className = "img-card";
+        card.innerHTML = `<img src="${p.src.medium}" /><div style="font-size:0.75rem; color:var(--muted); margin:4px 0;">${p.width}x${p.height}</div><a class="btn btn-sm" href="${p.src.large2x}" target="_blank" download="pexels_${i}.jpg">원본 저장</a>`;
+        grid.appendChild(card);
+      });
+      showStatus(`✅ Pexels에서 ${(data.photos||[]).length}개를 찾았습니다.`);
+    }
+  } catch (e) { showStatus("❌ 검색 오류: " + e.message, "error"); }
 }
 </script>
 </body>
