@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>똑살마루 통합 스튜디오 v1.2</title>
+  <title>똑살마루 통합 스튜디오 v1.3</title>
   <style>
     :root {
       --bg: #0f172a; --card: #1e293b; --border: #334155;
@@ -65,10 +65,11 @@
       background: #0f172a; border: 1px solid var(--border); border-radius: 10px; padding: 14px; margin-bottom: 14px;
     }
     .result-head {
-      display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;
-      border-bottom: 1px solid var(--border); padding-bottom: 6px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
+      margin-bottom: 8px; border-bottom: 1px solid var(--border); padding-bottom: 8px;
     }
     .result-head h3 { margin: 0; font-size: 1rem; color: #93c5fd; }
+    .char-count { font-size: 0.8rem; color: var(--accent); font-weight: 600; margin-left: 6px; }
     .result-box pre {
       white-space: pre-wrap; word-break: break-word; margin: 0; font-family: inherit; font-size: 0.9rem; color: #e2e8f0;
     }
@@ -97,7 +98,7 @@
 </head>
 <body>
   <header>
-    <h1>🏠 똑살마루 통합 스튜디오 <span id="verTag">v1.2 (최신연도 자동반영 · 자동재시도)</span></h1>
+    <h1>🏠 똑살마루 통합 스튜디오 <span id="verTag">v1.3 (SEO 장문확장 · 최신연도 · 자동재시도)</span></h1>
     <button class="btn btn-sm btn-outline" onclick="toggleSettings()">⚙️ 1~6호점 API 키 설정</button>
   </header>
 
@@ -161,7 +162,8 @@
             <strong>📌 자동 매칭 카테고리:</strong> <span id="resCategory" class="badge"></span>
             <div style="font-size:0.85rem; color:var(--muted); margin-top:4px;" id="resSeoMeta"></div>
           </div>
-          <div style="display:flex; gap:8px;">
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <button class="btn btn-sm btn-purple" id="btnExpandAll" onclick="expandAllBlogs()">✨ 블로그 3종 한꺼번에 장문 확장</button>
             <button class="btn btn-sm btn-warn" onclick="downloadResult('json')">💾 JSON 저장 (글저장\X호점)</button>
             <button class="btn btn-sm btn-outline" onclick="downloadResult('txt')">📄 TXT 전체저장</button>
           </div>
@@ -351,10 +353,14 @@ function showStatus(msg, type="info") {
   bar.textContent = msg;
 }
 
-async function callGemini(branchKey, prompt) {
+async function callGeminiBase(branchKey, prompt, isJson = true) {
   const key = getApiKey(branchKey, "gemini");
   if (!key) { alert("Gemini API 키를 먼저 설정해 주세요!"); toggleSettings(); throw new Error("No API Key"); }
   const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${key}`;
+
+  const genConfig = isJson
+    ? { responseMimeType: "application/json", temperature: 0.7 }
+    : { temperature: 0.75, maxOutputTokens: 8192 };
 
   for (let attempt = 1; attempt <= 3; attempt++) {
     const res = await fetch(url, {
@@ -362,14 +368,18 @@ async function callGemini(branchKey, prompt) {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         contents: [{ parts: [{ text: prompt }] }],
-        generationConfig: { responseMimeType: "application/json", temperature: 0.7 }
+        generationConfig: genConfig
       })
     });
 
     if (res.ok) {
       const data = await res.json();
-      let txt = data.candidates[0].content.parts[0].text.replace(/^```json\s*/i, "").replace(/```$/i, "").trim();
-      return JSON.parse(txt);
+      let txt = data.candidates[0].content.parts[0].text;
+      if (isJson) {
+        txt = txt.replace(/^```json\s*/i, "").replace(/```$/i, "").trim();
+        return JSON.parse(txt);
+      }
+      return txt.trim();
     }
 
     if ((res.status === 503 || res.status === 429) && attempt < 3) {
@@ -399,13 +409,13 @@ async function generateTopics() {
 추가 힌트: ${hint || "최근 검색량이 높고 수익화에 유리한 주제"}
 
 [중요 규칙]
-- 반드시 현재 시점인 **${today.year}년 최신 기준** 또는 연도 표기 없는 상시형 주제로 작성하라.
+- 반드시 현재 시점인 ${today.year}년 최신 기준 또는 상시형 주제로 작성하라.
 - 2024년, 2025년 등 과거 연도는 절대 제목에 넣지 마라!
 
 위 성격과 카테고리에 맞는 클릭률 높은 블로그/쇼츠 주제 10개를 추천하라. 반드시 JSON으로만 응답:
 { "topics": [ {"title": "제목", "category": "영문슬러그 1개", "hook": "핵심 포인트 한 줄"} ] }`;
 
-    const res = await callGemini(bKey, prompt);
+    const res = await callGeminiBase(bKey, prompt, true);
     const box = document.getElementById("topicsResult");
     box.innerHTML = "";
     (res.topics || []).forEach((t, i) => {
@@ -461,7 +471,7 @@ async function generateAllContent() {
   const today = getTodayInfo();
   const btn = document.getElementById("btnGenAll");
   btn.disabled = true;
-  showStatus(`⏳ ${b.name} (${today.year}년 기준) 글·대본·영문프롬프트 생성 중 (약 20초)...`);
+  showStatus(`⏳ ${b.name} (${today.year}년 기준) 1차 뼈대 및 대본·프롬프트 생성 중...`);
 
   let modeGuide = "";
   if (mode === "shopping") modeGuide = "제휴마케팅/렌탈/공동구매 구매 전환이 목적. 가격 대비 장점, 비교 포인트, 후킹을 강렬하게 작성.";
@@ -469,23 +479,22 @@ async function generateAllContent() {
 
   try {
     const prompt = `
-오늘 날짜는 ${today.full} (${today.year}년)이다. 반드시 ${today.year}년 최신 기준으로 작성하고, 2024년·2025년 등 과거 연도는 절대 쓰지 마라! (정부지원금이나 제도의 세부 금액/기한이 확실치 않으면 "최신 공고 확인 필수"로 안전하게 안내할 것)
+오늘 날짜는 ${today.full} (${today.year}년)이다. 반드시 ${today.year}년 최신 기준으로 작성하고, 2024년·2025년 등 과거 연도는 절대 쓰지 마라!
 너는 '${b.name}'의 수석 에디터다.
 브랜드 말투: ${b.tone}
 사용 가능 카테고리 슬러그: ${b.cats}
 특별 지시: ${modeGuide}
 주제/상품: ${topic} | 홍보링크: ${link || "프로필/허브 안내"} | 메모: ${memo}
 
-[필수: 검색엔진 중복 회피를 위해 워드프레스/티스토리/네이버 3개 글의 서론·문체·구조를 완전히 다르게 작성]
 반드시 아래 JSON 키로만 응답하라:
 {
   "category_slug": "목록 중 영문 슬러그 1개",
   "seo_title": "최종 제목",
   "meta_description": "메타 설명 140자 이내",
   "tags": "쉼표 구분 태그 8개",
-  "wordpress_seo": "워드프레스용 심층 SEO 글 (<h2>, <h3> 태그 포함, 1500자 내외, 링크 자연 삽입)",
-  "tistory_blogger": "티스토리/구글블로거용 변형 글 (표/체크리스트 중심 1000자 내외)",
-  "naver_cafe_band": "네이버 블로그/카페/밴드용 친근 구어체(~해요, 이모지, 800자 내외, 외부링크 직접삽입 금지)",
+  "wordpress_seo": "워드프레스용 초안 (<h2> 태그 포함 800자 이상)",
+  "tistory_blogger": "티스토리/구글블로거용 변형 초안 (700자 이상)",
+  "naver_cafe_band": "네이버 블로그/카페/밴드용 구어체 초안 (600자 이상, 외부링크 직접삽입 금지)",
   "card_news": "인스타/스레드 카드뉴스 5장 구성",
   "shorts_script": "45~55초 쇼츠 대본 (첫3초 후킹 + [화면자막] + [성우내레이션])",
   "sns_short": "스레드/X/페북용 250자 이내 단문 + 질문 + 해시태그 5개 + 링크",
@@ -500,34 +509,39 @@ async function generateAllContent() {
   ]
 }`;
 
-    const res = await callGemini(bKey, prompt);
-    lastGeneratedData = { branch: bKey, topic, link, createdAt: new Date().toISOString(), ...res };
+    const res = await callGeminiBase(bKey, prompt, true);
+    lastGeneratedData = { branch: bKey, mode, topic, link, memo, createdAt: new Date().toISOString(), ...res };
 
     document.getElementById("resCategory").textContent = res.category_slug || "미지정";
-    document.getElementById("resSeoMeta").innerHTML = "";
-    const metaDiv = document.getElementById("resSeoMeta");
-    metaDiv.innerHTML = `<b>제목:</b> ${res.seo_title}<br><b>메타설명:</b> ${res.meta_description}<br><b>태그:</b> ${res.tags}`;
+    document.getElementById("resSeoMeta").innerHTML = `<b>제목:</b> ${res.seo_title}<br><b>메타설명:</b> ${res.meta_description}<br><b>태그:</b> ${res.tags}`;
 
     const sections = [
-      ["1. 워드프레스 메인 SEO 글", res.wordpress_seo],
-      ["2. 티스토리 / 구글블로거 변형 글", res.tistory_blogger],
-      ["3. 네이버 블로그 / 카페 / 밴드용", res.naver_cafe_band],
-      ["4. 카드뉴스 5장 기획안", res.card_news],
-      ["5. 쇼츠·릴스 영상 대본", res.shorts_script],
-      ["6. 스레드 / X / 페북 단문", res.sns_short],
-      ["7. 당근 / 카톡채널 / 라인 판매 문구", res.sales_copy]
+      { key: "wordpress_seo", title: "1. 워드프레스 메인 SEO 글", expandLabel: "✨ 2,500자+ SEO 장문 늘리기" },
+      { key: "tistory_blogger", title: "2. 티스토리 / 구글블로거 변형 글", expandLabel: "✨ 2,000자+ 변형 장문 늘리기" },
+      { key: "naver_cafe_band", title: "3. 네이버 블로그 / 카페 / 밴드용", expandLabel: "✨ 1,500자+ 친근 후기 늘리기" },
+      { key: "card_news", title: "4. 카드뉴스 5장 기획안", expandLabel: null },
+      { key: "shorts_script", title: "5. 쇼츠·릴스 영상 대본", expandLabel: null },
+      { key: "sns_short", title: "6. 스레드 / X / 페북 단문", expandLabel: null },
+      { key: "sales_copy", title: "7. 당근 / 카톡채널 / 라인 판매 문구", expandLabel: null }
     ];
 
     const container = document.getElementById("resultBlocks");
     container.innerHTML = "";
-    sections.forEach(([title, text], idx) => {
+    sections.forEach((sec, idx) => {
+      const txt = res[sec.key] || "";
       const div = document.createElement("div");
       div.className = "result-box";
       div.innerHTML = `
-        <div class="result-head"><h3>${title}</h3><button class="btn btn-sm btn-outline" onclick="copyBlock(${idx})">📋 복사</button></div>
+        <div class="result-head">
+          <h3>${sec.title} <span class="char-count" id="len_${idx}">(${txt.length.toLocaleString()}자)</span></h3>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            ${sec.expandLabel ? `<button class="btn btn-sm btn-purple" id="btnExp_${idx}" onclick="expandBlog(${idx}, '${sec.key}')">${sec.expandLabel}</button>` : ""}
+            <button class="btn btn-sm btn-outline" onclick="copyBlock(${idx})">📋 복사</button>
+          </div>
+        </div>
         <pre id="block_${idx}"></pre>
       `;
-      div.querySelector("pre").textContent = text || "";
+      div.querySelector("pre").textContent = txt;
       container.appendChild(div);
     });
 
@@ -565,9 +579,90 @@ async function generateAllContent() {
     container.appendChild(mediaDiv);
 
     document.getElementById("contentResult").style.display = "block";
-    showStatus("✅ 생성 완료! 원하는 AI 버튼을 눌러 이미지/영상을 바로 만들어 보세요.");
+    showStatus("✅ 1차 생성 완료! 블로그 글이 짧다면 [✨ 블로그 3종 한꺼번에 장문 확장] 버튼을 눌러 2,500자+로 늘리세요.");
   } catch (e) { showStatus("❌ 오류: " + e.message, "error"); }
   finally { btn.disabled = false; }
+}
+
+async function expandBlog(idx, fieldKey) {
+  if (!lastGeneratedData) return;
+  const bKey = lastGeneratedData.branch;
+  const b = BRANCHES[bKey];
+  const today = getTodayInfo();
+  const btn = document.getElementById(`btnExp_${idx}`);
+  const origText = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = "⏳ 작성 중...";
+  showStatus(`⏳ [${fieldKey}] 고품질 장문으로 확장 작성 중입니다 (약 10~15초)...`);
+
+  let roleGuide = "";
+  if (fieldKey === "wordpress_seo") {
+    roleGuide = `
+[목표: 워드프레스 구글 애드센스 & SEO 최적화 심층 포스팅]
+- 분량: 공백 포함 **2,500자 ~ 3,500자 이상**으로 아주 상세하고 풍부하게 작성하라. 요약하지 말고 각 문단을 깊이 있게 풀어써라.
+- 형식: HTML 소제목(<h2>, <h3>), 핵심 요약 불릿(<ul><li>), 그리고 한눈에 보는 **HTML 비교표/정리표(<table><tr><th><td>)**를 반드시 1개 이상 포함하라.
+- 필수 구성:
+  1) 독자의 공감을 부르는 도입부 (2문단)
+  2) 핵심 정보 및 단계별 상세 가이드 (소제목 3~4개 이상으로 구체적 사례, 수치, 주의사항까지 설명)
+  3) 한눈에 보는 핵심 요약표 (HTML <table>)
+  4) 실전 체크리스트 & 자주 묻는 질문(FAQ) 3가지
+  5) 마무리 및 자연스러운 링크(${lastGeneratedData.link || "관련 안내 페이지"}) 클릭 유도
+- 제목 태그(<h1>)나 마크다운 코드블록(\`\`\`html)은 쓰지 말고 순수 본문 HTML만 바로 출력하라.`;
+  } else if (fieldKey === "tistory_blogger") {
+    roleGuide = `
+[목표: 티스토리 & 구글 블로거용 검색 특화 변형 장문]
+- 분량: 공백 포함 **2,000자 ~ 2,800자 이상**으로 아주 충실하게 작성하라.
+- 중요(중복 방지): 워드프레스 글과 문장 구조, 서론, 소제목 순서, 어미를 완전히 다르게 작성하라.
+- 형식: 읽기 편한 소제목(<h2>, <h3>), 핵심 정리표(<table>), 실생활 팁, Q&A 3개를 포함하고 링크(${lastGeneratedData.link || ""})를 자연스럽게 배치하라. 코드블록(\`\`\`) 없이 순수 HTML 본문만 출력하라.`;
+  } else {
+    roleGuide = `
+[목표: 네이버 블로그 / 카페 / 밴드용 고체류시간 친근 후기형 장문]
+- 분량: 공백 포함 **1,500자 ~ 2,200자 이상**으로 정성스럽고 풍성하게 작성하라.
+- 말투: 실제 경험하고 연구해서 공유하는 듯한 친근한 구어체(~해요, ~했답니다, ~더라구요), 적절한 이모지 활용, 모바일 가독성을 위해 2~3줄마다 빈 줄(엔터)을 넣어라.
+- 필수 구성: 도입(고민 공감) → 직접 써보고 알아본 핵심 포인트 4가지 → 장단점 솔직 비교 → 자주 헷갈리는 팁 Q&A → 마무리 인사.
+- 절대 주의: 외부 링크(URL)는 본문에 직접 적지 말고, "자세한 링크나 혜택은 프로필 링크 또는 댓글로 확인해 주세요!" 형태로 자연스럽게 유도하라. HTML 태그 없이 일반 텍스트로만 작성하라.`;
+  }
+
+  const prompt = `
+오늘 날짜는 ${today.full} (${today.year}년)이다. 반드시 ${today.year}년 기준으로 쓰고 2024·2025년 등 과거 연도는 쓰지 마라.
+브랜드: ${b.name} | 말투: ${b.tone}
+주제: ${lastGeneratedData.topic}
+제목: ${lastGeneratedData.seo_title}
+핵심 메모: ${lastGeneratedData.memo || ""}
+홍보/연결 링크: ${lastGeneratedData.link || "프로필 참조"}
+
+기존 초안 참고:
+${lastGeneratedData[fieldKey] || ""}
+
+${roleGuide}
+설명이나 인사말 없이 바로 완성된 본문 글만 출력하라.`;
+
+  try {
+    let expanded = await callGeminiBase(bKey, prompt, false);
+    expanded = expanded.replace(/^```html\s*/i, "").replace(/^```\s*/i, "").replace(/```$/i, "").trim();
+
+    lastGeneratedData[fieldKey] = expanded;
+    document.getElementById(`block_${idx}`).textContent = expanded;
+    document.getElementById(`len_${idx}`).textContent = `(${expanded.length.toLocaleString()}자 - 확장완료)`;
+    showStatus(`✅ 장문 확장 완료! (${expanded.length.toLocaleString()}자) — [JSON 저장]을 누르면 이 글이 저장됩니다.`);
+  } catch (e) {
+    showStatus("❌ 장문 확장 오류: " + e.message, "error");
+  } finally {
+    btn.disabled = false;
+    btn.textContent = origText;
+  }
+}
+
+async function expandAllBlogs() {
+  const btn = document.getElementById("btnExpandAll");
+  btn.disabled = true;
+  await expandBlog(0, "wordpress_seo");
+  await new Promise(r => setTimeout(r, 1500));
+  await expandBlog(1, "tistory_blogger");
+  await new Promise(r => setTimeout(r, 1500));
+  await expandBlog(2, "naver_cafe_band");
+  btn.disabled = false;
+  showStatus("🎉 블로그 3종(워드프레스·티스토리·네이버) 모두 장문 확장이 완료되었습니다! [JSON 저장]을 눌러 보관하세요.");
 }
 
 function launchAI(idx, targetUrl) {
@@ -595,9 +690,13 @@ function downloadResult(type) {
   if (!lastGeneratedData) return;
   const safeName = (lastGeneratedData.topic || "ttoksal").replace(/[\\/:*?"<>|]/g, "").slice(0, 25);
   let content = "", mime = "text/plain", ext = "txt";
-  if (type === "json") { content = JSON.stringify(lastGeneratedData, null, 2); mime = "application/json"; ext = "json"; }
-  else {
-    content = Object.entries(lastGeneratedData).map(([k, v]) => `=== [${k}] ===\n${typeof v === 'object' ? JSON.stringify(v, null, 2) : v}\n`).join("\n");
+  if (type === "json") {
+    content = JSON.stringify(lastGeneratedData, null, 2);
+    mime = "application/json"; ext = "json";
+  } else {
+    content = Object.entries(lastGeneratedData).map(([k, v]) =>
+      `================ [${k}] ================\n${typeof v === "object" ? JSON.stringify(v, null, 2) : v}\n`
+    ).join("\n");
   }
   const blob = new Blob([content], { type: `${mime};charset=utf-8` });
   const a = document.createElement("a");
