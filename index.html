@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>똑살마루 · 인포스토리즈 통합 스튜디오 v1.6.1</title>
+  <title>똑살마루 · 인포스토리즈 통합 스튜디오 v1.6.2</title>
   <style>
     :root {
       --bg: #f4f6fb;
@@ -222,8 +222,8 @@
 <body>
 <header>
   <div>
-    <h1>똑살마루 · 인포스토리즈 통합 스튜디오 v1.6.1</h1>
-    <div class="sub">순수텍스트 분할생성(JSON 오류 원천차단) · 글자수 안전확장 · 1~6호점 SEO/GEO · 무료스톡/4종 WebP</div>
+    <h1>똑살마루 · 인포스토리즈 통합 스튜디오 v1.6.2</h1>
+    <div class="sub">제목중복제거 · 순수텍스트 분할생성 · 글자수 안전확장 · 슬롯별 스톡이미지 자동연동 · 4종 WebP</div>
   </div>
   <div class="row">
     <span class="badge" style="background:#1e293b;color:#38bdf8;">2026 기준 · 제휴/YMYL 안전모듈</span>
@@ -444,10 +444,16 @@
         <button class="btn btn-outline btn-sm" id="btnOpenFlow">🎬 Google Flow 열기</button>
         <button class="btn btn-outline btn-sm" id="btnOpenLummi">✨ Lummi 무료AI스톡</button>
       </div>
-      <div style="margin-top:10px;">
-        <div class="muted" style="margin-bottom:5px;">②번 글 이미지 슬롯 연동 빠른 검색:</div>
+      <div style="margin-top:12px; padding:10px; background:#eff6ff; border:1px solid #bfdbfe; border-radius:10px;">
+        <div style="font-size:12px; font-weight:700; color:#1e3a8a; margin-bottom:6px;">
+          ②번 글 이미지 슬롯 연동 빠른 검색 (클릭하면 바로 검색됩니다):
+        </div>
         <div class="row" id="stockQuickChips"></div>
       </div>
+      <details style="margin-top:10px;">
+        <summary>🎨 ②번 글에서 생성된 AI 이미지 슬롯 프롬프트 전체 보기 (Bing / Google Flow 복사 붙여넣기용)</summary>
+        <textarea id="stockPlanPreview" style="margin-top:8px; min-height:160px;" readonly placeholder="②번 탭에서 글을 생성하면 1~5번 슬롯별 영어 AI 프롬프트가 여기에 자동으로 표시됩니다."></textarea>
+      </details>
       <div id="stockStatus" class="status-box"></div>
       <div id="stockGrid" class="stock-grid"></div>
     </div>
@@ -541,14 +547,14 @@ const MASTER_RULES = `
    - 체크리스트: ✔ 항목
    - 표: | 항목 | 기준 | 비고 |
    - 이미지 자리표시: [📷 이미지 1 | Alt: 설명]
-2. 8단 뼈대 유지: 3문장 도입부 → 10초 3줄 핵심 요약 → 인용박스#1(>) → 기준 표/체크리스트 → 문장형 소제목 6개 이상 본문 → 인용박스#2(>) → Q&A 3~6개 → "내가 직접 정리하는 톤" 결론 + 다음 행동 1가지.
-3. 모바일 가독성: 한 문단 2~4줄, 문단 사이 빈 줄.
-4. 금지어 절대 사용 금지: 100%, 무조건, 확정, 보장, 절대, 단번에, 역대급, 최저가 확정, 치료, 완치, 낫는다, 즉시 효과, 부작용 없다, 약 대신, 무조건 오른다, 확정 수익, 리스크 없다.
-5. 사실 검증: 사용자가 적지 않은 개인 경험/수치는 지어내지 말고, 확인 필요한 최신 수치는 "공식 안내 기준 확인 필요"로 표기.
-6. 문장이 중간에 끊기지 않도록 반드시 끝인사(결론)까지 완결할 것.
+2. 본문 맨 첫 줄에 "제목: ..." 또는 글 제목을 절대 적지 말고 바로 도입부 첫 문장부터 시작할 것! (제목은 별도 제목칸에 들어갑니다)
+3. 8단 뼈대 유지: 3문장 도입부 → 10초 3줄 핵심 요약 → 인용박스#1(>) → 기준 표/체크리스트 → 문장형 소제목 6개 이상 본문 → 인용박스#2(>) → Q&A 3~6개 → "내가 직접 정리하는 톤" 결론 + 다음 행동 1가지.
+4. 모바일 가독성: 한 문단 2~4줄, 문단 사이 빈 줄.
+5. 금지어 절대 사용 금지: 100%, 무조건, 확정, 보장, 절대, 단번에, 역대급, 최저가 확정, 치료, 완치, 낫는다, 즉시 효과, 부작용 없다, 약 대신, 무조건 오른다, 확정 수익, 리스크 없다.
+6. 사실 검증: 사용자가 적지 않은 개인 경험/수치는 지어내지 말고, 확인 필요한 최신 수치는 "공식 안내 기준 확인 필요"로 표기.
+7. 문장이 중간에 끊기지 않도록 반드시 끝인사(결론)까지 완결할 것.
 `;
 
-// 전역 드래그&드롭 새 탭 열림 방지
 window.addEventListener("dragover", e => e.preventDefault());
 window.addEventListener("drop", e => e.preventDefault());
 
@@ -588,13 +594,17 @@ function initSelects() {
     const ta = document.createElement("textarea");
     ta.id = "out_" + k;
     ta.className = "tall";
-    ta.addEventListener("input", updateCharCount);
+    ta.addEventListener("input", () => {
+      updateCharCount();
+      if (k === "image_plan") syncQuickStockChips();
+    });
     div.appendChild(ta);
     wrap.appendChild(div);
   });
 
   renderSettings();
   syncWriterBranch();
+  syncQuickStockChips();
 }
 
 function syncWriterBranch() {
@@ -654,7 +664,6 @@ function updateCharCount() {
   $("currentCharCount").textContent = `현재 탭: ${val.length.toLocaleString()}자 (공백제외 ${noSpace.toLocaleString()}자)`;
 }
 
-// Gemini API 호출 (3회 재시도 + maxOutputTokens 8192)
 async function callGemini(branchId, prompt, expectJson = false) {
   const key = getBranchKey(branchId, "gemini");
   if (!key) throw new Error(`${branchId} Gemini API 키를 ⑤번 탭에서 먼저 저장해주세요.`);
@@ -700,7 +709,17 @@ function stripMarkdownNoise(str) {
     .trim();
 }
 
-// JSON 자동 복구 파서 (잘못된 \ 이스케이프/제어문자 자동 보정)
+// 본문 첫 줄에 "제목: ..." 또는 SEO 제목이 중복으로 들어온 경우 자동 제거
+function cleanBodyTitlePrefix(text) {
+  let lines = String(text || "").replace(/\r\n/g, "\n").split("\n");
+  while (lines.length && !lines[0].trim()) lines.shift();
+  if (lines.length && /^(SEO\s*)?제목\s*[:：]/i.test(lines[0].trim())) {
+    lines.shift();
+    while (lines.length && !lines[0].trim()) lines.shift();
+  }
+  return lines.join("\n").trim();
+}
+
 function safeParseJson(raw) {
   let s = raw.replace(/^```json\s*/i, "").replace(/^```\s*/i, "").replace(/```\s*$/i, "").trim();
   const first = s.indexOf("{");
@@ -709,23 +728,17 @@ function safeParseJson(raw) {
   try {
     return JSON.parse(s);
   } catch {
-    // 잘못된 역슬래시 이스케이프(\~ \' \s 등)와 줄바꿈 제어문자 자동 보정
     const fixed = s
       .replace(/\\(?!["\\/bfnrtu])/g, "\\\\")
       .replace(/[\u0000-\u0019]+/g, " ");
-    try {
-      return JSON.parse(fixed);
-    } catch {
-      return {};
-    }
+    try { return JSON.parse(fixed); } catch { return {}; }
   }
 }
 
-// 구분자 기반 파서 ([[[key]]] 형식 - JSON 오류 0%)
 function parseDelimitedSections(raw, keys) {
   const result = {};
   const text = String(raw || "");
-  keys.forEach((k, idx) => {
+  keys.forEach(k => {
     const startRe = new RegExp(`\\[\\[\\[\\s*${k}\\s*\\]\\]\\]`, "i");
     const m = startRe.exec(text);
     if (!m) { result[k] = ""; return; }
@@ -818,69 +831,66 @@ $("btnGenTopics").addEventListener("click", async () => {
   }
 });
 
-// ② 완전 분리 순차 생성 (메타만 짧은 JSON, 모든 글은 순수 텍스트!)
+// ② 완전 분리 순차 생성
 async function runSplitDraft() {
   const topic = $("wTopic").value.trim();
   if (!topic) { alert("주제를 먼저 입력해주세요."); return false; }
   const bId = $("wBranch").value;
   const ctx = buildContextPrompt();
 
-  // 1단계: 짧은 메타데이터만 생성 (파싱 오류 없음)
   setStatus("writerStatus", "1/6 SEO 제목·키워드·태그·메타설명 생성 중...", 10);
   const pMeta = `${ctx}
 위 정보에 맞는 짧은 SEO 메타정보만 JSON으로 답해줘.
 {"seo_title":"클릭하고 싶은 2026 SEO 제목","main_keyword":"메인키워드","sub_keywords":"서브1, 서브2, 서브3, 서브4","meta_description":"90~150자 클릭유도 메타설명","tags":"태그1, 태그2, 태그3, 태그4, 태그5, 태그6, 태그7, 태그8"}`;
   const dMeta = safeParseJson(await callGemini(bId, pMeta, true));
-  $("out_seo_title").value = dMeta.seo_title || topic;
+  const seoTitle = dMeta.seo_title || topic;
+  $("out_seo_title").value = seoTitle;
   $("out_main_keyword").value = dMeta.main_keyword || topic;
   $("out_sub_keywords").value = dMeta.sub_keywords || "";
   $("out_meta_description").value = dMeta.meta_description || "";
   $("out_tags").value = dMeta.tags || "";
 
-  // 2단계: 워드프레스 (순수 텍스트)
+  const noTitleRule = `참고할 글 제목은 "${seoTitle}" 입니다. 단, 본문 첫 줄에 "제목:" 이나 글 제목을 절대 적지 말고 바로 도입부 첫 문장부터 시작하세요.`;
+
   setStatus("writerStatus", "2/6 워드프레스 SEO 장문 생성 중...", 25);
   const pWp = `${ctx}
-제목: ${$("out_seo_title").value}
+${noTitleRule}
 [요청] 워드프레스에 올릴 완성 본문만 순수 텍스트로 작성해줘 (JSON 금지, 마크다운 # ** 금지).
 - 공백포함 2,800~3,600자, 8단 뼈대(■ 소제목 6개 이상, > 핵심인용구 2개, | 비교표 |, ✔ 체크리스트, Q&A 4개 이상, [📷 이미지 1~4 | Alt: 설명], 👉 바로가기 안내) 포함.
-- 마지막 결론 문장까지 절대 중간에 끊지 말고 완결할 것.`;
-  $("out_wordpress_seo").value = await ensureNotCut(bId, await callGemini(bId, pWp, false));
+- 마지막 결론 문장까지 완결할 것.`;
+  $("out_wordpress_seo").value = cleanBodyTitlePrefix(await ensureNotCut(bId, await callGemini(bId, pWp, false)));
   updateCharCount();
 
-  // 3단계: 티스토리·블로거 (순수 텍스트)
   setStatus("writerStatus", "3/6 티스토리·구글블로거 전용 글 생성 중...", 45);
   const pTis = `${ctx}
-제목: ${$("out_seo_title").value}
+${noTitleRule}
 [요청] 티스토리·구글블로거에 올릴 완성 본문만 순수 텍스트로 작성해줘 (JSON 금지, 마크다운 금지).
 - 워드프레스 글과 문장 표현·도입부·소제목 순서를 다르게 리라이팅해 중복문서를 피할 것.
 - 공백포함 2,600~3,400자, 8단 뼈대(■ 소제목 6개 이상, > 인용구 2개, | 표 |, ✔ 체크리스트, Q&A 4개, [📷 이미지 1~4 | Alt: ...], 👉 바로가기 안내) 포함.
 - 마지막 결론 문장까지 완결할 것.`;
-  $("out_tistory_blogger").value = await ensureNotCut(bId, await callGemini(bId, pTis, false));
+  $("out_tistory_blogger").value = cleanBodyTitlePrefix(await ensureNotCut(bId, await callGemini(bId, pTis, false)));
 
-  // 4단계: 네이버 블로그 일반용 (순수 텍스트)
   setStatus("writerStatus", "4/6 네이버 블로그(일반용) 생성 중...", 65);
   const pNav = `${ctx}
-제목: ${$("out_seo_title").value}
+${noTitleRule}
 [요청] 네이버 블로그 일반 검색용 완성 본문만 순수 텍스트로 작성해줘 (JSON 금지, 마크다운 금지).
 - 친근하지만 전문적인 구어체("내가 직접 정리하는 톤"), 모바일 가독성(2~3줄마다 빈 줄).
 - 공백포함 2,500~3,300자, ■ 소제목 6개 이상, > 핵심인용박스 2개, | 비교표 |, ✔ 체크리스트, Q&A 4개, [📷 이미지 1~5 | Alt: ...] 포함.
 - 마지막 결론까지 완결할 것.`;
-  $("out_naver_blog").value = await ensureNotCut(bId, await callGemini(bId, pNav, false));
+  $("out_naver_blog").value = cleanBodyTitlePrefix(await ensureNotCut(bId, await callGemini(bId, pNav, false)));
 
-  // 5단계: 네이버 홈판용 (순수 텍스트)
   setStatus("writerStatus", "5/6 네이버 블로그(홈판 피드용) 생성 중...", 80);
   const pHome = `${ctx}
-제목: ${$("out_seo_title").value}
+${noTitleRule}
 [요청] 네이버 홈판(모바일 피드 클릭·체류시간 특화) 완성 본문만 순수 텍스트로 작성해줘 (JSON 금지, 마크다운 금지).
 - 첫 3줄 안에 궁금증·공감 후킹을 강하게 넣고, 10초 요약 박스(>)와 한눈에 보는 표(| |), 짧은 호흡 문단으로 체류시간을 끌어올릴 것.
 - 공백포함 2,200~3,000자, ■ 소제목 6개, > 박스 3개, [📷 이미지 1~5 | Alt: ...], Q&A 3~5개, 마지막 행동 유도까지 완결.`;
-  $("out_naver_home").value = await ensureNotCut(bId, await callGemini(bId, pHome, false));
+  $("out_naver_home").value = cleanBodyTitlePrefix(await ensureNotCut(bId, await callGemini(bId, pHome, false)));
 
-  // 6단계: 카페·밴드·카드뉴스·쇼츠·이미지/영상 프롬프트 (구분자 텍스트 방식 → JSON 에러 0%)
   setStatus("writerStatus", "6/6 카페·밴드·카드뉴스·쇼츠·이미지 프롬프트 생성 중...", 92);
   const commKeys = ["naver_cafe","daum_cafe","naver_band","card_news","shorts_script","sns_short","sales_copy","image_plan","video_music_prompt"];
   const pComm = `${ctx}
-제목: ${$("out_seo_title").value}
+참고 제목: ${seoTitle}
 아래 9개 구분자([[[]]])를 정확히 지켜서 순수 텍스트로 각각 작성해줘 (JSON 사용 금지, 마크다운 # ** 금지):
 
 [[[naver_cafe]]]
@@ -905,7 +915,11 @@ async function runSplitDraft() {
 제휴·렌탈·상품 소개 카피 (금지어 제외, 시점/옵션 유의 포함)
 
 [[[image_plan]]]
-플랫폼별 멀티 슬롯 이미지 프롬프트 (1번 썸네일 ~ 5번 본문용까지 각 슬롯별 한글설명 / 영어스톡검색어 / AI생성영어프롬프트)
+1번 썸네일 ~ 5번 본문용까지 각 슬롯별로 반드시 아래 줄 형식을 지켜서 작성:
+[슬롯 1 - 썸네일]
+한글설명: ...
+스톡검색어: 2~4단어 영어 키워드 (예: korean cafe mobile payment)
+AI프롬프트: 상세한 영어 이미지 생성 프롬프트
 
 [[[video_music_prompt]]]
 쇼츠용 AI 영상 프롬프트(Google Flow/Pika용) + Muse AI BGM 프롬프트`;
@@ -918,11 +932,10 @@ async function runSplitDraft() {
 
   syncQuickStockChips();
   updateCharCount();
-  setStatus("writerStatus", "✅ 전체 플랫폼 초안 생성 완료! (JSON 오류 없이 6단계 분할 생성됨)", 100);
+  setStatus("writerStatus", "✅ 전체 플랫폼 초안 생성 완료! (제목 중복 제거 + 6단계 분할 생성됨)", 100);
   return true;
 }
 
-// 문장 중간 끊김 감지 시 자동 이어쓰기 1회
 async function ensureNotCut(branchId, text) {
   const t = (text || "").trim();
   if (!t) return t;
@@ -938,10 +951,9 @@ async function ensureNotCut(branchId, text) {
   }
 }
 
-// 안전한 장문 확장
 async function expandSingleField(key, targetLen, extraReq) {
   const bId = $("wBranch").value;
-  const existing = ($("out_" + key).value || "").trim();
+  const existing = cleanBodyTitlePrefix($("out_" + key).value || "");
   if (!existing) return;
   if (existing.length >= targetLen && !extraReq) return;
 
@@ -951,14 +963,13 @@ ${extraSafetyRules()}
 아래 [기존 글]의 문장과 구조는 절대 삭제하거나 줄이지 말고 100% 그대로 살린 상태에서,
 각 소제목(■) 아래에 구체적인 실전 사례·세부 기준·주의사항·체크리스트·Q&A를 훨씬 풍부하게 덧붙여 공백 포함 최소 ${targetLen}자 이상으로 확장해줘.
 ${extraReq ? `[사용자 추가 반영 요청]: ${extraReq}` : ""}
-- 순수 텍스트만 출력할 것 (JSON 금지).
+- 본문 첫 줄에 "제목:" 적지 말 것. 순수 텍스트만 출력할 것 (JSON 금지).
 - 절대 기존 글보다 짧아지거나 중간에 끊기면 안 됨.
 
 [기존 글]
 ${existing}`;
 
-  let expanded = await callGemini(bId, prompt, false);
-  expanded = await ensureNotCut(bId, expanded);
+  let expanded = cleanBodyTitlePrefix(await ensureNotCut(bId, await callGemini(bId, prompt, false)));
 
   if (expanded.length < existing.length * 0.95) {
     const addPrompt = `${MASTER_RULES}
@@ -973,20 +984,18 @@ ${existing}`;
   updateCharCount();
 }
 
-// 인간미 다듬기
 async function humanizeSingleField(key) {
   const bId = $("wBranch").value;
-  const existing = ($("out_" + key).value || "").trim();
+  const existing = cleanBodyTitlePrefix($("out_" + key).value || "");
   if (!existing) return;
   const prompt = `${MASTER_RULES}
 아래 글의 정보·표·체크리스트·[📷 이미지] 표시·분량(${existing.length}자 이상)은 그대로 유지하면서,
 AI 특유의 딱딱한 번역투나 기계적인 반복 어미만 사람이 직접 조사해서 정리해 주는 자연스러운 한국어 톤으로 다듬어줘.
-- 글자수를 줄이지 말 것. 순수 텍스트만 출력할 것.
+- 첫 줄에 "제목:" 적지 말 것. 글자수를 줄이지 말 것. 순수 텍스트만 출력할 것.
 
 [원본]
 ${existing}`;
-  let polished = await callGemini(bId, prompt, false);
-  polished = await ensureNotCut(bId, polished);
+  let polished = cleanBodyTitlePrefix(await ensureNotCut(bId, await callGemini(bId, prompt, false)));
   if (polished.length >= existing.length * 0.85) {
     $("out_" + key).value = polished;
   }
@@ -1066,7 +1075,6 @@ $("btnOneClick").addEventListener("click", async () => {
   }
 });
 
-// JSON 다운로드
 $("btnDownloadJson").addEventListener("click", () => {
   const bId = $("wBranch").value;
   const b = BRANCHES.find(x => x.id === bId);
@@ -1087,7 +1095,12 @@ $("btnDownloadJson").addEventListener("click", () => {
     tags: $("out_tags").value.trim(),
     naver_cafe_band: $("out_naver_cafe").value
   };
-  OUTPUT_KEYS.forEach(k => payload[k] = $("out_" + k).value);
+  OUTPUT_KEYS.forEach(k => {
+    const val = $("out_" + k).value;
+    payload[k] = ["wordpress_seo","tistory_blogger","naver_blog","naver_home"].includes(k)
+      ? cleanBodyTitlePrefix(val)
+      : val;
+  });
   const safeTitle = (payload.seo_title || payload.topic || "글").replace(/[\\/:*?"<>|]/g, "").slice(0, 40);
   const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
   const a = document.createElement("a");
@@ -1102,24 +1115,50 @@ $("btnCopyCurrent").addEventListener("click", async () => {
   alert("현재 탭 글이 복사되었습니다.");
 });
 
-// ③ 무료 이미지 검색
+// ③ 무료 이미지 슬롯 빠른 검색 연동 (항상 버튼이 나오도록 강화)
 function syncQuickStockChips() {
   const wrap = $("stockQuickChips");
   wrap.innerHTML = "";
-  const kw = $("out_main_keyword").value.trim();
-  const plan = $("out_image_plan").value || "";
+  const plan = ($("out_image_plan")?.value || "").trim();
+  if ($("stockPlanPreview")) $("stockPlanPreview").value = plan;
+
   const candidates = [];
-  if (kw) candidates.push(kw);
-  const engMatches = plan.match(/[A-Za-z][A-Za-z0-9 ,-]{4,40}/g) || [];
-  engMatches.slice(0, 6).forEach(m => {
-    const clean = m.trim().replace(/,$/, "");
-    if (clean.split(" ").length <= 5 && !candidates.includes(clean)) candidates.push(clean);
+  // 1) "스톡검색어:" 줄 우선 추출
+  const stockLines = [...plan.matchAll(/스톡검색어\s*[:：]\s*([^\n\r]+)/g)];
+  stockLines.forEach(m => {
+    const clean = m[1].replace(/[^A-Za-z0-9가-힣 ,-]/g, "").trim();
+    if (clean && !candidates.includes(clean)) candidates.push(clean);
   });
-  candidates.forEach((q, idx) => {
+
+  // 2) 일반 영어 프롬프트에서 핵심 검색어 추출 (단어 4개까지만)
+  if (!candidates.length && plan) {
+    const engMatches = plan.match(/[A-Za-z][A-Za-z0-9 ,-]{4,80}/g) || [];
+    engMatches.forEach(m => {
+      const words = m.trim().split(/[\s,]+/).filter(w => w.length > 2 && !/^(alt|prompt|slot|image|style|photo|realistic|high|resolution)$/i.test(w));
+      const shortQ = words.slice(0, 4).join(" ");
+      if (shortQ.length >= 4 && !candidates.includes(shortQ)) candidates.push(shortQ);
+    });
+  }
+
+  // 3) 메인 키워드 / 주제도 추가
+  const kw = ($("out_main_keyword")?.value || "").trim();
+  const topic = ($("wTopic")?.value || "").trim();
+  if (kw && !candidates.includes(kw)) candidates.push(kw);
+  else if (topic && !candidates.includes(topic)) candidates.push(topic);
+
+  if (!candidates.length) {
+    wrap.innerHTML = `<span class="muted">②번 탭에서 먼저 글을 생성하면 1~5번 이미지 슬롯 검색 버튼이 자동으로 생깁니다.</span>`;
+    return;
+  }
+
+  candidates.slice(0, 7).forEach((q, idx) => {
     const btn = document.createElement("button");
     btn.className = "btn btn-sm btn-outline";
-    btn.textContent = `슬롯${idx + 1}: ${q}`;
-    btn.addEventListener("click", () => { $("stockQuery").value = q; $("btnSearchStock").click(); });
+    btn.textContent = `🖼️ 슬롯${idx + 1}: ${q}`;
+    btn.addEventListener("click", () => {
+      $("stockQuery").value = q;
+      $("btnSearchStock").click();
+    });
     wrap.appendChild(btn);
   });
 }
@@ -1127,11 +1166,11 @@ function syncQuickStockChips() {
 $("btnSearchStock").addEventListener("click", async () => {
   const bId = $("stockBranch").value;
   const q = $("stockQuery").value.trim();
-  if (!q) { alert("검색어를 입력하세요."); return; }
+  if (!q) { alert("검색어를 입력하거나 위 슬롯 버튼을 눌러주세요."); return; }
   const src = $("stockSource").value;
   const grid = $("stockGrid");
   grid.innerHTML = "";
-  setStatus("stockStatus", "무료 상업용 이미지 검색 중...");
+  setStatus("stockStatus", `[${q}] 무료 상업용 이미지 검색 중...`);
   const results = [];
 
   try {
@@ -1154,7 +1193,7 @@ $("btnSearchStock").addEventListener("click", async () => {
       }
     }
     if (!results.length) {
-      setStatus("stockStatus", "검색 결과가 없거나 ⑤번 탭에 Pixabay/Pexels API 키가 없습니다.");
+      setStatus("stockStatus", "검색 결과가 없거나 ⑤번 탭에 Pixabay/Pexels API 키가 없습니다. (짧은 영어 단어 2~3개로 검색하면 잘 나옵니다)");
       return;
     }
     setStatus("stockStatus", `✅ ${results.length}장 검색 완료! [WebP 바로저장]을 누르면 새창 없이 바로 저장됩니다.`);
@@ -1324,7 +1363,6 @@ $("btnDownloadAllWebp").addEventListener("click", async () => {
 
 $("btnClearWebp").addEventListener("click", () => { webpItems = []; renderWebpGrid(); });
 
-// ⑤ API 키 저장
 $("btnSaveKeys").addEventListener("click", () => {
   const data = {};
   document.querySelectorAll("#settingsList input[data-b]").forEach(inp => {
@@ -1336,10 +1374,10 @@ $("btnSaveKeys").addEventListener("click", () => {
   setStatus("settingsStatus", "✅ 모든 호점 API 키가 안전하게 저장되었습니다!");
 });
 
-// 탭 전환
 function switchMainTab(tabId) {
   document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tabId));
   document.querySelectorAll(".panel").forEach(p => p.classList.toggle("active", p.id === tabId));
+  if (tabId === "tab-stock") syncQuickStockChips();
 }
 document.querySelectorAll(".tab-btn").forEach(b => b.addEventListener("click", () => switchMainTab(b.dataset.tab)));
 document.querySelectorAll("#outSubtabs .subtab-btn").forEach(b => b.addEventListener("click", () => {
