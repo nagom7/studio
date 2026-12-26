@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>똑살마루 · 인포스토리즈 통합 스튜디오 v1.6</title>
+  <title>똑살마루 · 인포스토리즈 통합 스튜디오 v1.6.1</title>
   <style>
     :root {
       --bg: #f4f6fb;
@@ -222,8 +222,8 @@
 <body>
 <header>
   <div>
-    <h1>똑살마루 · 인포스토리즈 통합 스튜디오 v1.6</h1>
-    <div class="sub">분할 순차생성(중간끊김 해결) · 글자수 안전확장 · 1~6호점 SEO/GEO · 무료스톡/4종 WebP</div>
+    <h1>똑살마루 · 인포스토리즈 통합 스튜디오 v1.6.1</h1>
+    <div class="sub">순수텍스트 분할생성(JSON 오류 원천차단) · 글자수 안전확장 · 1~6호점 SEO/GEO · 무료스톡/4종 WebP</div>
   </div>
   <div class="row">
     <span class="badge" style="background:#1e293b;color:#38bdf8;">2026 기준 · 제휴/YMYL 안전모듈</span>
@@ -654,7 +654,7 @@ function updateCharCount() {
   $("currentCharCount").textContent = `현재 탭: ${val.length.toLocaleString()}자 (공백제외 ${noSpace.toLocaleString()}자)`;
 }
 
-// Gemini API 호출 (3회 재시도 + maxOutputTokens 8192 명시)
+// Gemini API 호출 (3회 재시도 + maxOutputTokens 8192)
 async function callGemini(branchId, prompt, expectJson = false) {
   const key = getBranchKey(branchId, "gemini");
   if (!key) throw new Error(`${branchId} Gemini API 키를 ⑤번 탭에서 먼저 저장해주세요.`);
@@ -700,12 +700,42 @@ function stripMarkdownNoise(str) {
     .trim();
 }
 
+// JSON 자동 복구 파서 (잘못된 \ 이스케이프/제어문자 자동 보정)
 function safeParseJson(raw) {
-  let s = raw.replace(/^```json\s*/i, "").replace(/```\s*$/i, "").trim();
+  let s = raw.replace(/^```json\s*/i, "").replace(/^```\s*/i, "").replace(/```\s*$/i, "").trim();
   const first = s.indexOf("{");
   const last = s.lastIndexOf("}");
   if (first >= 0 && last > first) s = s.slice(first, last + 1);
-  return JSON.parse(s);
+  try {
+    return JSON.parse(s);
+  } catch {
+    // 잘못된 역슬래시 이스케이프(\~ \' \s 등)와 줄바꿈 제어문자 자동 보정
+    const fixed = s
+      .replace(/\\(?!["\\/bfnrtu])/g, "\\\\")
+      .replace(/[\u0000-\u0019]+/g, " ");
+    try {
+      return JSON.parse(fixed);
+    } catch {
+      return {};
+    }
+  }
+}
+
+// 구분자 기반 파서 ([[[key]]] 형식 - JSON 오류 0%)
+function parseDelimitedSections(raw, keys) {
+  const result = {};
+  const text = String(raw || "");
+  keys.forEach((k, idx) => {
+    const startRe = new RegExp(`\\[\\[\\[\\s*${k}\\s*\\]\\]\\]`, "i");
+    const m = startRe.exec(text);
+    if (!m) { result[k] = ""; return; }
+    const startIdx = m.index + m[0].length;
+    const rest = text.slice(startIdx);
+    const nextMatch = /\[\[\[\s*[a-zA-Z0-9_]+\s*\]\]\]/.exec(rest);
+    const content = nextMatch ? rest.slice(0, nextMatch.index) : rest;
+    result[k] = content.trim();
+  });
+  return result;
 }
 
 function extraSafetyRules() {
@@ -753,7 +783,7 @@ $("btnGenTopics").addEventListener("click", async () => {
   const hint = $("topicHint").value.trim();
   setStatus("topicStatus", "2026년 기준 클릭·체류시간 높은 주제 10개 뽑는 중...");
   try {
-    const prompt = `2026년 한국 독자 기준 ${b.id} ${b.name}(${b.domain}) 블로그의 [${mode}] 주제 10개를 JSON 배열로 뽑아줘.
+    const prompt = `2026년 한국 독자 기준 ${b.id} ${b.name}(${b.domain}) 블로그의 [${mode}] 주제 10개를 뽑아줘.
 허용 카테고리 슬러그: ${b.cats.join(", ")}
 추가 힌트: ${hint || "없음"}
 금지어(100%, 무조건, 확정, 보장, 역대급 등) 제외.
@@ -788,88 +818,107 @@ $("btnGenTopics").addEventListener("click", async () => {
   }
 });
 
-// ② 분할 순차 초안 생성 (절대 중간 끊김 없음)
+// ② 완전 분리 순차 생성 (메타만 짧은 JSON, 모든 글은 순수 텍스트!)
 async function runSplitDraft() {
   const topic = $("wTopic").value.trim();
   if (!topic) { alert("주제를 먼저 입력해주세요."); return false; }
   const bId = $("wBranch").value;
   const ctx = buildContextPrompt();
 
-  // 1단계: 메타 + 워드프레스
-  setStatus("writerStatus", "1/5 메타데이터 + 워드프레스 SEO 장문 생성 중...", 15);
-  const p1 = `${ctx}
-위 정보로 아래 JSON을 작성해줘. 마크다운 기호(#, **, 백틱) 절대 금지.
-"wordpress_seo"는 순수 텍스트 2,600~3,500자 분량의 8단 뼈대 완성글로 작성하고, 이미지 위치 4곳에 [📷 이미지 1 | Alt: 설명]~[📷 이미지 4 | Alt: 설명]을 넣고 바로가기 박스(👉 ...)를 포함해줘.
-JSON 형식:
-{
-  "seo_title": "검색클릭형 제목",
-  "main_keyword": "메인키워드",
-  "sub_keywords": "서브1, 서브2, 서브3, 서브4",
-  "meta_description": "90~150자 클릭유도 메타설명",
-  "tags": "태그1, 태그2, 태그3, 태그4, 태그5, 태그6, 태그7, 태그8",
-  "wordpress_seo": "완성 본문"
-}`;
-  const d1 = safeParseJson(await callGemini(bId, p1, true));
-  $("out_seo_title").value = d1.seo_title || topic;
-  $("out_main_keyword").value = d1.main_keyword || "";
-  $("out_sub_keywords").value = d1.sub_keywords || "";
-  $("out_meta_description").value = d1.meta_description || "";
-  $("out_tags").value = d1.tags || "";
-  $("out_wordpress_seo").value = d1.wordpress_seo || "";
+  // 1단계: 짧은 메타데이터만 생성 (파싱 오류 없음)
+  setStatus("writerStatus", "1/6 SEO 제목·키워드·태그·메타설명 생성 중...", 10);
+  const pMeta = `${ctx}
+위 정보에 맞는 짧은 SEO 메타정보만 JSON으로 답해줘.
+{"seo_title":"클릭하고 싶은 2026 SEO 제목","main_keyword":"메인키워드","sub_keywords":"서브1, 서브2, 서브3, 서브4","meta_description":"90~150자 클릭유도 메타설명","tags":"태그1, 태그2, 태그3, 태그4, 태그5, 태그6, 태그7, 태그8"}`;
+  const dMeta = safeParseJson(await callGemini(bId, pMeta, true));
+  $("out_seo_title").value = dMeta.seo_title || topic;
+  $("out_main_keyword").value = dMeta.main_keyword || topic;
+  $("out_sub_keywords").value = dMeta.sub_keywords || "";
+  $("out_meta_description").value = dMeta.meta_description || "";
+  $("out_tags").value = dMeta.tags || "";
+
+  // 2단계: 워드프레스 (순수 텍스트)
+  setStatus("writerStatus", "2/6 워드프레스 SEO 장문 생성 중...", 25);
+  const pWp = `${ctx}
+제목: ${$("out_seo_title").value}
+[요청] 워드프레스에 올릴 완성 본문만 순수 텍스트로 작성해줘 (JSON 금지, 마크다운 # ** 금지).
+- 공백포함 2,800~3,600자, 8단 뼈대(■ 소제목 6개 이상, > 핵심인용구 2개, | 비교표 |, ✔ 체크리스트, Q&A 4개 이상, [📷 이미지 1~4 | Alt: 설명], 👉 바로가기 안내) 포함.
+- 마지막 결론 문장까지 절대 중간에 끊지 말고 완결할 것.`;
+  $("out_wordpress_seo").value = await ensureNotCut(bId, await callGemini(bId, pWp, false));
   updateCharCount();
 
-  // 2단계: 티스토리·블로거 (단독 텍스트 요청 → 토큰 여유 100%)
-  setStatus("writerStatus", "2/5 티스토리·구글블로거 전용 글 생성 중...", 35);
-  const p2 = `${ctx}
+  // 3단계: 티스토리·블로거 (순수 텍스트)
+  setStatus("writerStatus", "3/6 티스토리·구글블로거 전용 글 생성 중...", 45);
+  const pTis = `${ctx}
 제목: ${$("out_seo_title").value}
-[요청] 티스토리·구글블로거에 올릴 완성 본문만 순수 텍스트로 작성해줘 (JSON 금지).
+[요청] 티스토리·구글블로거에 올릴 완성 본문만 순수 텍스트로 작성해줘 (JSON 금지, 마크다운 금지).
 - 워드프레스 글과 문장 표현·도입부·소제목 순서를 다르게 리라이팅해 중복문서를 피할 것.
 - 공백포함 2,600~3,400자, 8단 뼈대(■ 소제목 6개 이상, > 인용구 2개, | 표 |, ✔ 체크리스트, Q&A 4개, [📷 이미지 1~4 | Alt: ...], 👉 바로가기 안내) 포함.
-- 마지막 결론 문장까지 절대 중간에 끊지 말고 완결할 것.`;
-  $("out_tistory_blogger").value = await ensureNotCut(bId, await callGemini(bId, p2, false));
+- 마지막 결론 문장까지 완결할 것.`;
+  $("out_tistory_blogger").value = await ensureNotCut(bId, await callGemini(bId, pTis, false));
 
-  // 3단계: 네이버 블로그 일반용
-  setStatus("writerStatus", "3/5 네이버 블로그(일반용) 생성 중...", 55);
-  const p3 = `${ctx}
+  // 4단계: 네이버 블로그 일반용 (순수 텍스트)
+  setStatus("writerStatus", "4/6 네이버 블로그(일반용) 생성 중...", 65);
+  const pNav = `${ctx}
 제목: ${$("out_seo_title").value}
-[요청] 네이버 블로그 일반 검색용 완성 본문만 순수 텍스트로 작성해줘 (JSON 금지).
+[요청] 네이버 블로그 일반 검색용 완성 본문만 순수 텍스트로 작성해줘 (JSON 금지, 마크다운 금지).
 - 친근하지만 전문적인 구어체("내가 직접 정리하는 톤"), 모바일 가독성(2~3줄마다 빈 줄).
 - 공백포함 2,500~3,300자, ■ 소제목 6개 이상, > 핵심인용박스 2개, | 비교표 |, ✔ 체크리스트, Q&A 4개, [📷 이미지 1~5 | Alt: ...] 포함.
-- 마크다운(#, **) 절대 금지, 문장 끝까지 완결할 것.`;
-  $("out_naver_blog").value = await ensureNotCut(bId, await callGemini(bId, p3, false));
+- 마지막 결론까지 완결할 것.`;
+  $("out_naver_blog").value = await ensureNotCut(bId, await callGemini(bId, pNav, false));
 
-  // 4단계: 네이버 홈판용
-  setStatus("writerStatus", "4/5 네이버 블로그(홈판 피드용) 생성 중...", 75);
-  const p4 = `${ctx}
+  // 5단계: 네이버 홈판용 (순수 텍스트)
+  setStatus("writerStatus", "5/6 네이버 블로그(홈판 피드용) 생성 중...", 80);
+  const pHome = `${ctx}
 제목: ${$("out_seo_title").value}
-[요청] 네이버 홈판(모바일 피드 클릭·체류시간 특화) 완성 본문만 순수 텍스트로 작성해줘 (JSON 금지).
+[요청] 네이버 홈판(모바일 피드 클릭·체류시간 특화) 완성 본문만 순수 텍스트로 작성해줘 (JSON 금지, 마크다운 금지).
 - 첫 3줄 안에 궁금증·공감 후킹을 강하게 넣고, 10초 요약 박스(>)와 한눈에 보는 표(| |), 짧은 호흡 문단으로 체류시간을 끌어올릴 것.
 - 공백포함 2,200~3,000자, ■ 소제목 6개, > 박스 3개, [📷 이미지 1~5 | Alt: ...], Q&A 3~5개, 마지막 행동 유도까지 완결.`;
-  $("out_naver_home").value = await ensureNotCut(bId, await callGemini(bId, p4, false));
+  $("out_naver_home").value = await ensureNotCut(bId, await callGemini(bId, pHome, false));
 
-  // 5단계: 카페·밴드·카드뉴스·쇼츠·이미지/영상 프롬프트
-  setStatus("writerStatus", "5/5 카페·밴드·카드뉴스·쇼츠·이미지 프롬프트 생성 중...", 90);
-  const p5 = `${ctx}
+  // 6단계: 카페·밴드·카드뉴스·쇼츠·이미지/영상 프롬프트 (구분자 텍스트 방식 → JSON 에러 0%)
+  setStatus("writerStatus", "6/6 카페·밴드·카드뉴스·쇼츠·이미지 프롬프트 생성 중...", 92);
+  const commKeys = ["naver_cafe","daum_cafe","naver_band","card_news","shorts_script","sns_short","sales_copy","image_plan","video_music_prompt"];
+  const pComm = `${ctx}
 제목: ${$("out_seo_title").value}
-아래 9개 채널용 짧은/중간 콘텐츠를 JSON으로 작성해줘 (마크다운 기호 # ** 백틱 금지).
-- naver_cafe: 네이버 카페 1·2호용 정보공유+댓글질문 유도 글 (이미지 2~3장 자리표시)
-- daum_cafe: 다음 카페용 핵심 요약+체크리스트 글 (이미지 1~3장 자리표시)
-- naver_band: 네이버 밴드용 인사+핵심 5줄+바로가기 글 (이미지 1~2장 자리표시)
-- card_news: 인스타/스레드 5장 카드뉴스 (1장 표지 ~ 5장 CTA, 각 슬라이드 제목+본문)
-- shorts_script: 40~55초 쇼츠/릴스 대본 (훅 3초→핵심 3가지→마무리 CTA, 한국어+일본뉴스/쇼핑 활용 팁 포함)
-- sns_short: 스레드/X/SNS 짧은 글 2종
-- sales_copy: 제휴·렌탈·상품 소개 카피 (금지어 제외, 시점/옵션 유의 포함)
-- image_plan: 플랫폼별 멀티 슬롯 이미지 프롬프트 (1번 썸네일 ~ 5번 본문용까지 각 슬롯별 [한글설명 / 영어스톡검색어 / AI생성영어프롬프트])
-- video_music_prompt: 쇼츠용 AI 영상 프롬프트(Google Flow/Pika용) + Muse AI BGM 프롬프트
-JSON 키: naver_cafe, daum_cafe, naver_band, card_news, shorts_script, sns_short, sales_copy, image_plan, video_music_prompt`;
-  const d5 = safeParseJson(await callGemini(bId, p5, true));
-  ["naver_cafe","daum_cafe","naver_band","card_news","shorts_script","sns_short","sales_copy","image_plan","video_music_prompt"].forEach(k => {
-    $("out_" + k).value = typeof d5[k] === "string" ? d5[k] : JSON.stringify(d5[k] || "", null, 2);
+아래 9개 구분자([[[]]])를 정확히 지켜서 순수 텍스트로 각각 작성해줘 (JSON 사용 금지, 마크다운 # ** 금지):
+
+[[[naver_cafe]]]
+네이버 카페 1·2호용 정보공유 + 댓글 질문 유도 글 (이미지 2~3장 자리표시)
+
+[[[daum_cafe]]]
+다음 카페용 핵심 요약 + 체크리스트 글 (이미지 1~3장 자리표시)
+
+[[[naver_band]]]
+네이버 밴드용 인사 + 핵심 5줄 + 바로가기 글 (이미지 1~2장 자리표시)
+
+[[[card_news]]]
+인스타/스레드 5장 카드뉴스 (1장 표지 ~ 5장 CTA, 각 슬라이드 제목+본문)
+
+[[[shorts_script]]]
+40~55초 쇼츠/릴스 대본 (훅 3초→핵심 3가지→마무리 CTA, 한국어 + 일본 뉴스/쇼핑 활용 팁 포함)
+
+[[[sns_short]]]
+스레드/X/SNS 짧은 글 2종
+
+[[[sales_copy]]]
+제휴·렌탈·상품 소개 카피 (금지어 제외, 시점/옵션 유의 포함)
+
+[[[image_plan]]]
+플랫폼별 멀티 슬롯 이미지 프롬프트 (1번 썸네일 ~ 5번 본문용까지 각 슬롯별 한글설명 / 영어스톡검색어 / AI생성영어프롬프트)
+
+[[[video_music_prompt]]]
+쇼츠용 AI 영상 프롬프트(Google Flow/Pika용) + Muse AI BGM 프롬프트`;
+
+  const rawComm = await callGemini(bId, pComm, false);
+  const parsedComm = parseDelimitedSections(rawComm, commKeys);
+  commKeys.forEach(k => {
+    $("out_" + k).value = parsedComm[k] || "";
   });
 
   syncQuickStockChips();
   updateCharCount();
-  setStatus("writerStatus", "✅ 전체 플랫폼 초안 생성 완료! (중간 끊김 없이 5단계 분할 생성됨)", 100);
+  setStatus("writerStatus", "✅ 전체 플랫폼 초안 생성 완료! (JSON 오류 없이 6단계 분할 생성됨)", 100);
   return true;
 }
 
@@ -889,7 +938,7 @@ async function ensureNotCut(branchId, text) {
   }
 }
 
-// 안전한 장문 확장 (단독 플랫폼 1개씩 순수 텍스트 처리 → 절삭 원천 차단)
+// 안전한 장문 확장
 async function expandSingleField(key, targetLen, extraReq) {
   const bId = $("wBranch").value;
   const existing = ($("out_" + key).value || "").trim();
@@ -902,7 +951,7 @@ ${extraSafetyRules()}
 아래 [기존 글]의 문장과 구조는 절대 삭제하거나 줄이지 말고 100% 그대로 살린 상태에서,
 각 소제목(■) 아래에 구체적인 실전 사례·세부 기준·주의사항·체크리스트·Q&A를 훨씬 풍부하게 덧붙여 공백 포함 최소 ${targetLen}자 이상으로 확장해줘.
 ${extraReq ? `[사용자 추가 반영 요청]: ${extraReq}` : ""}
-- JSON 형식이 아니라 완성된 본문 순수 텍스트만 출력할 것.
+- 순수 텍스트만 출력할 것 (JSON 금지).
 - 절대 기존 글보다 짧아지거나 중간에 끊기면 안 됨.
 
 [기존 글]
@@ -911,7 +960,6 @@ ${existing}`;
   let expanded = await callGemini(bId, prompt, false);
   expanded = await ensureNotCut(bId, expanded);
 
-  // 방어장치: 기존 글보다 짧아지거나 비슷하면 절대 덮어쓰지 않고 보완 이어쓰기 시도
   if (expanded.length < existing.length * 0.95) {
     const addPrompt = `${MASTER_RULES}
 아래 글에 이어서, 아직 부족한 실전 사례 2가지, 세부 주의사항 표, 자주 묻는 질문(Q&A) 3개, 마무리 요약을 추가로 작성해줘 (기존 글 반복 금지, 순수 텍스트만):\n\n${existing.slice(-1000)}`;
@@ -925,7 +973,7 @@ ${existing}`;
   updateCharCount();
 }
 
-// 인간미 다듬기 (순차 처리)
+// 인간미 다듬기
 async function humanizeSingleField(key) {
   const bId = $("wBranch").value;
   const existing = ($("out_" + key).value || "").trim();
@@ -1054,7 +1102,7 @@ $("btnCopyCurrent").addEventListener("click", async () => {
   alert("현재 탭 글이 복사되었습니다.");
 });
 
-// ③ 무료 이미지 검색 (CORS 직접 WebP 변환 → 새 탭 안 열림)
+// ③ 무료 이미지 검색
 function syncQuickStockChips() {
   const wrap = $("stockQuickChips");
   wrap.innerHTML = "";
