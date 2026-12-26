@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>똑살마루 & 인포스토리즈 통합 스튜디오 v1.4</title>
+  <title>똑살마루 & 인포스토리즈 통합 스튜디오 v1.5</title>
   <style>
     :root {
       --bg: #0f172a; --card: #1e293b; --card2: #263449; --border: #334155;
@@ -12,7 +12,7 @@
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Malgun Gothic", sans-serif;
       background: var(--bg); color: var(--text); line-height: 1.55; padding-bottom: 60px;
     }
     header {
@@ -34,7 +34,7 @@
     .nav-tabs { max-width: 1200px; margin: 14px auto 0; padding: 0 14px; display: flex; flex-wrap: wrap; gap: 8px; }
     .tab-btn {
       background: var(--card); color: var(--muted); border: 1px solid var(--border);
-      padding: 10px 14px; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer; transition: 0.15s;
+      padding: 10px 14px; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer;
     }
     .tab-btn:hover { color: #fff; border-color: var(--accent); }
     .tab-btn.active { background: linear-gradient(135deg, #0284c7, #4f46e5); color: #fff; border-color: transparent; }
@@ -47,7 +47,7 @@
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
     .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
     label { display: block; font-size: 12px; color: var(--muted); margin: 8px 0 4px; font-weight: 600; }
-    input[type="text"], input[type="password"], input[type="number"], select, textarea {
+    input[type="text"], input[type="password"], select, textarea {
       width: 100%; background: #0b1220; color: var(--text); border: 1px solid var(--border);
       border-radius: 9px; padding: 9px 11px; font-size: 13px; font-family: inherit;
     }
@@ -56,9 +56,10 @@
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 6px;
       background: #0284c7; color: #fff; border: none; border-radius: 9px;
-      padding: 9px 14px; font-size: 13px; font-weight: 700; cursor: pointer; transition: 0.15s; text-decoration: none;
+      padding: 10px 14px; font-size: 13px; font-weight: 700; cursor: pointer; text-decoration: none;
     }
     .btn:hover { background: #0369a1; }
+    .btn-hero { background: linear-gradient(135deg, #059669, #0284c7); font-size: 14px; padding: 12px 18px; }
     .btn-purple { background: #4f46e5; }
     .btn-purple:hover { background: #4338ca; }
     .btn-ok { background: #059669; }
@@ -80,7 +81,6 @@
       padding: 12px; margin-bottom: 8px; display: flex; flex-wrap: wrap;
       justify-content: space-between; align-items: center; gap: 10px;
     }
-    .topic-item:hover { border-color: var(--accent); }
     .topic-title { font-size: 14px; font-weight: 700; color: #fff; }
     .topic-meta { font-size: 12px; color: var(--muted); margin-top: 3px; }
     .sub-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
@@ -100,8 +100,8 @@
     .status-bar.err { background: rgba(248,113,113,0.12); border-color: rgba(248,113,113,0.4); color: #fecaca; }
     .status-bar.ok { background: rgba(52,211,153,0.12); border-color: rgba(52,211,153,0.4); color: #a7f3d0; }
     .dropzone {
-      border: 2px dashed var(--accent); border-radius: 12px; padding: 26px; text-align: center;
-      background: rgba(56,189,248,0.05); cursor: pointer; transition: 0.15s;
+      border: 2px dashed var(--accent); border-radius: 12px; padding: 24px; text-align: center;
+      background: rgba(56,189,248,0.05); cursor: pointer;
     }
     .dropzone.dragover { background: rgba(56,189,248,0.18); border-color: #fff; }
     .img-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; margin-top: 12px; }
@@ -111,24 +111,19 @@
     }
     .img-card img { width: 100%; height: 145px; object-fit: cover; border-radius: 6px; background: #111; }
     .small { font-size: 12px; color: var(--muted); }
-    .prompt-box {
+    .prompt-card {
       background: #0b1220; border: 1px solid var(--border); border-radius: 10px;
-      padding: 12px; font-size: 13px; white-space: pre-wrap; margin-bottom: 8px;
+      padding: 10px 12px; margin-bottom: 8px; font-size: 12.5px;
     }
     .len-pill {
       display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 6px;
       background: #0b1220; border: 1px solid var(--border); color: var(--ok); font-weight: 700;
     }
-    .check-pill {
-      display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px;
-      background: rgba(52,211,153,0.1); border: 1px solid rgba(52,211,153,0.3);
-      color: #a7f3d0; padding: 3px 8px; border-radius: 999px;
-    }
     .hub-links a { font-size: 12px; color: var(--accent); text-decoration: none; margin-right: 10px; }
-    .hub-links a:hover { text-decoration: underline; }
-    .cta-preview {
-      background: #f8fafc; color: #1e293b; border: 1px solid #cbd5e1; border-left: 5px solid #0284c7;
-      border-radius: 8px; padding: 12px 14px; margin-top: 10px; font-size: 13px;
+    details summary { cursor: pointer; font-size: 12.5px; color: var(--accent); font-weight: 700; margin-top: 8px; }
+    .step-guide {
+      background: rgba(56,189,248,0.08); border: 1px solid rgba(56,189,248,0.25);
+      border-radius: 10px; padding: 10px 14px; font-size: 12.5px; margin-bottom: 14px;
     }
   </style>
 </head>
@@ -137,12 +132,12 @@
 <header>
   <div class="header-inner">
     <div>
-      <div class="logo">똑살마루 &amp; 인포스토리즈 <span>통합 스튜디오 v1.4</span> <span class="badge">마스터규격·GEO·WebP4종</span></div>
+      <div class="logo">똑살마루 &amp; 인포스토리즈 <span>통합 스튜디오 v1.5</span> <span class="badge">1클릭완성 · 네이버홈판 · 이미지슬롯</span></div>
       <div class="hub-links" style="margin-top:4px;">
-        <a href="https://nagom7.github.io/shop" target="_blank">🛒 똑살마루 샵</a>
+        <a href="https://nagom7.github.io/shop" target="_blank">🛒 샵</a>
         <a href="https://nagom7.github.io/hub" target="_blank">🧭 허브</a>
         <a href="https://nagom7.github.io/all" target="_blank">🌐 올링크</a>
-        <a href="https://ttoksal.infostoriz.com" target="_blank">6호점 도메인</a>
+        <a href="https://ttoksal.infostoriz.com" target="_blank">6호점</a>
       </div>
     </div>
     <div class="branch-pills" id="globalBranchPills"></div>
@@ -150,70 +145,67 @@
 </header>
 
 <div class="nav-tabs">
-  <button class="tab-btn active" onclick="switchTab('tab-topics', this)">1. 호점별 주제 10개 생성</button>
-  <button class="tab-btn" onclick="switchTab('tab-writer', this)">2. 글 · 카페 · 카드뉴스 · 쇼츠 생성</button>
-  <button class="tab-btn" onclick="switchTab('tab-webp', this)">3. 이미지 WebP 중복제거 (4종변형)</button>
-  <button class="tab-btn" onclick="switchTab('tab-stock', this)">4. 무료 이미지 검색 → 바로변환</button>
-  <button class="tab-btn" onclick="switchTab('tab-settings', this)">5. 호점별 API 키 · 도구 연결</button>
+  <button class="tab-btn active" onclick="switchTab('tab-topics', this)">① 주제 10개 뽑기</button>
+  <button class="tab-btn" onclick="switchTab('tab-writer', this)">② 글 · 홈판 · 카페 · 쇼츠 생성</button>
+  <button class="tab-btn" onclick="switchTab('tab-stock', this)">③ 무료이미지 검색 (자동연동)</button>
+  <button class="tab-btn" onclick="switchTab('tab-webp', this)">④ 이미지 WebP 중복제거 (4종변형)</button>
+  <button class="tab-btn" onclick="switchTab('tab-settings', this)">⑤ API 키 (처음 1번만)</button>
 </div>
 
 <div class="container">
+  <div class="step-guide">
+    <b>💡 매일 쓰는 초간단 4단계:</b> ① 주제 고르기 → ② <b>[⚡ 1클릭 완성]</b> 누르고 <b>[💾 JSON 저장]</b> → ③ <b>무료이미지</b> 슬롯 버튼 눌러 WebP로 보내기 → ④ 확장프로그램으로 블로그 등록!
+  </div>
+
   <div id="globalStatus" class="status-bar"></div>
 
   <!-- TAB 1: 주제 생성 -->
   <section id="tab-topics" class="panel active">
     <div class="card">
-      <h2>📌 <span id="t1BranchName">1호점 인포스토리즈</span> 오늘의 주제 10개 뽑기</h2>
-      <div class="grid-3">
+      <h2>📌 <span id="t1BranchName">1호점 인포스토리즈</span> 오늘의 주제 10개</h2>
+      <div class="grid-2">
         <div>
           <label>작성 모드</label>
           <select id="t1Mode">
-            <option value="standard">일반 블로그 / SEO 정보형</option>
+            <option value="standard">일반 블로그 / SEO·GEO 정보형</option>
             <option value="shopping">6호점 쇼핑 · 제휴 · 렌탈 전환형</option>
             <option value="global_news">해외(일본 구글뉴스 등) 재해석형</option>
           </select>
         </div>
         <div>
-          <label>집중할 키워드 / 세부 분야 (비워두면 자동 추천)</label>
-          <input type="text" id="t1Keyword" placeholder="예: 2026 소상공인 지원금, 자취방 무선청소기, 혈당 유산균" />
-        </div>
-        <div>
-          <label>적용될 자동 안전모듈</label>
-          <div style="padding-top:6px;" class="row">
-            <span class="check-pill">✔ SEO·GEO 구조</span>
-            <span class="check-pill">✔ YMYL/제휴 자동필터</span>
-          </div>
+          <label>집중 키워드 (비워두면 2026년 최신 인기 키워드 자동 추천)</label>
+          <input type="text" id="t1Keyword" placeholder="예: 2026 소상공인 지원금, 무선청소기, 혈당 유산균" />
         </div>
       </div>
       <div class="row" style="margin-top:12px;">
         <button class="btn" onclick="generateTopics()">✨ 주제 10개 자동 생성</button>
-        <button class="btn btn-ghost" onclick="openGoogleNewsJP()">🇯🇵 일본 구글뉴스 열기</button>
-        <button class="btn btn-ghost" onclick="openGoogleTrends()">📈 구글 트렌드 열기</button>
+        <button class="btn btn-ghost" onclick="window.open('https://news.google.com/?hl=ja&gl=JP&ceid=JP:ja','_blank')">🇯🇵 일본 구글뉴스</button>
+        <button class="btn btn-ghost" onclick="window.open('https://trends.google.co.kr/trending?geo=KR','_blank')">📈 구글 트렌드</button>
       </div>
-      <p class="small" style="margin-top:8px;">※ 현재 날짜(<span id="todayLabel"></span>) 기준, 2026년 최신 이슈 + 클릭·체류시간 높은 키워드 위주로 추천됩니다.</p>
+      <p class="small" style="margin-top:8px;">기준일: <span id="todayLabel"></span></p>
     </div>
 
     <div class="card">
-      <h2>📋 생성된 주제 목록 <span class="small">(클릭 시 [2번 글 생성 탭]으로 자동 이동)</span></h2>
+      <h2>📋 생성된 주제 <span class="small">(원하는 주제 누르면 ②번 글 생성으로 이동)</span></h2>
       <div id="topicsList"><p class="small">위에서 [✨ 주제 10개 자동 생성] 버튼을 눌러주세요.</p></div>
     </div>
   </section>
 
-  <!-- TAB 2: 원스톱 콘텐츠 생성 -->
+  <!-- TAB 2: 글 생성 -->
   <section id="tab-writer" class="panel">
     <div class="card">
-      <h2>✍️ <span id="t2BranchName">1호점</span> 마스터 규격 올인원 글 생성 <span class="badge">AI티 제거 · 8단 골격 · YMYL/제휴/재가공</span></h2>
+      <h2>✍️ <span id="t2BranchName">1호점</span> 올인원 글 생성기</h2>
 
       <div class="grid-2">
         <div>
-          <label>글 주제 / 제목 후보</label>
-          <input type="text" id="wTopic" placeholder="1번 탭에서 주제를 고르거나 직접 입력하세요" />
+          <label>글 주제 / 제목</label>
+          <input type="text" id="wTopic" placeholder="①번 탭에서 주제를 고르거나 직접 입력" />
         </div>
         <div>
           <label>작성 모드</label>
           <select id="wMode">
             <option value="standard">일반 정보 · SEO/GEO 마스터</option>
-            <option value="shopping">6호점 쇼핑 · 제휴 · 렌탈 전환형 (H모듈)</option>
+            <option value="shopping">6호점 쇼핑 · 제휴 · 렌탈 전환형</option>
             <option value="global_news">해외뉴스/일본 구글뉴스 재해석 (한+일)</option>
           </select>
         </div>
@@ -221,425 +213,308 @@
 
       <div class="grid-2">
         <div>
-          <label>제휴 링크 / 공식 안내 / 쿠팡·네이버·렌탈 링크 (선택)</label>
+          <label>제휴 링크 / 공식 안내 링크 (선택)</label>
           <input type="text" id="wLink" placeholder="https://..." />
         </div>
         <div>
-          <label>핵심 팩트 · 조건 · 가격 · 내 메모 (선택)</label>
-          <input type="text" id="wMemo" placeholder="예: 신청기간 5월까지, 월 19,900원, 주의사항 등" />
+          <label>핵심 팩트 · 조건 · 가격 · 메모 (선택)</label>
+          <input type="text" id="wMemo" placeholder="예: 5월 신청, 월 19,900원 등" />
         </div>
       </div>
 
-      <div class="card" style="background:#0b1220; margin-top:12px; padding:12px;">
-        <h3 style="margin-top:0;">🔗 벤치마킹 · 타기사 · 해외 카드뉴스 재가공 입력 (J모듈 자동 적용)</h3>
-        <div class="grid-2">
+      <details>
+        <summary>🔗 [선택] 벤치마킹 / 타기사 / 해외 카드뉴스 / 상위글 분석 내용 넣기 (필요할 때만 펼치세요)</summary>
+        <div class="grid-2" style="margin-top:6px;">
           <div>
-            <label>참고 기사/인기글/카드뉴스 출처 (매체명 · URL · 게시일)</label>
-            <input type="text" id="wBenchSource" placeholder="예: 한국경제, 2026-05-01, https://... (또는 @인스타계정)" />
+            <label>출처 (매체명 · URL · 날짜)</label>
+            <input type="text" id="wBenchSource" placeholder="확장프로그램 [1클릭 긁어오기]로 복사한 내용 중 출처" />
           </div>
           <div>
-            <label>벤치마킹할 원문 기사 / 해외 카드뉴스 내용 붙여넣기 (선택)</label>
-            <textarea id="wBenchText" style="min-height:68px;" placeholder="기사 핵심 내용, 해외 인스타/스레드 카드뉴스 번역문이나 인기글 포인트를 붙여넣으세요. (복붙 금지·팩트 추출·새 구조 재설계 자동 적용)"></textarea>
+            <label>원문 또는 상위글 분석 결과 붙여넣기</label>
+            <textarea id="wBenchText" style="min-height:70px;" placeholder="확장프로그램에서 [1클릭 긁어오기] 또는 [상위글 분석 복사] 한 내용을 Ctrl+V 하세요."></textarea>
           </div>
         </div>
-      </div>
+      </details>
 
-      <div class="row" style="margin-top:12px;">
-        <button class="btn" onclick="generateAllContent()">🚀 마스터 규격 올인원 생성 (초안+요약+프롬프트)</button>
-        <button class="btn btn-purple" onclick="expandAllBlogs()">✨ 블로그 3종 한꺼번에 장문 심화 (3,500자+)</button>
-        <button class="btn btn-warn" onclick="humanizeAllBlogs()">🧹 사람 말투·가독성·금지어 검수</button>
+      <div class="row" style="margin-top:14px;">
+        <button class="btn btn-hero" onclick="generateFullAuto()">⚡ 1클릭 완성 (초안 + 장문심화 + 말투검수 한방에!)</button>
         <button class="btn btn-ok" onclick="downloadPostJson()">💾 JSON 저장 (글저장\X호점)</button>
       </div>
-      <div class="row" style="margin-top:8px;">
-        <span class="check-pill">✔ 8단 골격(도입3문장+10초요약+인용구2개+표/체크+Q&amp;A+마무리)</span>
-        <span class="check-pill">✔ 모바일 2~4줄·빈줄1줄</span>
-        <span class="check-pill">✔ 마크다운 기호(** / ##) 완전 제거</span>
-        <span class="check-pill">✔ 이미지 위치·Alt·바로가기박스 자동삽입</span>
+
+      <details>
+        <summary>⚙️ 단계별 수동 버튼 보기 (원할 때만 따로 누르기)</summary>
+        <div class="row" style="margin-top:8px;">
+          <button class="btn btn-sm" onclick="generateAllContent()">1) 초안만 생성</button>
+          <button class="btn btn-sm btn-purple" onclick="expandAllBlogs()">2) 블로그 장문 심화</button>
+          <button class="btn btn-sm btn-warn" onclick="humanizeAllBlogs()">3) 사람 말투·금지어 검수</button>
+        </div>
+      </details>
+    </div>
+
+    <!-- 원하는 내용 더 추가하기 -->
+    <div class="card">
+      <h2>➕ 글자수/내용 더 추가하기 <span class="small">(원하는 항목만 기존 글에 자연스럽게 덧붙여 줍니다)</span></h2>
+      <div class="row">
+        <select id="extraTarget" style="max-width:210px;">
+          <option value="wp">워드프레스에 추가</option>
+          <option value="ti">티스토리·블로거에 추가</option>
+          <option value="nv">네이버 일반용에 추가</option>
+          <option value="nvHome">네이버 홈판용에 추가</option>
+        </select>
+        <input type="text" id="wExtraPrompt" style="flex:1; min-width:220px;" placeholder="예: 초보자가 자주 하는 실수 3가지와 비용 절약 팁 표를 더 추가해줘" />
+        <button class="btn btn-purple" onclick="appendExtraContent()">➕ 내용 이어붙이기</button>
       </div>
     </div>
 
     <div class="card" id="seoMetaCard" style="display:none;">
-      <h2>🔍 SEO · GEO 핵심 정보 &amp; 키워드</h2>
+      <h2>🔍 SEO · GEO 핵심 정보</h2>
       <div class="grid-2">
-        <div>
-          <label>최적화 제목 (SEO Title)</label>
-          <input type="text" id="outSeoTitle" />
-        </div>
-        <div>
-          <label>추천 카테고리 슬러그 (자동 매칭)</label>
-          <input type="text" id="outCatSlug" />
-        </div>
+        <div><label>최적화 제목</label><input type="text" id="outSeoTitle" /></div>
+        <div><label>카테고리 슬러그</label><input type="text" id="outCatSlug" /></div>
       </div>
       <div class="grid-2">
-        <div>
-          <label>주 키워드 (Main Keyword)</label>
-          <input type="text" id="outMainKw" />
-        </div>
-        <div>
-          <label>세부 키워드 (Sub/Long-tail Keywords)</label>
-          <input type="text" id="outSubKw" />
-        </div>
+        <div><label>주 키워드</label><input type="text" id="outMainKw" /></div>
+        <div><label>세부 키워드</label><input type="text" id="outSubKw" /></div>
       </div>
-      <label>메타 스크립트 / 메타 설명 (90~150자, 대상+문제+해결+결과)</label>
-      <input type="text" id="outMetaDesc" />
-      <label>태그 / 라벨 (쉼표 구분)</label>
-      <input type="text" id="outTags" />
+      <label>메타 스크립트 (90~150자)</label><input type="text" id="outMetaDesc" />
+      <label>태그 / 라벨</label><input type="text" id="outTags" />
     </div>
 
     <div class="card">
       <div class="sub-tabs">
-        <button class="sub-tab active" onclick="switchSubTab('sub-wp', this)">워드프레스 (SEO HTML) <span id="len-wp" class="len-pill">0자</span></button>
-        <button class="sub-tab" onclick="switchSubTab('sub-ti', this)">티스토리 / 블로거 <span id="len-ti" class="len-pill">0자</span></button>
-        <button class="sub-tab" onclick="switchSubTab('sub-nv', this)">네이버 블로그 <span id="len-nv" class="len-pill">0자</span></button>
-        <button class="sub-tab" onclick="switchSubTab('sub-comm', this)">네이버카페 · 다음카페 · 밴드</button>
-        <button class="sub-tab" onclick="switchSubTab('sub-sns', this)">카드뉴스 · 쇼츠 · 스레드 · 당근</button>
-        <button class="sub-tab" onclick="switchSubTab('sub-prompts', this)">이미지·영상·음악 프롬프트</button>
+        <button class="sub-tab active" onclick="switchSubTab('sub-wp', this)">워드프레스 <span id="len-wp" class="len-pill">0자</span></button>
+        <button class="sub-tab" onclick="switchSubTab('sub-ti', this)">티스·블로거 <span id="len-ti" class="len-pill">0자</span></button>
+        <button class="sub-tab" onclick="switchSubTab('sub-nv', this)">네이버 일반용 <span id="len-nv" class="len-pill">0자</span></button>
+        <button class="sub-tab" onclick="switchSubTab('sub-nvhome', this)">네이버 홈판용 <span id="len-nvhome" class="len-pill">0자</span></button>
+        <button class="sub-tab" onclick="switchSubTab('sub-comm', this)">네이버카페·다음·밴드</button>
+        <button class="sub-tab" onclick="switchSubTab('sub-sns', this)">카드·쇼츠·SNS·당근</button>
+        <button class="sub-tab" onclick="switchSubTab('sub-prompts', this)">플랫폼별 이미지·영상 프롬프트</button>
       </div>
 
       <div id="sub-wp" class="sub-content active">
         <div class="row" style="justify-content:space-between; margin-bottom:6px;">
-          <span class="small">워드프레스용 HTML (소제목 6개+, 표/체크리스트, 바로가기 박스, Q&amp;A, [📷 이미지 + Alt] 포함)</span>
-          <div class="row">
-            <button class="btn btn-purple btn-sm" onclick="expandSingle('wp')">✨ WP 3,500자+ 심화</button>
-            <button class="btn btn-sm btn-ghost" onclick="copyField('outWp')">📋 HTML 복사</button>
-          </div>
+          <span class="small">워드프레스 SEO HTML (이미지 추천: 썸네일 1 + 본문 3~4장)</span>
+          <button class="btn btn-sm btn-ghost" onclick="copyField('outWp')">📋 HTML 복사</button>
         </div>
         <textarea id="outWp" style="min-height:300px;" oninput="updateCharCounts()"></textarea>
       </div>
 
       <div id="sub-ti" class="sub-content">
         <div class="row" style="justify-content:space-between; margin-bottom:6px;">
-          <span class="small">티스토리 &amp; 구글 블로거용 (체류시간 설계 + 표/체크 + 바로가기 박스 + Q&amp;A)</span>
-          <div class="row">
-            <button class="btn btn-purple btn-sm" onclick="expandSingle('ti')">✨ 티스토리 2,800자+ 심화</button>
-            <button class="btn btn-sm btn-ghost" onclick="copyField('outTi')">📋 HTML 복사</button>
-          </div>
+          <span class="small">티스토리 &amp; 구글 블로거 HTML (이미지 추천: 썸네일 1 + 본문 2~3장)</span>
+          <button class="btn btn-sm btn-ghost" onclick="copyField('outTi')">📋 HTML 복사</button>
         </div>
         <textarea id="outTi" style="min-height:300px;" oninput="updateCharCounts()"></textarea>
       </div>
 
       <div id="sub-nv" class="sub-content">
         <div class="row" style="justify-content:space-between; margin-bottom:6px;">
-          <span class="small">네이버 블로그용 (마크다운 기호 제거 + 2~4줄 모바일 문단 + 이미지 5~8장 위치 안내)</span>
-          <div class="row">
-            <button class="btn btn-purple btn-sm" onclick="expandSingle('nv')">✨ 네이버 2,200자+ 심화</button>
-            <button class="btn btn-sm btn-ghost" onclick="copyField('outNv')">📋 본문 복사</button>
-          </div>
+          <span class="small">네이버 일반 검색용 (정보·체크·FAQ 중심 / 대표 1 + 본문 4~6장)</span>
+          <button class="btn btn-sm btn-ghost" onclick="copyField('outNv')">📋 본문 복사</button>
         </div>
         <textarea id="outNv" style="min-height:300px;" oninput="updateCharCounts()"></textarea>
+      </div>
+
+      <div id="sub-nvhome" class="sub-content">
+        <div class="row" style="justify-content:space-between; margin-bottom:6px;">
+          <span class="small">네이버 홈판용 (호기심·공감·경험 스토리형 / 시선 끄는 대표 1 + 본문 4~6장)</span>
+          <button class="btn btn-sm btn-ghost" onclick="copyField('outNvHome')">📋 홈판 본문 복사</button>
+        </div>
+        <textarea id="outNvHome" style="min-height:300px;" oninput="updateCharCounts()"></textarea>
       </div>
 
       <div id="sub-comm" class="sub-content">
         <div class="grid-3">
           <div>
-            <h3>☕ 네이버 카페용 (2곳 활용 · 이미지 1~3장) <span id="len-nvcafe" class="len-pill">0자</span></h3>
-            <p class="small">질문·공유형 커뮤니티 말투 (500~1,000자)</p>
+            <h3>☕ 네이버 카페용 (2곳 · 이미지 1~3장) <span id="len-nvcafe" class="len-pill">0자</span></h3>
             <textarea id="outNvCafe" style="min-height:210px;" oninput="updateCharCounts()"></textarea>
-            <button class="btn btn-sm btn-ghost" style="margin-top:6px;" onclick="copyField('outNvCafe')">📋 네이버카페 복사</button>
+            <button class="btn btn-sm btn-ghost" style="margin-top:6px;" onclick="copyField('outNvCafe')">📋 복사</button>
           </div>
           <div>
             <h3>💬 다음 카페용 (1곳 · 이미지 1~3장) <span id="len-daum" class="len-pill">0자</span></h3>
-            <p class="small">정보 교류·경험 공유 톤 (500~1,000자)</p>
             <textarea id="outDaumCafe" style="min-height:210px;" oninput="updateCharCounts()"></textarea>
-            <button class="btn btn-sm btn-ghost" style="margin-top:6px;" onclick="copyField('outDaumCafe')">📋 다음카페 복사</button>
+            <button class="btn btn-sm btn-ghost" style="margin-top:6px;" onclick="copyField('outDaumCafe')">📋 복사</button>
           </div>
           <div>
             <h3>📢 네이버 밴드용 (이미지 1~2장) <span id="len-band" class="len-pill">0자</span></h3>
-            <p class="small">모바일 한눈에 읽히는 요약+핵심 (300~500자)</p>
             <textarea id="outBand" style="min-height:210px;" oninput="updateCharCounts()"></textarea>
-            <button class="btn btn-sm btn-ghost" style="margin-top:6px;" onclick="copyField('outBand')">📋 밴드 복사</button>
+            <button class="btn btn-sm btn-ghost" style="margin-top:6px;" onclick="copyField('outBand')">📋 복사</button>
           </div>
         </div>
       </div>
 
       <div id="sub-sns" class="sub-content">
         <div class="grid-2">
-          <div>
-            <h3>🖼️ 카드뉴스 5장 기획안 (인스타/스레드)</h3>
-            <textarea id="outCard" style="min-height:175px;"></textarea>
-            <button class="btn btn-sm btn-ghost" style="margin-top:6px;" onclick="copyField('outCard')">📋 복사</button>
-          </div>
-          <div>
-            <h3>🎬 쇼츠·릴스 영상 대본 <span id="len-sh" class="len-pill">0자</span></h3>
-            <textarea id="outShorts" style="min-height:175px;" oninput="updateCharCounts()"></textarea>
-            <button class="btn btn-sm btn-ghost" style="margin-top:6px;" onclick="copyField('outShorts')">📋 복사</button>
-          </div>
-          <div>
-            <h3>🧵 스레드 / X / 페북 단문 <span id="len-sn" class="len-pill">0자</span></h3>
-            <textarea id="outSns" style="min-height:135px;" oninput="updateCharCounts()"></textarea>
-            <button class="btn btn-sm btn-ghost" style="margin-top:6px;" onclick="copyField('outSns')">📋 복사</button>
-          </div>
-          <div>
-            <h3>🥕 당근 / 카톡채널 / 라인 판매 문구 <span id="len-sa" class="len-pill">0자</span></h3>
-            <textarea id="outSales" style="min-height:135px;" oninput="updateCharCounts()"></textarea>
-            <button class="btn btn-sm btn-ghost" style="margin-top:6px;" onclick="copyField('outSales')">📋 복사</button>
-          </div>
+          <div><h3>🖼️ 카드뉴스 5장 기획안</h3><textarea id="outCard" style="min-height:175px;"></textarea><button class="btn btn-sm btn-ghost" style="margin-top:6px;" onclick="copyField('outCard')">📋 복사</button></div>
+          <div><h3>🎬 쇼츠·릴스 영상 대본 <span id="len-sh" class="len-pill">0자</span></h3><textarea id="outShorts" style="min-height:175px;" oninput="updateCharCounts()"></textarea><button class="btn btn-sm btn-ghost" style="margin-top:6px;" onclick="copyField('outShorts')">📋 복사</button></div>
+          <div><h3>🧵 스레드 / X / 페북 <span id="len-sn" class="len-pill">0자</span></h3><textarea id="outSns" style="min-height:135px;" oninput="updateCharCounts()"></textarea><button class="btn btn-sm btn-ghost" style="margin-top:6px;" onclick="copyField('outSns')">📋 복사</button></div>
+          <div><h3>🥕 당근 / 카톡 / 라인 <span id="len-sa" class="len-pill">0자</span></h3><textarea id="outSales" style="min-height:135px;" oninput="updateCharCounts()"></textarea><button class="btn btn-sm btn-ghost" style="margin-top:6px;" onclick="copyField('outSales')">📋 복사</button></div>
         </div>
       </div>
 
       <div id="sub-prompts" class="sub-content">
-        <div class="grid-2">
-          <div>
-            <h3>🎨 빙 이미지 / 구글 플로우 / 제미나이 영문 프롬프트</h3>
-            <div class="prompt-box" id="outImgPrompt">(생성 후 표시됩니다)</div>
-            <div class="row">
-              <button class="btn btn-sm btn-ghost" onclick="copyTextById('outImgPrompt')">📋 복사</button>
-              <a class="btn btn-sm" href="https://www.bing.com/images/create" target="_blank">Bing 이미지 열기</a>
-              <a class="btn btn-sm btn-purple" href="https://labs.google/fx/tools/flow" target="_blank">Google Flow 열기</a>
-              <a class="btn btn-sm btn-ghost" href="https://gemini.google.com/" target="_blank">Gemini 열기</a>
-            </div>
-          </div>
-          <div>
-            <h3>🎥 피클AI(Pika) 영상 / 뮤즈AI(Muse) 음악 프롬프트</h3>
-            <div class="prompt-box" id="outVidPrompt">(생성 후 표시됩니다)</div>
-            <div class="row">
-              <button class="btn btn-sm btn-ghost" onclick="copyTextById('outVidPrompt')">📋 복사</button>
-              <a class="btn btn-sm" href="https://pika.art/" target="_blank">Pickle/Pika 열기</a>
-              <a class="btn btn-sm btn-purple" href="https://muse.ai/" target="_blank">Muse AI 열기</a>
-            </div>
-          </div>
-        </div>
-        <div style="margin-top:12px;">
-          <h3>🔎 무료 스톡 이미지 검색 추천 영문 키워드 (픽사베이/펙셀스/루미)</h3>
+        <div class="row" style="justify-content:space-between; margin-bottom:8px;">
+          <span class="small">플랫폼별 적정 장수에 맞춰 자동 생성된 이미지 슬롯(썸네일+본문) · AI 프롬프트입니다.</span>
           <div class="row">
-            <input type="text" id="outStockKw" style="max-width:420px;" />
-            <button class="btn btn-sm btn-ok" onclick="sendKeywordToStockTab()">4번 탭에서 바로 검색 →</button>
+            <a class="btn btn-sm" href="https://www.bing.com/images/create" target="_blank">Bing 이미지</a>
+            <a class="btn btn-sm btn-purple" href="https://labs.google/fx/tools/flow" target="_blank">Google Flow</a>
+            <a class="btn btn-sm btn-ghost" href="https://gemini.google.com/" target="_blank">Gemini Web</a>
+            <a class="btn btn-sm btn-ok" href="https://pika.art/" target="_blank">Pickle/Pika</a>
+            <a class="btn btn-sm btn-warn" href="https://muse.ai/" target="_blank">Muse AI</a>
           </div>
         </div>
+        <div id="imagePlanList"><p class="small">글을 생성하면 플랫폼별(썸네일/본문/카드/쇼츠) 이미지 프롬프트가 각각 표시됩니다.</p></div>
+        <h3>🎥 영상 · 음악 프롬프트 (Pickle/Pika · Muse AI)</h3>
+        <div class="prompt-card" id="outVidPrompt">(생성 후 표시)</div>
+        <button class="btn btn-sm btn-ghost" onclick="copyTextById('outVidPrompt')">📋 영상·음악 프롬프트 복사</button>
       </div>
     </div>
   </section>
 
-  <!-- TAB 3: WebP 중복제거 변환기 -->
+  <!-- TAB 3: 무료 이미지 검색 (이제 ②번 글 생성과 자동 연동!) -->
+  <section id="tab-stock" class="panel">
+    <div class="card">
+      <h2>🔎 무료 상업용 이미지 검색 → 새 창 없이 바로 WebP 변환</h2>
+      <div id="stockQuickButtons" class="row" style="margin-bottom:10px;">
+        <span class="small">②번에서 글을 생성하면 여기에 [썸네일], [본문1~4], [카페], [쇼츠] 원클릭 검색 버튼이 자동으로 생깁니다.</span>
+      </div>
+      <div class="row">
+        <input type="text" id="stockQuery" placeholder="직접 검색할 영문 키워드 (글 생성 시 자동 입력됨)" style="flex:1; min-width:220px;" />
+        <button class="btn" onclick="searchStockImages()">🔍 Pixabay + Pexels 검색</button>
+        <a class="btn btn-ghost" href="https://www.lummi.ai/" target="_blank">🎨 Lummi AI 무료 고화질</a>
+      </div>
+    </div>
+    <div class="card">
+      <h2>검색 결과</h2>
+      <div id="stockGrid" class="img-grid"><p class="small">위 추천 슬롯 버튼을 누르거나 검색해 주세요.</p></div>
+    </div>
+  </section>
+
+  <!-- TAB 4: WebP 변환기 -->
   <section id="tab-webp" class="panel">
     <div class="card">
       <h2>🖼️ 이미지 WebP 변환 &amp; 플랫폼별 4종 중복제거기</h2>
-      <p class="small" style="margin-bottom:10px;">
-        EXIF 메타데이터를 100% 삭제하고 WebP로 변환합니다. <b>[플랫폼별 4종 변형 저장]</b>을 누르면 워드프레스·티스토리·블로거·네이버용으로 서로 다르게 미세 크롭/색감 처리된 파일 4개를 자동 저장합니다!
-      </p>
       <div class="grid-3">
         <div>
-          <label>중복 방지 강도 (미세 크롭 + 색감 변형)</label>
+          <label>중복 방지 (미세 크롭 + 색감)</label>
           <select id="webpAntiDup">
-            <option value="on">켜기 (2% 크롭 + 미세 색감/밝기 조정 — 추천)</option>
-            <option value="off">끄기 (단순 EXIF 삭제 + WebP 변환만)</option>
+            <option value="on">켜기 (2% 크롭 + 색감 변형 — 추천)</option>
+            <option value="off">끄기 (EXIF 삭제 + WebP 변환만)</option>
           </select>
         </div>
         <div>
-          <label>워터마크 텍스트 (비워두면 안 넣음)</label>
-          <input type="text" id="webpWatermark" placeholder="예: 똑살마루 / infostoriz.com" />
+          <label>워터마크 (비워두면 안 넣음)</label>
+          <input type="text" id="webpWatermark" placeholder="예: 똑살마루" />
         </div>
         <div>
-          <label>파일명 앞 호점 표시</label>
+          <label>호점</label>
           <input type="text" id="webpPrefix" value="1호점" readonly />
         </div>
       </div>
 
       <div id="dropzone" class="dropzone" style="margin-top:12px;" onclick="document.getElementById('webpFiles').click()">
-        📂 여기에 사진 여러 장을 <b>끌어다 놓거나</b> 클릭해서 불러오세요 (JPG, PNG, WEBP, AVIF)<br>
-        <span class="small">※ 웹페이지 전체에 새 창 열림 방지 적용됨 / 4번 탭 무료이미지도 이쪽으로 바로 보낼 수 있습니다</span>
+        📂 여기에 사진 여러 장을 <b>끌어다 놓거나</b> 클릭해서 불러오세요 (Bing/Flow에서 받은 사진도 여기에 넣으세요)
         <input type="file" id="webpFiles" accept="image/*" multiple style="display:none;" onchange="handleWebpFiles(this.files)" />
       </div>
 
       <div class="row" style="margin-top:12px;">
-        <button class="btn btn-ok" onclick="downloadAllWebp(false)">💾 변환된 WebP 1종씩 저장 (이미지\X호점)</button>
+        <button class="btn btn-ok" onclick="downloadAllWebp(false)">💾 1종씩 저장 (이미지\X호점)</button>
         <button class="btn btn-purple" onclick="downloadAllWebp(true)">✨ 플랫폼별 4종 변형 일괄 저장 (WP·티스·블로거·네이버)</button>
-        <button class="btn btn-ghost" onclick="clearWebpList()">🗑️ 목록 비우기</button>
+        <button class="btn btn-ghost" onclick="clearWebpList()">🗑️ 비우기</button>
       </div>
     </div>
 
     <div class="card">
-      <h2>변환 대기/완료 목록 (<span id="webpCount">0</span>장)</h2>
+      <h2>변환 목록 (<span id="webpCount">0</span>장)</h2>
       <div id="webpGrid" class="img-grid"></div>
     </div>
   </section>
 
-  <!-- TAB 4: 무료 이미지 추출 -->
-  <section id="tab-stock" class="panel">
-    <div class="card">
-      <h2>🔎 무료 상업용 이미지 검색 → 새 창 없이 바로 WebP 변환/저장</h2>
-      <div class="row">
-        <input type="text" id="stockQuery" placeholder="영문 키워드 추천 (예: coffee shop laptop, modern living room)" style="flex:1; min-width:220px;" />
-        <button class="btn" onclick="searchStockImages()">🔍 Pixabay + Pexels 동시 검색</button>
-        <a class="btn btn-ghost" href="https://www.lummi.ai/" target="_blank">🎨 Lummi AI 무료 고화질 열기</a>
-      </div>
-      <p class="small" style="margin-top:6px;">※ <b>[WebP 변환기로]</b>를 누르면 새 창 없이 3번 탭으로 바로 넘어가고, <b>[바로 WebP 저장]</b>은 EXIF 제거 후 즉시 저장합니다.</p>
-    </div>
-    <div class="card">
-      <h2>검색 결과</h2>
-      <div id="stockGrid" class="img-grid"><p class="small">검색어를 입력하고 검색 버튼을 눌러주세요.</p></div>
-    </div>
-  </section>
-
-  <!-- TAB 5: 호점별 API 키 & 도구 -->
+  <!-- TAB 5: API 키 -->
   <section id="tab-settings" class="panel">
     <div class="card">
       <h2>🔑 호점별 API 키 관리 (<span id="sBranchName">1호점</span>)</h2>
-      <p class="small" style="margin-bottom:10px;">입력한 키는 내 PC 브라우저(localStorage)에만 저장됩니다. 다른 호점 키가 비어 있으면 1호점 키를 자동 공유합니다.</p>
       <div class="grid-3">
-        <div>
-          <label>Gemini API Key (AI Studio 무료)</label>
-          <input type="password" id="keyGemini" placeholder="AIza..." />
-        </div>
-        <div>
-          <label>Pixabay API Key (무료)</label>
-          <input type="password" id="keyPixabay" placeholder="Pixabay 키" />
-        </div>
-        <div>
-          <label>Pexels API Key (무료, 선택)</label>
-          <input type="password" id="keyPexels" placeholder="Pexels 키" />
-        </div>
+        <div><label>Gemini API Key</label><input type="password" id="keyGemini" placeholder="AIza..." /></div>
+        <div><label>Pixabay API Key</label><input type="password" id="keyPixabay" placeholder="Pixabay 키" /></div>
+        <div><label>Pexels API Key (선택)</label><input type="password" id="keyPexels" placeholder="Pexels 키" /></div>
       </div>
       <div class="row" style="margin-top:12px;">
-        <button class="btn btn-ok" onclick="saveCurrentBranchKeys()">💾 현재 호점 키 저장</button>
-        <button class="btn btn-ghost" onclick="toggleKeyVisibility()">👁️ 키 보기/숨기기</button>
+        <button class="btn btn-ok" onclick="saveCurrentBranchKeys()">💾 키 저장</button>
+        <button class="btn btn-ghost" onclick="toggleKeyVisibility()">👁️ 보기/숨기기</button>
         <a class="btn btn-ghost" href="https://aistudio.google.com/" target="_blank">Google AI Studio</a>
-        <a class="btn btn-ghost" href="https://pixabay.com/api/docs/" target="_blank">Pixabay API 발급</a>
+        <a class="btn btn-ghost" href="https://pixabay.com/api/docs/" target="_blank">Pixabay API</a>
       </div>
     </div>
-
-    <div class="card">
-      <h2>📂 1~6호점 전체 설정 및 카테고리 슬러그 요약</h2>
-      <div id="branchSummaryGrid" class="grid-3"></div>
-    </div>
+    <div class="card"><h2>📂 1~6호점 요약</h2><div id="branchSummaryGrid" class="grid-3"></div></div>
   </section>
 </div>
 
 <script>
 const BRANCHES = [
-  {
-    id: "1호점", name: "인포스토리즈", domain: "infostoriz.com",
-    tone: "신뢰감 있고 차분하며 실질적인 정보를 친절히 정리해 주는 톤",
-    ymylDefault: true,
-    cats: ["policy-guide","life-support","housing-finance","life-stage","life-tips","saving","civil-services","digital-life","local-info","economy-guide","finance","saving-tax","job-side-hustle","travel-leisure","festivals","home-life","pet-life","mobility","review-zone","recommended-items","smart-shopping","life-safety","resource-library","qna","recommended-videos"]
-  },
-  {
-    id: "2호점", name: "토리픽", domain: "now.infostoriz.com",
-    tone: "트렌디하고 흡입력 있으며 핵심 이슈와 힐링을 균형감 있게 풀어내는 톤",
-    ymylDefault: false,
-    cats: ["domestic-issue","global-issue","hot-topics","culture-ent","fashion-beauty","world-culture","global-food","overseas-life","country-talk","travel-guide","life-trend","social-trends","ai-trends","digital-services","today-story","hot-video","recommended-video","shorts-video","hot-content","reviews","item-report","shopping-deals","healing-music","quotes","healing-message","praise-hymn","bible-message","healing-story"]
-  },
-  {
-    id: "3호점", name: "맛드리지", domain: "food-health",
-    tone: "따뜻하고 실용적이며 식재료·영양·건강 정보를 안전하고 이해하기 쉽게 전하는 톤",
-    ymylDefault: true,
-    cats: ["korean-food","world-food","traditional-food","recipes","restaurant-guide","ingredient-benefits","seasonal-food","food-storage","nutrition","food-safety","food-guide","health-info","nutrition-vitamins","health-supplements","fitness-diet","healthy-living","herb-benefits","herb-guide","herb-uses","oriental-medicine","herbal-medicine","healthy-tea","health-encyclopedia","health-qna","healthy-home","recommended-videos","reviews","healthy-items","smart-shopping"]
-  },
-  {
-    id: "4호점", name: "스페이스토리", domain: "space.infostoriz.com",
-    tone: "공간 감각이 살아 있고 실거주·렌탈·인테리어 팁을 실전 중심으로 설명하는 톤",
-    ymylDefault: false,
-    cats: ["studio-apartment","living-room","bedroom-guide","kitchen-interior","bathroom","balcony-garden","commercial-interior","diy-guide","lighting","interior-film","storage-solutions","minimal-style","modern-style","scandinavian-style","vintage-style","natural-style","global-interiors","furniture","appliances-home","digital-home","smart-home","rental-service","moving-cleaning","internet-telecom","home-security","local-contractors","editors-pick","review-guide","living-picks","video-showroom"]
-  },
-  {
-    id: "5호점", name: "리얼인사이트", domain: "real.infostoriz.com",
-    tone: "객관적 수치와 계약·세무 안전 기준을 정확하게 짚어주는 전문 분석 톤",
-    ymylDefault: true,
-    cats: ["estate-news","gov-policy","tax-tips","sale-info","subscription-guide","unranked","home-loans","rent-info","safe-contract","area-analysis","market-trend","redevelopment","global-real-estate","invest-tips","income-property","court-auctions","residential","country-homes","land","commercial-buildings","industrial-properties","law-knowledge","land-info","terms","forms","recommended-videos","qna","realty-lounge"]
-  },
-  {
-    id: "6호점", name: "똑살마루", domain: "ttoksal.infostoriz.com",
-    tone: "실사용 관점에서 장단점·대체안·가성비를 솔직하게 비교해 주는 생활 고수 톤",
-    ymylDefault: false,
-    cats: ["daily-musthaves","smart-items","reviews-comparisons","benefits-services","digital-deals","꿀팁모음","생활맥가이버"]
-  }
+  { id:"1호점", name:"인포스토리즈", domain:"infostoriz.com", tone:"신뢰감 있고 차분한 정보 정리 톤", ymylDefault:true,
+    cats:["policy-guide","life-support","housing-finance","life-stage","life-tips","saving","civil-services","digital-life","local-info","economy-guide","finance","saving-tax","job-side-hustle","travel-leisure","festivals","home-life","pet-life","mobility","review-zone","recommended-items","smart-shopping","life-safety","resource-library","qna","recommended-videos"] },
+  { id:"2호점", name:"토리픽", domain:"now.infostoriz.com", tone:"트렌디하고 흡입력 있는 이슈·힐링 톤", ymylDefault:false,
+    cats:["domestic-issue","global-issue","hot-topics","culture-ent","fashion-beauty","world-culture","global-food","overseas-life","country-talk","travel-guide","life-trend","social-trends","ai-trends","digital-services","today-story","hot-video","recommended-video","shorts-video","hot-content","reviews","item-report","shopping-deals","healing-music","quotes","healing-message","praise-hymn","bible-message","healing-story"] },
+  { id:"3호점", name:"맛드리지", domain:"food-health", tone:"따뜻하고 실용적인 건강·식재료 안내 톤", ymylDefault:true,
+    cats:["korean-food","world-food","traditional-food","recipes","restaurant-guide","ingredient-benefits","seasonal-food","food-storage","nutrition","food-safety","food-guide","health-info","nutrition-vitamins","health-supplements","fitness-diet","healthy-living","herb-benefits","herb-guide","herb-uses","oriental-medicine","herbal-medicine","healthy-tea","health-encyclopedia","health-qna","healthy-home","recommended-videos","reviews","healthy-items","smart-shopping"] },
+  { id:"4호점", name:"스페이스토리", domain:"space.infostoriz.com", tone:"공간 감각이 살아 있는 실전 인테리어·렌탈 톤", ymylDefault:false,
+    cats:["studio-apartment","living-room","bedroom-guide","kitchen-interior","bathroom","balcony-garden","commercial-interior","diy-guide","lighting","interior-film","storage-solutions","minimal-style","modern-style","scandinavian-style","vintage-style","natural-style","global-interiors","furniture","appliances-home","digital-home","smart-home","rental-service","moving-cleaning","internet-telecom","home-security","local-contractors","editors-pick","review-guide","living-picks","video-showroom"] },
+  { id:"5호점", name:"리얼인사이트", domain:"real.infostoriz.com", tone:"객관적 수치·계약·세무 안전 전문 분석 톤", ymylDefault:true,
+    cats:["estate-news","gov-policy","tax-tips","sale-info","subscription-guide","unranked","home-loans","rent-info","safe-contract","area-analysis","market-trend","redevelopment","global-real-estate","invest-tips","income-property","court-auctions","residential","country-homes","land","commercial-buildings","industrial-properties","law-knowledge","land-info","terms","forms","recommended-videos","qna","realty-lounge"] },
+  { id:"6호점", name:"똑살마루", domain:"ttoksal.infostoriz.com", tone:"실사용 관점 장단점·가성비 비교 생활고수 톤", ymylDefault:false,
+    cats:["daily-musthaves","smart-items","reviews-comparisons","benefits-services","digital-deals","꿀팁모음","생활맥가이버"] }
 ];
 
 let currentBranchId = localStorage.getItem("ttok_active_branch") || "1호점";
 let webpQueue = [];
+let currentImagePlan = [];
 
 const MASTER_RULES = `
-[마스터 작성 규격 — 반드시 100% 준수]
-1. 마크다운 기호 전면 금지: #, ##, ###, **, __, \`\`\`, --- 같은 마크다운 문법을 절대 쓰지 마라.
-   - wordpress_seo / tistory_blogger 에만 표준 HTML 태그(<h2>, <h3>, <p>, <ul>, <li>, <table>, <blockquote>, <strong>)를 사용한다.
-   - naver_blog / naver_cafe / daum_cafe / naver_band 에는 HTML 태그도 쓰지 말고, 마크다운 기호도 쓰지 말고, 깔끔한 한글 기호(■, ✔, 1), ─)와 빈 줄로만 구성한다.
-2. AI 티 완전 제거 & 사람 말투:
-   - "~에 대해 알아보겠습니다", "결론적으로", "따라서", "지금부터 살펴볼까요?", "혁신적인" 같은 상투어 금지.
-   - 담백하고 솔직하게, 과장/단정 없이, 마무리는 "내가 직접 정리하는 톤"으로 끝맺고 다음 행동 1개(저장/체크/댓글/확인)만 제안한다.
-   - 사용자가 원문/기사/출처를 제공한 경우 그 범위 밖의 사실·수치·효능·경험을 지어내지 마라.
-3. 필수 8단 글 골격 (클릭·체류시간 우선 + 정보형 4요소: 기준/체크리스트/주의사항/FAQ 포함):
-   ① 도입 3문장: 공감 1문장 + 문제 1문장 + 해결 약속 1문장
-   ② 10초 요약 3줄: "이 글에서 얻는 것" 핵심 3가지
-   ③ 인용구(한 줄 요약) 박스 #1: 극초반(도입+요약 직후)에 배치 (1~2문장, 단정·과장 금지, 조건부 표현)
-   ④ 기준/체크포인트: 비교 표(table) 또는 체크리스트 1개
-   ⑤ 본문: 최소 6개 이상의 문장형 소제목("~하는 법 / ~체크리스트 / ~주의할 점 / ~추천 기준"), 비교·방법·사용팁·주의·대체안 포함
-      - 본문 중간 적절한 위치에 이미지 삽입 자리표시자 3~5개 배치: [📷 이미지 1 | Alt: 무엇 + 핵심키워드 (15~40자)]
-      - 글당 1~3개의 바로가기 박스 배치(전환형 박스는 1개 중심, URL 직접 노출 금지):
-        ────────────────────────
-        [정보] 공식 안내 확인하기
-        요약: 조건/구성은 수시로 바뀔 수 있어 게시일도 같이 확인해요.
-        ────────────────────────
-        (또는 제휴/쇼핑 시:
-        ────────────────────────
-        [혜택] 현재가·할인 확인하기
-        요약: 옵션에 따라 가격이 달라질 수 있어 필요한 조건부터 체크하고 이동해요.
-        ────────────────────────)
-   ⑥ 인용구(한 줄 요약) 박스 #2: 중반 전환(표/체크리스트 다음 또는 결론 직전), 인용구 박스는 총 2개 권장(최대 4개 초과 금지)
-   ⑦ Q&A (자주 묻는 질문): 3~6개
-   ⑧ 마무리: 내가 직접 결론 내리는 담백한 톤 + 다음 행동 1개
-4. 모바일 가독성 규격 (강제):
-   - 1문단은 모바일 기준 2~4줄 이내로 짧게 끊고, 긴 문장은 설명 → 결론 순으로 2문장으로 나눈다.
-   - 문단과 문단 사이, 소제목 위/아래, 리스트·표 전후에는 반드시 빈 줄 1줄을 넣는다.
-5. H. 제휴/CPA/렌탈 안전모듈 (쇼핑·제휴·6호점 또는 제휴 링크 포함 시 강제):
-   - 고지 문구 1회 필수: "일부 링크는 제휴 형태로, 구매/신청 시 수수료를 제공받을 수 있습니다. 가격과 혜택은 시점 및 옵션에 따라 달라질 수 있습니다."
-   - 저품질 회피 5원칙: 본문 70% 이상 정보·비교·체크 / 단점·주의사항 1개+ 필수 / 대체 선택지 1개+ 제시(공식몰/오프라인/타옵션) / 전환형 바로가기 박스 1개 중심 / "시점/옵션에 따라 달라질 수 있어요" 포함.
-   - 금지어 사용 절대 금지 및 치환: 100%, 무조건, 확정, 보장, 절대, 단번에, 역대급, 최저가 확정 → "상황에 따라 다를 수 있어요", "시점/옵션에 따라 달라요", "도움이 될 수 있어요".
-6. I. YMYL 자동 필터 (1·3·5호점 또는 금융/지원금/대출/보험/부동산/세금/건강/영양제/법률 주제 시 강제):
-   - "개인 상황에 따라 달라질 수 있습니다." 1회+ 필수, 전문가 상담 또는 공식 확인 안내 1회 포함.
-   - 금지어: 치료, 완치, 낫는다, 즉시 효과, 부작용 없다, 누구나 효과, 보장, 확정, 절대 안전, 100% 안전, 약 대신, 약 끊어도, 처방 필요 없다, 무조건 오른다, 확정 수익, 리스크 없다.
-7. N. 메타 스크립트 규칙: 90~150자 내외, [대상 + 문제 + 해결 + 결과] 한 문장, 과장 금지.
+[마스터 규격 — 100% 준수]
+1. 마크다운 기호(#, ##, **, \`\`\`) 전면 금지!
+   - wordpress_seo / tistory_blogger: 표준 HTML 태그(<h2>, <h3>, <p>, <ul>, <li>, <table>, <blockquote>, <strong>)만 사용.
+   - naver_blog / naver_home / naver_cafe / daum_cafe / naver_band: HTML 태그와 마크다운 기호 절대 금지. 소제목은 반드시 줄 맨 앞에 "■ "를 붙이고, 인용구/핵심요약은 "> "를 붙이고, 체크항목은 "✔ "를 붙이며, 바로가기 박스는 ──────── 구분선 2줄로 감싸라.
+2. AI 티 제거 & 사람 말투: "~에 대해 알아보겠습니다", "결론적으로", "따라서", "혁신적인" 금지. 담백·솔직한 톤, 마무리는 "내가 직접 정리하는 톤" + 다음 행동 1개.
+3. 필수 8단 골격(기준·체크리스트·주의사항·FAQ 포함):
+   도입 3문장(공감1+문제1+약속1) → 10초 요약 3줄 → 인용구 박스 #1 → 비교표 또는 체크리스트 → 본문(문장형 소제목 최소 6개 + [📷 이미지 N | Alt: ...] 표시) → 바로가기 박스(URL 직접 노출 금지) → 인용구 박스 #2 → Q&A 3~6개 → 마무리.
+4. 모바일 가독성: 1문단 2~4줄 이내, 문단·소제목·표 앞뒤 빈 줄 1줄 강제.
+5. H. 제휴 안전모듈(쇼핑/제휴/6호점): 고지 문구 1회 필수("일부 링크는 제휴 형태로, 구매/신청 시 수수료를 제공받을 수 있습니다. 가격과 혜택은 시점 및 옵션에 따라 달라질 수 있습니다."), 단점/주의사항 1개+, 대체안 1개+, 금지어(100%, 무조건, 확정, 보장, 절대, 단번에, 역대급, 최저가 확정) 차단.
+6. I. YMYL 필터(1·3·5호점 또는 금융/지원금/부동산/세금/건강/법률): "개인 상황에 따라 달라질 수 있습니다." 필수, 공식확인/전문가상담 안내, 치료/완치/무조건 오른다 등 금지.
+7. N. 메타 스크립트: 90~150자(대상+문제+해결+결과).
 `;
 
 function getTodayInfo() {
   const now = new Date();
-  const y = now.getFullYear();
-  const m = String(now.getMonth() + 1).padStart(2, "0");
-  const d = String(now.getDate()).padStart(2, "0");
-  const days = ["일", "월", "화", "수", "목", "금", "토"];
-  return { y, m, d, full: `${y}년 ${m}월 ${d}일 (${days[now.getDay()]}요일)`, iso: `${y}-${m}-${d}` };
+  const y = now.getFullYear(), m = String(now.getMonth()+1).padStart(2,"0"), d = String(now.getDate()).padStart(2,"0");
+  return { y, full: `${y}년 ${m}월 ${d}일` };
 }
-
-function getBranch(id = currentBranchId) {
-  return BRANCHES.find(b => b.id === id) || BRANCHES[0];
-}
-
-function getAllKeys() {
-  try { return JSON.parse(localStorage.getItem("ttok_branch_keys") || "{}"); }
-  catch { return {}; }
-}
-
-function getKeyForBranch(type, branchId = currentBranchId) {
+function getBranch(id = currentBranchId) { return BRANCHES.find(b => b.id === id) || BRANCHES[0]; }
+function getAllKeys() { try { return JSON.parse(localStorage.getItem("ttok_branch_keys") || "{}"); } catch { return {}; } }
+function getKeyForBranch(type) {
   const all = getAllKeys();
-  const direct = all[branchId]?.[type];
-  if (direct && direct.trim()) return direct.trim();
-  const b1 = all["1호점"]?.[type];
-  if (b1 && b1.trim()) return b1.trim();
-  for (const b of BRANCHES) {
-    if (all[b.id]?.[type]?.trim()) return all[b.id][type].trim();
-  }
+  if (all[currentBranchId]?.[type]?.trim()) return all[currentBranchId][type].trim();
+  if (all["1호점"]?.[type]?.trim()) return all["1호점"][type].trim();
+  for (const b of BRANCHES) if (all[b.id]?.[type]?.trim()) return all[b.id][type].trim();
   return "";
 }
-
 function showStatus(msg, type = "info") {
   const el = document.getElementById("globalStatus");
   el.textContent = msg;
   el.className = "status-bar show" + (type === "err" ? " err" : type === "ok" ? " ok" : "");
 }
-
 function switchTab(tabId, btn) {
   document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
   document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
   document.getElementById(tabId).classList.add("active");
   if (btn) btn.classList.add("active");
 }
-
 function switchSubTab(subId, btn) {
   document.querySelectorAll(".sub-content").forEach(c => c.classList.remove("active"));
   document.querySelectorAll(".sub-tab").forEach(b => b.classList.remove("active"));
   document.getElementById(subId).classList.add("active");
   if (btn) btn.classList.add("active");
 }
-
 function renderBranchPills() {
   const wrap = document.getElementById("globalBranchPills");
   wrap.innerHTML = "";
@@ -651,7 +526,6 @@ function renderBranchPills() {
     wrap.appendChild(btn);
   });
 }
-
 function selectBranch(branchId) {
   currentBranchId = branchId;
   localStorage.setItem("ttok_active_branch", branchId);
@@ -660,25 +534,15 @@ function selectBranch(branchId) {
   document.getElementById("t2BranchName").textContent = `${b.id} ${b.name}`;
   document.getElementById("sBranchName").textContent = `${b.id} ${b.name}`;
   document.getElementById("webpPrefix").value = b.id;
-  if (b.id === "6호점") {
-    document.getElementById("t1Mode").value = "shopping";
-    document.getElementById("wMode").value = "shopping";
-  } else if (b.id === "2호점") {
-    document.getElementById("t1Mode").value = "standard";
-    document.getElementById("wMode").value = "standard";
-  }
-  renderBranchPills();
-  loadBranchKeysToForm();
+  if (b.id === "6호점") { document.getElementById("t1Mode").value = "shopping"; document.getElementById("wMode").value = "shopping"; }
+  renderBranchPills(); loadBranchKeysToForm();
 }
-
 function loadBranchKeysToForm() {
-  const all = getAllKeys();
-  const cur = all[currentBranchId] || {};
+  const cur = getAllKeys()[currentBranchId] || {};
   document.getElementById("keyGemini").value = cur.gemini || "";
   document.getElementById("keyPixabay").value = cur.pixabay || "";
   document.getElementById("keyPexels").value = cur.pexels || "";
 }
-
 function saveCurrentBranchKeys() {
   const all = getAllKeys();
   all[currentBranchId] = {
@@ -688,61 +552,38 @@ function saveCurrentBranchKeys() {
   };
   localStorage.setItem("ttok_branch_keys", JSON.stringify(all));
   renderBranchSummary();
-  showStatus(`✅ ${currentBranchId} API 키가 브라우저에 저장되었습니다.`, "ok");
+  showStatus(`✅ ${currentBranchId} API 키 저장 완료!`, "ok");
 }
-
 function toggleKeyVisibility() {
-  ["keyGemini", "keyPixabay", "keyPexels"].forEach(id => {
-    const el = document.getElementById(id);
-    el.type = el.type === "password" ? "text" : "password";
-  });
+  ["keyGemini","keyPixabay","keyPexels"].forEach(id => { const el = document.getElementById(id); el.type = el.type === "password" ? "text" : "password"; });
 }
-
 function renderBranchSummary() {
-  const wrap = document.getElementById("branchSummaryGrid");
   const all = getAllKeys();
-  wrap.innerHTML = BRANCHES.map(b => {
+  document.getElementById("branchSummaryGrid").innerHTML = BRANCHES.map(b => {
     const k = all[b.id] || {};
-    return `
-      <div class="card" style="margin:0; background:#0b1220;">
-        <h3>${b.id} ${b.name}</h3>
-        <div class="small">도메인: ${b.domain}</div>
-        <div class="small">카테고리: ${b.cats.length}개</div>
-        <div class="small" style="margin-top:4px;">
-          Gemini: ${k.gemini ? "✅ 전용키" : "↩️ 1호점공유"} |
-          Pixabay: ${k.pixabay ? "✅" : "↩️"}
-        </div>
-      </div>`;
+    return `<div class="card" style="margin:0;background:#0b1220;"><h3>${b.id} ${b.name}</h3><div class="small">${b.domain} | 카테고리 ${b.cats.length}개</div><div class="small">Gemini:${k.gemini?"✅":"↩️공유"} Pixabay:${k.pixabay?"✅":"↩️공유"}</div></div>`;
   }).join("");
 }
 
 function stripMarkdownArtifacts(text, keepHtml = false) {
   if (!text) return "";
-  let s = String(text);
-  s = s.replace(/^```(?:html|json|markdown)?\s*/gi, "").replace(/```\s*$/gi, "");
-  s = s.replace(/\*\*(.+?)\*\*/g, keepHtml ? "<strong>$1</strong>" : "$1");
-  s = s.replace(/__(.+?)__/g, keepHtml ? "<strong>$1</strong>" : "$1");
+  let s = String(text).replace(/^```(?:html|json|markdown)?\s*/gi, "").replace(/```\s*$/gi, "");
+  s = s.replace(/\*\*(.+?)\*\*/g, keepHtml ? "<strong>$1</strong>" : "$1").replace(/__(.+?)__/g, keepHtml ? "<strong>$1</strong>" : "$1");
   if (!keepHtml) {
-    s = s.replace(/^#{1,6}\s+/gm, "■ ");
-    s = s.replace(/<\/?(p|div|h1|h2|h3|h4|blockquote)[^>]*>/gi, "\n");
-    s = s.replace(/<br\s*\/?>/gi, "\n");
-    s = s.replace(/<\/?(strong|b|em|i|ul|ol|table|tr|th|td)[^>]*>/gi, "");
-    s = s.replace(/<li[^>]*>/gi, "✔ ");
-    s = s.replace(/<\/li>/gi, "\n");
-    s = s.replace(/<[^>]+>/g, "");
+    s = s.replace(/^#{1,6}\s+/gm, "■ ").replace(/<\/?(p|div|h1|h2|h3|h4|blockquote)[^>]*>/gi, "\n").replace(/<br\s*\/?>/gi, "\n")
+         .replace(/<\/?(strong|b|em|i|ul|ol|table|tr|th|td)[^>]*>/gi, "").replace(/<li[^>]*>/gi, "✔ ").replace(/<\/li>/gi, "\n").replace(/<[^>]+>/g, "");
   } else {
-    s = s.replace(/^###\s+(.+)$/gm, "<h3>$1</h3>");
-    s = s.replace(/^##\s+(.+)$/gm, "<h2>$1</h2>");
-    s = s.replace(/^#\s+(.+)$/gm, "<h2>$1</h2>");
+    s = s.replace(/^###\s+(.+)$/gm, "<h3>$1</h3>").replace(/^#{1,2}\s+(.+)$/gm, "<h2>$1</h2>");
   }
   return s.replace(/\n{3,}/g, "\n\n").trim();
 }
 
 function updateCharCounts() {
-  const strip = (s) => (s || "").replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim().length;
+  const strip = s => (s || "").replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim().length;
   document.getElementById("len-wp").textContent = strip(document.getElementById("outWp").value) + "자";
   document.getElementById("len-ti").textContent = strip(document.getElementById("outTi").value) + "자";
   document.getElementById("len-nv").textContent = document.getElementById("outNv").value.trim().length + "자";
+  document.getElementById("len-nvhome").textContent = document.getElementById("outNvHome").value.trim().length + "자";
   document.getElementById("len-nvcafe").textContent = document.getElementById("outNvCafe").value.trim().length + "자";
   document.getElementById("len-daum").textContent = document.getElementById("outDaumCafe").value.trim().length + "자";
   document.getElementById("len-band").textContent = document.getElementById("outBand").value.trim().length + "자";
@@ -753,485 +594,393 @@ function updateCharCounts() {
 
 async function callGemini(promptText, expectJson = false, retries = 3) {
   const apiKey = getKeyForBranch("gemini");
-  if (!apiKey) {
-    switchTab("tab-settings", document.querySelectorAll(".tab-btn")[4]);
-    throw new Error("Gemini API 키가 없습니다. [5번 탭]에서 1호점 Gemini API 키를 입력·저장해 주세요.");
-  }
+  if (!apiKey) { switchTab("tab-settings", document.querySelectorAll(".tab-btn")[4]); throw new Error("Gemini API 키를 먼저 입력·저장해 주세요."); }
   const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(apiKey)}`;
-  const body = {
-    contents: [{ parts: [{ text: promptText }] }],
-    generationConfig: { temperature: 0.72, maxOutputTokens: 8192 }
-  };
+  const body = { contents: [{ parts: [{ text: promptText }] }], generationConfig: { temperature: 0.72, maxOutputTokens: 8192 } };
   if (expectJson) body.generationConfig.responseMimeType = "application/json";
 
-  for (let attempt = 1; attempt <= retries; attempt++) {
-    const res = await fetch(url, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(body)
-    });
+  for (let a = 1; a <= retries; a++) {
+    const res = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
     if (res.ok) {
-      const data = await res.json();
-      const text = data.candidates?.[0]?.content?.parts?.[0]?.text || "";
-      if (!text) throw new Error("Gemini 응답이 비어 있습니다.");
-      return text;
+      const d = await res.json();
+      return d.candidates?.[0]?.content?.parts?.[0]?.text || "";
     }
-    const errText = await res.text();
-    if ((res.status === 503 || res.status === 429) && attempt < retries) {
-      showStatus(`⏳ 구글 서버 혼잡(${res.status}) — ${attempt}/${retries}회 자동 재시도 중...`);
+    if ((res.status === 503 || res.status === 429) && a < retries) {
+      showStatus(`⏳ 구글 서버 혼잡(${res.status}) — ${a}/${retries}회 자동 재시도 중...`);
       await new Promise(r => setTimeout(r, 3000));
       continue;
     }
-    throw new Error(`Gemini API 오류 (${res.status}): ${errText}`);
+    throw new Error(`Gemini 오류 (${res.status}): ${await res.text()}`);
   }
 }
+function parseJsonSafe(raw) { return JSON.parse(raw.replace(/^```json\s*/i, "").replace(/```$/i, "").trim()); }
 
-function parseJsonSafe(raw) {
-  const cleaned = raw.replace(/^```json\s*/i, "").replace(/```$/i, "").trim();
-  return JSON.parse(cleaned);
-}
-
-// 1. 주제 10개 생성
+// 1. 주제 생성
 async function generateTopics() {
-  const b = getBranch();
-  const mode = document.getElementById("t1Mode").value;
-  const kw = document.getElementById("t1Keyword").value.trim();
-  const today = getTodayInfo();
-  showStatus(`⏳ ${b.id} ${b.name} ${today.y}년 최신 주제 10개 생성 중...`);
-
-  const modeDesc = mode === "shopping"
-    ? "쿠팡/네이버/렌탈/제휴/위탁판매 전환율이 높은 생활밀착 쇼핑·비교·추천형"
-    : mode === "global_news"
-    ? "일본 구글뉴스 등 해외 화제 뉴스·생활꿀팁을 한국 독자 관점으로 재해석할 주제"
-    : "검색 노출과 체류시간, 수익성이 높은 정보형(기준·체크리스트·주의사항·FAQ 적합)";
-
-  const prompt = `오늘 날짜는 ${today.full} (${today.y}년)이다. 2024년이나 2025년을 현재처럼 쓰지 마라.
-너는 한국 상위 1% SEO·GEO·수익형 블로그 기획자다.
-호점: ${b.id} ${b.name} (${b.domain})
-카테고리 후보: ${b.cats.join(", ")}
-작성 유형: ${modeDesc}
-사용자 지정 키워드: ${kw || "자동 추천 (2026년 시즌·트렌드·검색수요 반영)"}
-
-과장/금지어(100%, 무조건, 확정, 보장, 절대)를 뺀 클릭율 높은 주제 10개를 JSON 배열로만 출력하라.
-형식:
-[
-  {"title":"제목","main_keyword":"주키워드","sub_keywords":["세부1","세부2"],"category":"카테고리슬러그","hook":"클릭 이유 및 검색의도"}
-]`;
+  const b = getBranch(), mode = document.getElementById("t1Mode").value, kw = document.getElementById("t1Keyword").value.trim(), today = getTodayInfo();
+  showStatus(`⏳ ${b.id} ${today.y}년 주제 10개 생성 중...`);
+  const prompt = `오늘 날짜는 ${today.full} (${today.y}년)이다. 2024/2025년을 현재처럼 쓰지 마라.
+호점: ${b.id} ${b.name} (${b.domain}) | 카테고리: ${b.cats.join(", ")}
+모드: ${mode} | 키워드: ${kw || "2026년 시즌 최신 인기 주제 자동 추천"}
+금지어(100%, 무조건, 확정, 보장) 제외하고 클릭율 높은 주제 10개를 JSON 배열로만 출력:
+[{"title":"제목","main_keyword":"주키워드","sub_keywords":["세부1","세부2"],"category":"슬러그","hook":"검색의도"}]`;
 
   try {
-    const raw = await callGemini(prompt, true);
-    const list = parseJsonSafe(raw);
+    const list = parseJsonSafe(await callGemini(prompt, true));
     const wrap = document.getElementById("topicsList");
     wrap.innerHTML = "";
     list.forEach((item, idx) => {
-      const row = document.createElement("div");
-      row.className = "topic-item";
+      const row = document.createElement("div"); row.className = "topic-item";
       const info = document.createElement("div");
-      const tDiv = document.createElement("div");
-      tDiv.className = "topic-title";
-      tDiv.textContent = `${idx + 1}. ${item.title || ""}`;
-      const mDiv = document.createElement("div");
-      mDiv.className = "topic-meta";
-      const subs = Array.isArray(item.sub_keywords) ? item.sub_keywords.join(", ") : "";
-      mDiv.textContent = `카테고리: ${item.category || "-"} | 주키워드: ${item.main_keyword || "-"} (${subs}) | ${item.hook || ""}`;
-      info.appendChild(tDiv);
-      info.appendChild(mDiv);
-
-      const btn = document.createElement("button");
-      btn.className = "btn btn-sm";
-      btn.textContent = "이걸로 글쓰기 →";
-      btn.addEventListener("click", () => pickTopic(item.title || "", item.category || "", mode));
-
-      row.appendChild(info);
-      row.appendChild(btn);
-      wrap.appendChild(row);
+      info.innerHTML = `<div class="topic-title">${idx+1}. ${item.title||""}</div><div class="topic-meta">카테고리:${item.category||"-"} | 키워드:${item.main_keyword||"-"} | ${item.hook||""}</div>`;
+      const btn = document.createElement("button"); btn.className = "btn btn-sm"; btn.textContent = "이걸로 글쓰기 →";
+      btn.addEventListener("click", () => {
+        document.getElementById("wTopic").value = item.title || "";
+        document.getElementById("wMode").value = mode;
+        if (item.category) document.getElementById("outCatSlug").value = item.category;
+        switchTab("tab-writer", document.querySelectorAll(".tab-btn")[1]);
+      });
+      row.appendChild(info); row.appendChild(btn); wrap.appendChild(row);
     });
-    showStatus(`✅ ${b.id} ${today.y}년 기준 주제 10개 생성 완료!`, "ok");
-  } catch (e) {
-    showStatus("❌ " + e.message, "err");
-  }
+    showStatus(`✅ 주제 10개 생성 완료!`, "ok");
+  } catch (e) { showStatus("❌ " + e.message, "err"); }
 }
 
-function pickTopic(title, cat, mode) {
-  document.getElementById("wTopic").value = title;
-  document.getElementById("wMode").value = mode || "standard";
-  if (cat) document.getElementById("outCatSlug").value = cat;
-  switchTab("tab-writer", document.querySelectorAll(".tab-btn")[1]);
+// 2. 1클릭 완전 자동 생성
+async function generateFullAuto() {
+  try {
+    showStatus("⚡ [1/3단계] 마스터 규격 올인원 초안 + 이미지 슬롯 생성 중...");
+    const ok = await generateAllContent(true);
+    if (!ok) return;
+    showStatus("⚡ [2/3단계] 워드프레스·티스토리·네이버 일반/홈판 장문 심화 중...");
+    await expandAllBlogs(true);
+    showStatus("⚡ [3/3단계] 사람 말투 · 금지어 · 모바일 가독성 최종 검수 중...");
+    await humanizeAllBlogs(true);
+    showStatus("🎉 1클릭 완전 자동 생성 완료! 이제 [💾 JSON 저장] 누른 뒤 ③ 무료이미지 탭으로 넘어가세요!", "ok");
+  } catch (e) { showStatus("❌ 진행 중 오류: " + e.message, "err"); }
 }
 
-function openGoogleNewsJP() { window.open("https://news.google.com/?hl=ja&gl=JP&ceid=JP:ja", "_blank"); }
-function openGoogleTrends() { window.open("https://trends.google.co.kr/trending?geo=KR", "_blank"); }
-
-// 2. 마스터 규격 올인원 생성
-async function generateAllContent() {
+async function generateAllContent(silent = false) {
   const topic = document.getElementById("wTopic").value.trim();
-  if (!topic) { showStatus("⚠️ 글 주제를 먼저 입력하세요.", "err"); return; }
-
-  const b = getBranch();
-  const mode = document.getElementById("wMode").value;
-  const link = document.getElementById("wLink").value.trim();
-  const memo = document.getElementById("wMemo").value.trim();
-  const benchSource = document.getElementById("wBenchSource").value.trim();
-  const benchText = document.getElementById("wBenchText").value.trim();
+  if (!topic) { showStatus("⚠️ 글 주제를 먼저 입력하세요.", "err"); return false; }
+  const b = getBranch(), mode = document.getElementById("wMode").value;
+  const link = document.getElementById("wLink").value.trim(), memo = document.getElementById("wMemo").value.trim();
+  const benchSource = document.getElementById("wBenchSource").value.trim(), benchText = document.getElementById("wBenchText").value.trim();
   const today = getTodayInfo();
+  if (!silent) showStatus(`⏳ ${b.id} 마스터 초안 생성 중...`);
 
-  showStatus(`⏳ ${b.id} 마스터 규격 올인원 생성 중... (10~20초 소요)`);
+  const benchRule = (benchSource || benchText) ? `
+[J. 벤치마킹/타기사 재가공 규칙]
+- 원문 복붙 절대 금지, 사실만 추출해 새 구조로 재설계, 없는 수치/경험 지어내기 금지, 글 끝에 출처(${benchSource || "제공 원문"}) 표기.` : "";
 
-  const hasBench = Boolean(benchSource || benchText);
-  const benchRule = hasBench ? `
-[J. 타기사·인기글·해외카드뉴스 재가공 안전모듈 강제 적용]
-- 제공된 원문/출처 문장 복붙 절대 금지. 기사 요약이 아니라 "그래서 독자가 뭘 해야 하는지" 검색 의도 1개로 구조를 새로 짠다.
-- 원문 소제목·순서 복제 금지. 사실(날짜/수치/발표주체/변경점)만 추출하고 없는 사실은 지어내지 마라.
-- 전후 비교표, 체크리스트, 실무 팁 등 추가 가치를 최소 2개 이상 넣어라.
-- 글 마지막에 아래 출처 표기 포함:
-  출처: ${benchSource || "제공 원문 기준"}` : "";
-
-  const modePrompt = mode === "shopping"
-    ? "6호점 쇼핑/제휴/렌탈 전환 모드: H. 제휴 안전모듈을 100% 적용하고, 비교표·단점/주의사항·대체안·제휴 고지·[혜택] 바로가기 박스를 넣는다."
-    : mode === "global_news"
-    ? "해외/일본 뉴스 재해석 모드: 한국 독자 관점으로 8단 골격을 재구성하고, shorts_script에는 한국어 45초 대본과 일본어 45초 대본을 모두 포함한다."
-    : "일반 정보·SEO/GEO 마스터 모드: 기준/체크리스트/주의사항/FAQ 4요소와 8단 골격을 철저히 지킨다.";
-
-  const prompt = `오늘 날짜는 ${today.full} (${today.y}년)이다. 모든 시점은 ${today.y}년 기준이다.
-호점: ${b.id} ${b.name} (${b.domain})
-톤앤매너: ${b.tone}
-YMYL 기본 여부: ${b.ymylDefault ? "YMYL 민감 주제 가능성 높음 → I. YMYL 안전필터 강제 적용" : "주제가 금융/건강/부동산/세금/법률이면 I. YMYL 필터 적용"}
-주제: ${topic}
-참고 링크: ${link || "없음"}
-추가 메모: ${memo || "없음"}
-벤치마킹 출처: ${benchSource || "없음"}
-벤치마킹 원문: ${benchText || "없음"}
+  const prompt = `오늘 날짜는 ${today.full} (${today.y}년)이다.
+호점: ${b.id} ${b.name} (${b.domain}) | 톤: ${b.tone} | YMYL기본: ${b.ymylDefault}
+주제: ${topic} | 모드: ${mode} | 링크: ${link||"없음"} | 메모: ${memo||"없음"}
+벤치마킹: ${benchSource||"없음"} / ${benchText||"없음"}
 카테고리 후보: ${b.cats.join(", ")}
-작성 유형: ${modePrompt}
 ${benchRule}
 ${MASTER_RULES}
 
-반드시 아래 JSON 형식으로만 응답하라.
+반드시 아래 JSON으로만 응답하라:
 {
-  "category_slug": "카테고리 후보 중 1개",
-  "seo_title": "과장·금지어 없는 클릭율 높은 SEO 제목",
-  "main_keyword": "핵심 주 키워드 1개",
-  "sub_keywords": ["세부 키워드 5개"],
-  "meta_description": "90~150자 내외, 대상+문제+해결+결과 한 문장",
+  "category_slug": "후보 중 1개",
+  "seo_title": "클릭율 높은 SEO 제목",
+  "main_keyword": "주키워드",
+  "sub_keywords": ["세부키워드 5개"],
+  "meta_description": "90~150자 내외 (대상+문제+해결+결과)",
   "tags": ["태그 8~10개"],
-  "wordpress_seo": "워드프레스용 HTML (2,000자+, 8단 골격, 문장형 h2 최소 6개, <table>, <blockquote> 2개, [📷 이미지 N | Alt: ...] 4개, 바로가기 박스 HTML, Q&A 4개, 마무리 포함)",
-  "tistory_blogger": "티스토리/블로거용 HTML (1,800자+, 워드프레스와 문장 표현을 다르게 리라이팅, 8단 골격 완비)",
-  "naver_blog": "네이버 블로그용 순수 텍스트 (1,500자+, HTML태그·마크다운 기호 절대 금지, ■ 소제목과 빈 줄, ✔ 체크, 인용구 박스, 바로가기 박스 텍스트 템플릿, [📷 이미지 1~6] 포함)",
-  "naver_cafe": "네이버 카페 2곳 공용 커뮤니티 공유글 (550~900자, 자연스러운 경험/정보 공유 톤, 이미지 1~3장 위치 표시, 과도한 링크 금지)",
-  "daum_cafe": "다음 카페용 정보 교류글 (550~900자, 담백한 정회원 공유 톤, 이미지 1~3장 위치 표시)",
-  "naver_band": "네이버 밴드용 모바일 핵심 요약글 (320~480자, 한눈에 읽히는 불릿+핵심 결론, 이미지 1~2장 표시)",
-  "card_news": "인스타/스레드 카드뉴스 5장 기획안 (1장 표지 ~ 5장 CTA)",
-  "shorts_script": "40~50초 쇼츠/릴스 영상 대본 (후킹-핵심3가지-행동유도, 280~380자 내외)",
-  "sns_short": "스레드/X/페북용 150자 내외 단문+해시태그",
-  "sales_copy": "당근/카톡채널/라인용 담백한 90자 안내·판매 문구",
-  "stock_keywords_en": "Pixabay/Pexels 검색용 영문 키워드 3~4단어",
-  "media_prompts": {
-    "image_prompt_en": "Bing/Flow/Gemini용 고화질 영문 이미지 프롬프트 (글자 없음, 16:9 및 9:16 활용)",
-    "video_prompt_en": "Pickle/Pika AI용 5초 영문 영상 모션 프롬프트",
-    "music_prompt_en": "Muse AI용 배경음악 분위기 영문 프롬프트"
-  }
+  "wordpress_seo": "워드프레스 HTML (8단 골격, 문장형 h2 6개+, <table>, <blockquote> 2개, [📷 이미지 1~4 | Alt: ...] 포함)",
+  "tistory_blogger": "티스토리/블로거 HTML (WP와 문장 표현 다르게, 8단 골격)",
+  "naver_blog": "네이버 일반 검색용 순수텍스트 (■ 소제목 6개+, > 인용구 2개, ✔ 체크리스트, ──────── 바로가기 박스, [📷 이미지 1~6 | Alt: ...], Q&A 4개)",
+  "naver_home": "네이버 홈판용 순수텍스트 (시선 끄는 공감 스토리 도입, ■ 소제목 5개+, > 인용구 2개, [📷 이미지 1~5], 저장/댓글 유도 마무리)",
+  "naver_cafe": "네이버 카페용 커뮤니티 공유글 (550~900자, 이미지 1~3장 표시)",
+  "daum_cafe": "다음 카페용 정보 교류글 (550~900자, 이미지 1~3장 표시)",
+  "naver_band": "네이버 밴드용 모바일 요약글 (320~480자, 이미지 1~2장 표시)",
+  "card_news": "인스타/스레드 카드뉴스 5장 기획안",
+  "shorts_script": "쇼츠 40~50초 대본${mode==="global_news"?" (한국어+일본어 각각)":""}",
+  "sns_short": "스레드/X/페북 150자 단문",
+  "sales_copy": "당근/카톡/라인 90자 판매문구",
+  "stock_keywords_en": "대표 영문 검색어 3단어",
+  "image_plan": [
+    {"slot":"썸네일·대표","platforms":"WP·티스·네이버·카페 공통 (1장)","desc_ko":"표지 이미지 설명","alt_ko":"Alt 텍스트 15~35자","stock_kw_en":"영문 스톡 검색어 2~3단어","ai_prompt_en":"Bing/Flow용 고화질 영문 프롬프트 (글자없음)"},
+    {"slot":"본문1","platforms":"WP·네이버·티스토리 (핵심상황)","desc_ko":"본문1 이미지 설명","alt_ko":"Alt 텍스트","stock_kw_en":"영문 스톡 검색어","ai_prompt_en":"영문 프롬프트"},
+    {"slot":"본문2","platforms":"WP·네이버·카페 (비교/방법)","desc_ko":"본문2 이미지 설명","alt_ko":"Alt 텍스트","stock_kw_en":"영문 스톡 검색어","ai_prompt_en":"영문 프롬프트"},
+    {"slot":"본문3","platforms":"WP·네이버 (체크/주의/팁)","desc_ko":"본문3 이미지 설명","alt_ko":"Alt 텍스트","stock_kw_en":"영문 스톡 검색어","ai_prompt_en":"영문 프롬프트"},
+    {"slot":"카드뉴스·쇼츠","platforms":"카드5장·쇼츠장면용","desc_ko":"SNS/쇼츠 비주얼","alt_ko":"Alt 텍스트","stock_kw_en":"영문 스톡 검색어","ai_prompt_en":"9:16 세로형 영문 프롬프트"}
+  ],
+  "video_music_prompt": "Pickle/Pika 영상 + Muse AI 음악 영문 프롬프트"
 }`;
 
-  try {
-    const raw = await callGemini(prompt, true);
-    const data = parseJsonSafe(raw);
+  const data = parseJsonSafe(await callGemini(prompt, true));
+  document.getElementById("seoMetaCard").style.display = "block";
+  document.getElementById("outSeoTitle").value = data.seo_title || topic;
+  document.getElementById("outCatSlug").value = data.category_slug || b.cats[0];
+  document.getElementById("outMainKw").value = data.main_keyword || "";
+  document.getElementById("outSubKw").value = Array.isArray(data.sub_keywords) ? data.sub_keywords.join(", ") : (data.sub_keywords || "");
+  document.getElementById("outMetaDesc").value = data.meta_description || "";
+  document.getElementById("outTags").value = Array.isArray(data.tags) ? data.tags.join(", ") : (data.tags || "");
 
-    document.getElementById("seoMetaCard").style.display = "block";
-    document.getElementById("outSeoTitle").value = data.seo_title || topic;
-    document.getElementById("outCatSlug").value = data.category_slug || b.cats[0];
-    document.getElementById("outMainKw").value = data.main_keyword || "";
-    document.getElementById("outSubKw").value = Array.isArray(data.sub_keywords) ? data.sub_keywords.join(", ") : (data.sub_keywords || "");
-    document.getElementById("outMetaDesc").value = data.meta_description || "";
-    document.getElementById("outTags").value = Array.isArray(data.tags) ? data.tags.join(", ") : (data.tags || "");
+  document.getElementById("outWp").value = stripMarkdownArtifacts(data.wordpress_seo || "", true);
+  document.getElementById("outTi").value = stripMarkdownArtifacts(data.tistory_blogger || "", true);
+  document.getElementById("outNv").value = stripMarkdownArtifacts(data.naver_blog || "", false);
+  document.getElementById("outNvHome").value = stripMarkdownArtifacts(data.naver_home || "", false);
+  document.getElementById("outNvCafe").value = stripMarkdownArtifacts(data.naver_cafe || "", false);
+  document.getElementById("outDaumCafe").value = stripMarkdownArtifacts(data.daum_cafe || "", false);
+  document.getElementById("outBand").value = stripMarkdownArtifacts(data.naver_band || "", false);
+  document.getElementById("outCard").value = data.card_news || "";
+  document.getElementById("outShorts").value = data.shorts_script || "";
+  document.getElementById("outSns").value = data.sns_short || "";
+  document.getElementById("outSales").value = data.sales_copy || "";
+  document.getElementById("outVidPrompt").textContent = data.video_music_prompt || "";
 
-    document.getElementById("outWp").value = stripMarkdownArtifacts(data.wordpress_seo || "", true);
-    document.getElementById("outTi").value = stripMarkdownArtifacts(data.tistory_blogger || "", true);
-    document.getElementById("outNv").value = stripMarkdownArtifacts(data.naver_blog || "", false);
-    document.getElementById("outNvCafe").value = stripMarkdownArtifacts(data.naver_cafe || "", false);
-    document.getElementById("outDaumCafe").value = stripMarkdownArtifacts(data.daum_cafe || "", false);
-    document.getElementById("outBand").value = stripMarkdownArtifacts(data.naver_band || "", false);
-
-    document.getElementById("outCard").value = data.card_news || "";
-    document.getElementById("outShorts").value = data.shorts_script || "";
-    document.getElementById("outSns").value = data.sns_short || "";
-    document.getElementById("outSales").value = data.sales_copy || "";
-
-    const mp = data.media_prompts || {};
-    document.getElementById("outImgPrompt").textContent = mp.image_prompt_en || "";
-    document.getElementById("outVidPrompt").textContent = `[Video Prompt]\n${mp.video_prompt_en || ""}\n\n[Music Prompt]\n${mp.music_prompt_en || ""}`;
-    document.getElementById("outStockKw").value = data.stock_keywords_en || "";
-
-    updateCharCounts();
-    showStatus("✅ 마스터 규격 올인원 생성 완료! 글자수를 더 늘리려면 [✨ 블로그 3종 한꺼번에 장문 심화]를 누르세요.", "ok");
-  } catch (e) {
-    showStatus("❌ " + e.message, "err");
-  }
+  currentImagePlan = Array.isArray(data.image_plan) ? data.image_plan : [];
+  renderImagePlan(data.stock_keywords_en || "");
+  updateCharCounts();
+  if (!silent) showStatus("✅ 초안 + 플랫폼별 이미지 슬롯 생성 완료!", "ok");
+  return true;
 }
 
-// 2-1. 장문 심화 확장 (3,500자+ / 2,800자+ / 2,200자+)
-async function expandSingle(type, silent = false) {
-  const b = getBranch();
-  const topic = document.getElementById("wTopic").value.trim() || document.getElementById("outSeoTitle").value.trim();
-  const mode = document.getElementById("wMode").value;
-  const link = document.getElementById("wLink").value.trim();
-  const memo = document.getElementById("wMemo").value.trim();
-  const benchSource = document.getElementById("wBenchSource").value.trim();
-  const today = getTodayInfo();
+function renderImagePlan(defaultKw) {
+  const listEl = document.getElementById("imagePlanList");
+  const quickEl = document.getElementById("stockQuickButtons");
+  if (defaultKw) document.getElementById("stockQuery").value = defaultKw;
 
-  const map = {
-    wp: { id: "outWp", name: "워드프레스(HTML)", min: "3,500~4,500자", html: true },
-    ti: { id: "outTi", name: "티스토리/구글블로거(HTML)", min: "2,800~3,500자", html: true },
-    nv: { id: "outNv", name: "네이버 블로그(순수텍스트)", min: "2,200~2,800자", html: false }
-  };
-  const cfg = map[type];
-  const draft = document.getElementById(cfg.id).value.trim();
-  if (!draft) {
-    if (!silent) showStatus("⚠️ 먼저 [🚀 마스터 규격 올인원 생성]을 눌러 초안을 만들어 주세요.", "err");
+  if (!currentImagePlan.length) {
+    listEl.innerHTML = `<p class="small">이미지 슬롯이 없습니다.</p>`;
     return;
   }
-  if (!silent) showStatus(`⏳ ${cfg.name}을(를) ${cfg.min} 수준으로 심화 확장 중...`);
+
+  listEl.innerHTML = currentImagePlan.map((p, idx) => `
+    <div class="prompt-card">
+      <div class="row" style="justify-content:space-between;">
+        <b>[${idx+1}] ${p.slot} — <span style="color:#38bdf8">${p.platforms}</span></b>
+        <div class="row">
+          <button class="btn btn-sm btn-ghost" onclick="copyPlain('${(p.ai_prompt_en||"").replace(/'/g,"\\'")}')">📋 AI프롬프트 복사</button>
+          <button class="btn btn-sm btn-ok" onclick="quickStockSearch('${(p.stock_kw_en||defaultKw).replace(/'/g,"\\'")}')">🔎 스톡바로검색 →</button>
+        </div>
+      </div>
+      <div class="small" style="margin-top:4px;">설명: ${p.desc_ko} | Alt: ${p.alt_ko}</div>
+      <div class="small" style="color:#cbd5e1; margin-top:3px;">AI프롬프트: ${p.ai_prompt_en}</div>
+    </div>
+  `).join("");
+
+  quickEl.innerHTML = `<span class="small" style="font-weight:bold;color:#38bdf8;">✨ 원클릭 슬롯 검색:</span> ` +
+    currentImagePlan.map(p => `<button class="btn btn-sm btn-ghost" onclick="quickStockSearch('${(p.stock_kw_en||defaultKw).replace(/'/g,"\\'")}', false)">🔍 ${p.slot} (${p.stock_kw_en})</button>`).join("");
+}
+
+function quickStockSearch(kw, switchNow = true) {
+  document.getElementById("stockQuery").value = kw;
+  if (switchNow) switchTab("tab-stock", document.querySelectorAll(".tab-btn")[2]);
+  searchStockImages();
+}
+
+async function expandSingle(type, silent = false) {
+  const b = getBranch(), topic = document.getElementById("wTopic").value.trim(), today = getTodayInfo();
+  const cfg = {
+    wp:     { id:"outWp",     name:"워드프레스 HTML", min:"3,500~4,200자", html:true },
+    ti:     { id:"outTi",     name:"티스토리·블로거 HTML", min:"2,800~3,300자", html:true },
+    nv:     { id:"outNv",     name:"네이버 일반용", min:"2,200~2,700자", html:false },
+    nvHome: { id:"outNvHome", name:"네이버 홈판용", min:"1,800~2,300자", html:false }
+  }[type];
+  const draft = document.getElementById(cfg.id).value.trim();
+  if (!draft) return;
 
   const prompt = `오늘 날짜는 ${today.full} (${today.y}년)이다.
-아래 블로그 초안을 [${cfg.name}]에 맞게 순수 본문 공백 포함 **${cfg.min}** 이상으로 깊이 있게 확장·완성하라.
-중요: 분량만 늘리느라 헛소리하지 말고, 실전 사례·상황별 비교(A vs B)·세부 조건표·실수하기 쉬운 주의사항·구체적 체크리스트·Q&A 5~6개를 촘촘히 채워라.
-
-주제: ${topic}
-호점/톤: ${b.id} ${b.name} (${b.tone})
-모드: ${mode} | 참고링크: ${link || "없음"} | 메모: ${memo || "없음"} | 출처: ${benchSource || "없음"}
+아래 [${cfg.name}] 초안을 공백 포함 **${cfg.min}** 수준으로 실전 사례·세부 비교·주의사항·체크리스트·Q&A 5개를 보강해 심화 확장하라.
 ${MASTER_RULES}
-
-[현재 초안]
+[초안]
 ${draft}
-
-출력 조건: JSON이 아닌 완성된 ${cfg.html ? "HTML 본문" : "순수 텍스트 본문"}만 바로 출력하라. 설명/인사말 금지.`;
-
-  try {
-    const out = await callGemini(prompt, false);
-    document.getElementById(cfg.id).value = stripMarkdownArtifacts(out, cfg.html);
-    updateCharCounts();
-    if (!silent) showStatus(`✅ ${cfg.name} 장문 심화 완료!`, "ok");
-  } catch (e) {
-    if (!silent) showStatus("❌ " + e.message, "err");
-    else throw e;
-  }
+완성 본문만 출력하라.`;
+  const out = await callGemini(prompt, false);
+  document.getElementById(cfg.id).value = stripMarkdownArtifacts(out, cfg.html);
+  updateCharCounts();
 }
 
-async function expandAllBlogs() {
-  if (!document.getElementById("outWp").value.trim()) {
-    showStatus("⚠️ 먼저 [🚀 마스터 규격 올인원 생성]을 눌러 초안을 만들어 주세요.", "err");
-    return;
-  }
-  try {
-    showStatus("⏳ 1/3 워드프레스(3,500자+) 심화 중...");
-    await expandSingle("wp", true);
-    showStatus("⏳ 2/3 티스토리·블로거(2,800자+) 심화 중...");
-    await expandSingle("ti", true);
-    showStatus("⏳ 3/3 네이버 블로그(2,200자+) 심화 중...");
-    await expandSingle("nv", true);
-    showStatus("✅ 블로그 3종 모두 마스터 장문 심화 완료! 이제 [🧹 사람 말투·가독성 검수]나 [💾 JSON 저장]을 누르세요.", "ok");
-  } catch (e) {
-    showStatus("❌ 확장 중 오류: " + e.message, "err");
-  }
+async function expandAllBlogs(silent = false) {
+  if (!silent) showStatus("⏳ 블로그 4종 장문 심화 중...");
+  await expandSingle("wp", true);
+  await expandSingle("ti", true);
+  await expandSingle("nv", true);
+  await expandSingle("nvHome", true);
+  if (!silent) showStatus("✅ 장문 심화 완료!", "ok");
 }
 
-// 2-2. 사람 말투(휴머나이저) · 금지어 · 가독성 검수
-async function humanizeAllBlogs() {
-  const wp = document.getElementById("outWp").value.trim();
-  const nv = document.getElementById("outNv").value.trim();
-  if (!wp && !nv) {
-    showStatus("⚠️ 검수할 본문이 없습니다. 먼저 글을 생성해 주세요.", "err");
-    return;
-  }
-  showStatus("⏳ AI 상투어·금지어·모바일 문단(2~4줄)·사람 말투 최종 검수 중...");
-
-  const runCheck = async (text, isHtml, label) => {
-    if (!text) return text;
-    const p = `아래 [${label}] 글을 사람이 직접 경험하고 정리한 것처럼 자연스럽게 다듬어라.
-[검수 체크리스트]
-1. "~에 대해 알아보겠습니다", "결론적으로", "따라서", "혁신적인", "지금 바로 확인해 보세요" 같은 AI 냄새 문장 전부 제거 후 담백한 구어체로 수정.
-2. 금지어(100%, 무조건, 확정, 보장, 절대, 단번에, 역대급, 최저가 확정, 치료, 완치) 발견 시 조건부 순화 표현으로 치환.
-3. 모바일 기준 1문단 2~4줄이 넘으면 문단을 나누고 빈 줄 추가.
-4. 글 길이는 줄이지 말고(유지 또는 소폭 보강), 표·바로가기박스·이미지 자리표시자([📷 이미지...])·Q&A·마무리 톤은 그대로 유지.
-5. ${isHtml ? "표준 HTML 태그만 사용하고 마크다운(**, ##) 절대 금지." : "HTML 태그와 마크다운(**, ##) 전부 제거하고 순수 한글 서식으로만 출력."}
-
+async function humanizeAllBlogs(silent = false) {
+  if (!silent) showStatus("⏳ 사람 말투·금지어·모바일 문단 검수 중...");
+  const check = async (id, html, label) => {
+    const val = document.getElementById(id).value.trim();
+    if (!val) return;
+    const p = `아래 [${label}] 글에서 AI 상투어(~에 대해 알아보겠습니다/결론적으로/따라서)와 금지어(100%/무조건/확정/보장/절대/치료/완치)를 제거하고 사람이 직접 정리한 담백한 구어체로 다듬어라.
+모바일 1문단 2~4줄·빈줄 1줄 유지. ${html?"표준 HTML만 사용":"HTML과 마크다운 기호 금지, ■ 소제목과 > 인용구 기호 유지"}. 분량은 줄이지 마라.
 [원본]
-${text}
-
-수정된 완성본만 출력하라.`;
-    const res = await callGemini(p, false);
-    return stripMarkdownArtifacts(res, isHtml);
+${val}
+수정본만 출력.`;
+    document.getElementById(id).value = stripMarkdownArtifacts(await callGemini(p, false), html);
   };
-
-  try {
-    if (document.getElementById("outWp").value.trim()) {
-      showStatus("⏳ 1/3 워드프레스 사람 말투 검수 중...");
-      document.getElementById("outWp").value = await runCheck(document.getElementById("outWp").value, true, "워드프레스 HTML");
-    }
-    if (document.getElementById("outTi").value.trim()) {
-      showStatus("⏳ 2/3 티스토리·블로거 사람 말투 검수 중...");
-      document.getElementById("outTi").value = await runCheck(document.getElementById("outTi").value, true, "티스토리/블로거 HTML");
-    }
-    if (document.getElementById("outNv").value.trim()) {
-      showStatus("⏳ 3/3 네이버 블로그 사람 말투 검수 중...");
-      document.getElementById("outNv").value = await runCheck(document.getElementById("outNv").value, false, "네이버 블로그 순수텍스트");
-    }
-    updateCharCounts();
-    showStatus("✅ 사람 말투 · 금지어 · 모바일 가독성 검수 완료!", "ok");
-  } catch (e) {
-    showStatus("❌ 검수 오류: " + e.message, "err");
-  }
+  await check("outWp", true, "워드프레스");
+  await check("outTi", true, "티스토리·블로거");
+  await check("outNv", false, "네이버 일반용");
+  await check("outNvHome", false, "네이버 홈판용");
+  updateCharCounts();
+  if (!silent) showStatus("✅ 사람 말투·가독성 검수 완료!", "ok");
 }
 
-// JSON 저장 (글저장\X호점)
+// ➕ 원하는 내용 더 추가하기
+async function appendExtraContent() {
+  const target = document.getElementById("extraTarget").value;
+  const req = document.getElementById("wExtraPrompt").value.trim();
+  if (!req) { showStatus("⚠️ 추가할 내용 요청을 입력해 주세요.", "err"); return; }
+  const idMap = { wp:"outWp", ti:"outTi", nv:"outNv", nvHome:"outNvHome" };
+  const isHtml = target === "wp" || target === "ti";
+  const cur = document.getElementById(idMap[target]).value.trim();
+  if (!cur) { showStatus("⚠️ 먼저 글을 생성해 주세요.", "err"); return; }
+
+  showStatus("⏳ 요청하신 내용을 추가 작성 중...");
+  const prompt = `기존 글의 톤을 유지하면서 아래 요청 내용을 새로운 소제목 섹션으로 자연스럽게 추가 작성하라.
+요청: ${req}
+${isHtml ? "HTML(<h2>, <p>, <table>, <ul>) 형식으로만 출력" : "순수 텍스트(■ 소제목, ✔ 목록, 빈줄 1줄)로만 출력, HTML·마크다운 금지"}. 금지어(100%/무조건/확정) 금지.
+[기존 글 주제] ${document.getElementById("outSeoTitle").value}
+새로 추가할 섹션만 출력하라.`;
+
+  try {
+    const added = stripMarkdownArtifacts(await callGemini(prompt, false), isHtml);
+    document.getElementById(idMap[target]).value = cur + "\n\n" + added;
+    updateCharCounts();
+    document.getElementById("wExtraPrompt").value = "";
+    showStatus("✅ 요청하신 내용이 기존 글에 추가되었습니다!", "ok");
+  } catch (e) { showStatus("❌ " + e.message, "err"); }
+}
+
 function downloadPostJson() {
   const b = getBranch();
   const title = document.getElementById("outSeoTitle").value || document.getElementById("wTopic").value || "untitled";
-  const nvBlog = document.getElementById("outNv").value;
   const payload = {
-    branch: b.id,
-    branch_name: b.name,
-    domain: b.domain,
-    mode: document.getElementById("wMode").value,
-    topic: document.getElementById("wTopic").value,
-    link: document.getElementById("wLink").value,
-    memo: document.getElementById("wMemo").value,
-    bench_source: document.getElementById("wBenchSource").value,
-    createdAt: new Date().toISOString(),
-    category_slug: document.getElementById("outCatSlug").value,
-    seo_title: title,
+    branch: b.id, branch_name: b.name, domain: b.domain, mode: document.getElementById("wMode").value,
+    topic: document.getElementById("wTopic").value, link: document.getElementById("wLink").value,
+    memo: document.getElementById("wMemo").value, createdAt: new Date().toISOString(),
+    category_slug: document.getElementById("outCatSlug").value, seo_title: title,
     main_keyword: document.getElementById("outMainKw").value,
-    sub_keywords: document.getElementById("outSubKw").value.split(",").map(s => s.trim()).filter(Boolean),
+    sub_keywords: document.getElementById("outSubKw").value.split(",").map(s=>s.trim()).filter(Boolean),
     meta_description: document.getElementById("outMetaDesc").value,
-    tags: document.getElementById("outTags").value.split(",").map(s => s.trim()).filter(Boolean),
+    tags: document.getElementById("outTags").value.split(",").map(s=>s.trim()).filter(Boolean),
     wordpress_seo: document.getElementById("outWp").value,
     tistory_blogger: document.getElementById("outTi").value,
-    naver_blog: nvBlog,
+    naver_blog: document.getElementById("outNv").value,
+    naver_home: document.getElementById("outNvHome").value,
     naver_cafe: document.getElementById("outNvCafe").value,
     daum_cafe: document.getElementById("outDaumCafe").value,
     naver_band: document.getElementById("outBand").value,
-    naver_cafe_band: nvBlog,
+    naver_cafe_band: document.getElementById("outNv").value,
     card_news: document.getElementById("outCard").value,
     shorts_script: document.getElementById("outShorts").value,
     sns_short: document.getElementById("outSns").value,
     sales_copy: document.getElementById("outSales").value,
-    stock_keywords_en: document.getElementById("outStockKw").value,
-    media_prompts: {
-      image: document.getElementById("outImgPrompt").textContent,
-      video_music: document.getElementById("outVidPrompt").textContent
-    }
+    image_plan: currentImagePlan,
+    video_music_prompt: document.getElementById("outVidPrompt").textContent
   };
-  const safeName = title.replace(/[\\/:*?"<>|]/g, "").slice(0, 40);
-  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8" });
+  const safe = title.replace(/[\\/:*?"<>|]/g, "").slice(0, 40);
   const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = `${b.id}_${safeName}.json`;
-  a.click();
-  showStatus(`💾 ${b.id}_${safeName}.json 저장 완료!`, "ok");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(payload, null, 2)], { type:"application/json;charset=utf-8" }));
+  a.download = `${b.id}_${safe}.json`; a.click();
+  showStatus(`💾 ${b.id}_${safe}.json 저장 완료!`, "ok");
 }
 
-function copyField(id) {
-  navigator.clipboard.writeText(document.getElementById(id).value || "");
-  showStatus("📋 클립보드에 복사되었습니다.", "ok");
-}
-function copyTextById(id) {
-  navigator.clipboard.writeText(document.getElementById(id).textContent || "");
-  showStatus("📋 클립보드에 복사되었습니다.", "ok");
-}
-function sendKeywordToStockTab() {
-  document.getElementById("stockQuery").value = document.getElementById("outStockKw").value;
-  switchTab("tab-stock", document.querySelectorAll(".tab-btn")[3]);
-  searchStockImages();
+function copyField(id) { navigator.clipboard.writeText(document.getElementById(id).value || ""); showStatus("📋 복사 완료!", "ok"); }
+function copyTextById(id) { navigator.clipboard.writeText(document.getElementById(id).textContent || ""); showStatus("📋 복사 완료!", "ok"); }
+function copyPlain(txt) { navigator.clipboard.writeText(txt || ""); showStatus("📋 프롬프트 복사 완료!", "ok"); }
+
+// 3. 무료 이미지 검색
+async function searchStockImages() {
+  const q = document.getElementById("stockQuery").value.trim();
+  if (!q) { showStatus("⚠️ 검색어를 입력하거나 위 슬롯 버튼을 누르세요.", "err"); return; }
+  const pixKey = getKeyForBranch("pixabay"), pexKey = getKeyForBranch("pexels");
+  if (!pixKey && !pexKey) { switchTab("tab-settings", document.querySelectorAll(".tab-btn")[4]); showStatus("⚠️ Pixabay API 키를 먼저 저장해 주세요.", "err"); return; }
+
+  showStatus(`⏳ '${q}' 무료 이미지 검색 중...`);
+  const results = [];
+  if (pixKey) try {
+    const d = await (await fetch(`https://pixabay.com/api/?key=${encodeURIComponent(pixKey)}&q=${encodeURIComponent(q)}&image_type=photo&per_page=10`)).json();
+    (d.hits||[]).forEach(h => results.push({ src:"Pixabay", thumb:h.webformatURL, full:h.largeImageURL, label:h.tags, id:h.id }));
+  } catch {}
+  if (pexKey) try {
+    const d = await (await fetch(`https://api.pexels.com/v1/search?query=${encodeURIComponent(q)}&per_page=10`, { headers:{ Authorization:pexKey } })).json();
+    (d.photos||[]).forEach(p => results.push({ src:"Pexels", thumb:p.src.medium, full:p.src.large2x||p.src.original, label:p.alt||q, id:p.id }));
+  } catch {}
+
+  const grid = document.getElementById("stockGrid");
+  if (!results.length) { grid.innerHTML = `<p class="small">결과가 없습니다. 다른 단어로 눌러보세요.</p>`; return; }
+  grid.innerHTML = results.map(item => `
+    <div class="img-card">
+      <img src="${item.thumb}" crossorigin="anonymous" />
+      <div class="small"><b>[${item.src}]</b> ${(item.label||"").slice(0,32)}</div>
+      <div class="row">
+        <button class="btn btn-sm btn-purple" onclick="fetchStockToWebp('${item.full}','${item.src}_${item.id}',false)">➡️ WebP변환기로</button>
+        <button class="btn btn-sm btn-ok" onclick="fetchStockToWebp('${item.full}','${item.src}_${item.id}',true)">💾 바로저장</button>
+      </div>
+    </div>
+  `).join("");
+  showStatus(`✅ ${results.length}장 검색 완료!`, "ok");
 }
 
-// 3. WebP 변환기 (새 창 열림 전면 방지 + 4종 플랫폼 변형 저장)
+async function fetchStockToWebp(imgUrl, nameTag, direct) {
+  try {
+    showStatus("⏳ 새 창 없이 WebP 변환 중...");
+    const blob = await (await fetch(imgUrl, { mode:"cors" })).blob();
+    await addImageFileToWebpQueue(blob, nameTag);
+    renderWebpGrid();
+    if (direct) { downloadOneWebp(webpQueue.length - 1); showStatus(`✅ ${currentBranchId}_${nameTag}.webp 저장 완료!`, "ok"); }
+    else { switchTab("tab-webp", document.querySelectorAll(".tab-btn")[3]); showStatus("✅ ④번 WebP 변환기에 담겼습니다!", "ok"); }
+  } catch (e) { showStatus("⚠️ 원본 서버 차단으로 새 창을 엽니다.", "err"); window.open(imgUrl, "_blank"); }
+}
+
+// 4. WebP 변환기
 window.addEventListener("dragover", e => e.preventDefault());
 window.addEventListener("drop", e => {
   e.preventDefault();
-  if (e.dataTransfer?.files?.length) {
-    handleWebpFiles(e.dataTransfer.files);
-    switchTab("tab-webp", document.querySelectorAll(".tab-btn")[2]);
-  }
+  if (e.dataTransfer?.files?.length) { handleWebpFiles(e.dataTransfer.files); switchTab("tab-webp", document.querySelectorAll(".tab-btn")[3]); }
 });
-
 const dz = document.getElementById("dropzone");
 dz.addEventListener("dragover", e => { e.preventDefault(); e.stopPropagation(); dz.classList.add("dragover"); });
 dz.addEventListener("dragleave", () => dz.classList.remove("dragover"));
-dz.addEventListener("drop", e => {
-  e.preventDefault(); e.stopPropagation(); dz.classList.remove("dragover");
-  handleWebpFiles(e.dataTransfer.files);
-});
+dz.addEventListener("drop", e => { e.preventDefault(); e.stopPropagation(); dz.classList.remove("dragover"); handleWebpFiles(e.dataTransfer.files); });
 
 async function handleWebpFiles(files) {
   const arr = Array.from(files || []).filter(f => f.type.startsWith("image/"));
-  if (!arr.length) return;
-  for (const file of arr) {
-    await addImageFileToWebpQueue(file, file.name);
-  }
+  for (const f of arr) await addImageFileToWebpQueue(f, f.name);
   renderWebpGrid();
-  showStatus(`✅ ${arr.length}장 WebP 변환 준비 완료!`, "ok");
+  if (arr.length) showStatus(`✅ ${arr.length}장 WebP 준비 완료!`, "ok");
 }
-
 function loadImgFromFile(file) {
-  return new Promise((resolve, reject) => {
-    const img = new Image();
-    img.onload = () => resolve(img);
-    img.onerror = reject;
-    img.src = URL.createObjectURL(file);
-  });
+  return new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = URL.createObjectURL(file); });
 }
-
 function renderCanvasWebp(img, cropRatio, filterStr, wm) {
-  return new Promise((resolve) => {
-    const w = img.width, h = img.height;
-    const cx = Math.floor(w * cropRatio), cy = Math.floor(h * cropRatio);
-    const cw = Math.max(10, w - cx * 2), ch = Math.max(10, h - cy * 2);
-
-    const canvas = document.createElement("canvas");
-    canvas.width = cw; canvas.height = ch;
-    const ctx = canvas.getContext("2d");
-    ctx.filter = filterStr || "none";
-    ctx.drawImage(img, cx, cy, cw, ch, 0, 0, cw, ch);
-    ctx.filter = "none";
-
+  return new Promise(res => {
+    const w = img.width, h = img.height, cx = Math.floor(w*cropRatio), cy = Math.floor(h*cropRatio);
+    const cw = Math.max(10, w - cx*2), ch = Math.max(10, h - cy*2);
+    const c = document.createElement("canvas"); c.width = cw; c.height = ch;
+    const ctx = c.getContext("2d"); ctx.filter = filterStr || "none"; ctx.drawImage(img, cx, cy, cw, ch, 0, 0, cw, ch); ctx.filter = "none";
     if (wm) {
-      const fs = Math.max(14, Math.floor(cw * 0.025));
-      ctx.font = `bold ${fs}px Malgun Gothic, sans-serif`;
-      ctx.fillStyle = "rgba(255,255,255,0.68)";
-      ctx.strokeStyle = "rgba(0,0,0,0.45)";
-      ctx.lineWidth = 3;
-      const tw = ctx.measureText(wm).width;
-      ctx.strokeText(wm, cw - tw - 16, ch - 16);
-      ctx.fillText(wm, cw - tw - 16, ch - 16);
+      const fs = Math.max(14, Math.floor(cw*0.025)); ctx.font = `bold ${fs}px Malgun Gothic`;
+      ctx.fillStyle = "rgba(255,255,255,0.68)"; ctx.strokeStyle = "rgba(0,0,0,0.45)"; ctx.lineWidth = 3;
+      const tw = ctx.measureText(wm).width; ctx.strokeText(wm, cw-tw-16, ch-16); ctx.fillText(wm, cw-tw-16, ch-16);
     }
-
-    canvas.toBlob(blob => {
-      resolve({ blob, url: URL.createObjectURL(blob), w: cw, h: ch });
-    }, "image/webp", 0.86);
+    c.toBlob(blob => res({ blob, url: URL.createObjectURL(blob), w: cw, h: ch }), "image/webp", 0.86);
   });
 }
-
 async function addImageFileToWebpQueue(fileOrBlob, rawName) {
-  const antiDup = document.getElementById("webpAntiDup").value === "on";
-  const wm = document.getElementById("webpWatermark").value.trim();
+  const antiDup = document.getElementById("webpAntiDup").value === "on", wm = document.getElementById("webpWatermark").value.trim();
   const img = await loadImgFromFile(fileOrBlob);
-  const crop = antiDup ? 0.02 : 0;
-  const filter = antiDup ? "brightness(1.02) contrast(1.03) saturate(1.04)" : "none";
-  const res = await renderCanvasWebp(img, crop, filter, wm);
+  const res = await renderCanvasWebp(img, antiDup ? 0.02 : 0, antiDup ? "brightness(1.02) contrast(1.03) saturate(1.04)" : "none", wm);
   const baseName = (rawName || "image").replace(/\.[^.]+$/, "").replace(/[\\/:*?"<>|]/g, "");
-  webpQueue.push({
-    img, baseName, wm,
-    previewUrl: res.url, blob: res.blob, w: res.w, h: res.h
-  });
+  webpQueue.push({ img, baseName, wm, previewUrl: res.url, blob: res.blob, w: res.w, h: res.h });
 }
-
 function renderWebpGrid() {
   document.getElementById("webpCount").textContent = webpQueue.length;
-  const grid = document.getElementById("webpGrid");
-  grid.innerHTML = webpQueue.map((item, i) => `
+  document.getElementById("webpGrid").innerHTML = webpQueue.map((item, i) => `
     <div class="img-card">
       <img src="${item.previewUrl}" />
       <div class="small" style="word-break:break-all;"><b>${currentBranchId}_${item.baseName}.webp</b></div>
-      <div class="small">${item.w}×${item.h} | ${(item.blob.size / 1024).toFixed(1)} KB</div>
+      <div class="small">${item.w}×${item.h} | ${(item.blob.size/1024).toFixed(1)}KB</div>
       <div class="row">
         <button class="btn btn-sm btn-ok" onclick="downloadOneWebp(${i})">💾 1장</button>
         <button class="btn btn-sm btn-purple" onclick="download4Variants(${i})">✨ 4종</button>
@@ -1239,120 +988,34 @@ function renderWebpGrid() {
     </div>
   `).join("");
 }
-
 function triggerDownloadBlob(blob, filename) {
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = filename;
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = filename;
+  document.body.appendChild(a); a.click(); a.remove();
 }
-
-function downloadOneWebp(idx) {
-  const item = webpQueue[idx];
-  triggerDownloadBlob(item.blob, `${currentBranchId}_${item.baseName}.webp`);
-}
-
-async function download4Variants(idx) {
-  const item = webpQueue[idx];
-  const variants = [
-    { tag: "wp", crop: 0.015, filter: "brightness(1.02) contrast(1.03)" },
-    { tag: "tistory", crop: 0.025, filter: "brightness(0.99) contrast(1.05) saturate(1.05)" },
-    { tag: "blogger", crop: 0.032, filter: "brightness(1.03) saturate(0.97)" },
-    { tag: "naver", crop: 0.020, filter: "brightness(1.01) contrast(1.04) hue-rotate(1deg)" }
-  ];
-  for (const v of variants) {
+function downloadOneWebp(i) { triggerDownloadBlob(webpQueue[i].blob, `${currentBranchId}_${webpQueue[i].baseName}.webp`); }
+async function download4Variants(i) {
+  const item = webpQueue[i];
+  for (const v of [
+    { tag:"wp", crop:0.015, filter:"brightness(1.02) contrast(1.03)" },
+    { tag:"tistory", crop:0.025, filter:"brightness(0.99) contrast(1.05) saturate(1.05)" },
+    { tag:"blogger", crop:0.032, filter:"brightness(1.03) saturate(0.97)" },
+    { tag:"naver", crop:0.020, filter:"brightness(1.01) contrast(1.04) hue-rotate(1deg)" }
+  ]) {
     const out = await renderCanvasWebp(item.img, v.crop, v.filter, item.wm);
     triggerDownloadBlob(out.blob, `${currentBranchId}_${v.tag}_${item.baseName}.webp`);
-    await new Promise(r => setTimeout(r, 260));
+    await new Promise(r => setTimeout(r, 250));
   }
 }
-
-async function downloadAllWebp(fourVariants = false) {
-  if (!webpQueue.length) { showStatus("⚠️ 먼저 이미지를 추가해 주세요.", "err"); return; }
-  showStatus(`⏳ ${webpQueue.length}장 ${fourVariants ? "× 4종 플랫폼 변형 " : ""}저장 시작...`);
+async function downloadAllWebp(four) {
+  if (!webpQueue.length) { showStatus("⚠️ 사진을 먼저 넣어주세요.", "err"); return; }
   for (let i = 0; i < webpQueue.length; i++) {
-    if (fourVariants) {
-      await download4Variants(i);
-    } else {
-      downloadOneWebp(i);
-      await new Promise(r => setTimeout(r, 260));
-    }
+    if (four) await download4Variants(i);
+    else { downloadOneWebp(i); await new Promise(r => setTimeout(r, 250)); }
   }
-  showStatus(`✅ 저장 요청 완료! (확장프로그램 자동분류가 켜져 있으면 D:\\똑살마루\\이미지\\${currentBranchId}\\로 들어갑니다)`, "ok");
+  showStatus(`✅ 저장 요청 완료! (D:\\똑살마루\\이미지\\${currentBranchId}\\)`, "ok");
 }
-
 function clearWebpList() { webpQueue = []; renderWebpGrid(); }
 
-// 4. 무료 이미지 검색 → 새 창 없이 바로 WebP 변환/저장
-async function searchStockImages() {
-  const q = document.getElementById("stockQuery").value.trim();
-  if (!q) { showStatus("⚠️ 검색어를 입력하세요.", "err"); return; }
-  const pixKey = getKeyForBranch("pixabay");
-  const pexKey = getKeyForBranch("pexels");
-  if (!pixKey && !pexKey) {
-    switchTab("tab-settings", document.querySelectorAll(".tab-btn")[4]);
-    showStatus("⚠️ Pixabay 또는 Pexels API 키를 먼저 저장해 주세요.", "err");
-    return;
-  }
-
-  showStatus("⏳ 무료 이미지 검색 중...");
-  const results = [];
-
-  if (pixKey) {
-    try {
-      const r = await fetch(`https://pixabay.com/api/?key=${encodeURIComponent(pixKey)}&q=${encodeURIComponent(q)}&image_type=photo&per_page=12`);
-      const d = await r.json();
-      (d.hits || []).forEach(h => results.push({ src: "Pixabay", thumb: h.webformatURL, full: h.largeImageURL, label: h.tags, id: h.id }));
-    } catch {}
-  }
-  if (pexKey) {
-    try {
-      const r = await fetch(`https://api.pexels.com/v1/search?query=${encodeURIComponent(q)}&per_page=12`, { headers: { Authorization: pexKey } });
-      const d = await r.json();
-      (d.photos || []).forEach(p => results.push({ src: "Pexels", thumb: p.src.medium, full: p.src.large2x || p.src.original, label: p.alt || q, id: p.id }));
-    } catch {}
-  }
-
-  const grid = document.getElementById("stockGrid");
-  if (!results.length) { grid.innerHTML = `<p class="small">검색 결과가 없습니다. 다른 영문 단어로 시도해 보세요.</p>`; return; }
-
-  grid.innerHTML = results.map((item, idx) => `
-    <div class="img-card">
-      <img src="${item.thumb}" crossorigin="anonymous" />
-      <div class="small"><b>[${item.src}]</b> ${(item.label || "").slice(0, 34)}</div>
-      <div class="row">
-        <button class="btn btn-sm btn-purple" onclick="fetchStockToWebp('${item.full}', '${item.src}_${item.id}', false)">➡️ WebP변환기로</button>
-        <button class="btn btn-sm btn-ok" onclick="fetchStockToWebp('${item.full}', '${item.src}_${item.id}', true)">💾 바로WebP저장</button>
-      </div>
-    </div>
-  `).join("");
-  showStatus(`✅ 총 ${results.length}장의 무료 이미지를 찾았습니다!`, "ok");
-}
-
-async function fetchStockToWebp(imgUrl, nameTag, directDownload) {
-  try {
-    showStatus("⏳ 이미지 불러오는 중 (새 창 없이 자동 변환)...");
-    const res = await fetch(imgUrl, { mode: "cors" });
-    if (!res.ok) throw new Error("이미지 다운로드 응답 오류");
-    const blob = await res.blob();
-    await addImageFileToWebpQueue(blob, nameTag);
-    renderWebpGrid();
-    if (directDownload) {
-      downloadOneWebp(webpQueue.length - 1);
-      showStatus(`✅ ${currentBranchId}_${nameTag}.webp 바로 저장 완료!`, "ok");
-    } else {
-      switchTab("tab-webp", document.querySelectorAll(".tab-btn")[2]);
-      showStatus("✅ 3번 WebP 중복제거기로 보냈습니다! [✨ 플랫폼별 4종 변형 일괄 저장]도 바로 가능합니다.", "ok");
-    }
-  } catch (e) {
-    showStatus("⚠️ 일부 원본 서버 차단 시 새 탭으로 열립니다: " + e.message, "err");
-    window.open(imgUrl, "_blank");
-  }
-}
-
-// 초기화
 document.getElementById("todayLabel").textContent = getTodayInfo().full;
 selectBranch(currentBranchId);
 renderBranchSummary();
