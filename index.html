@@ -3,1022 +3,1311 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>똑살마루 & 인포스토리즈 통합 스튜디오 v1.5</title>
+  <title>똑살마루 · 인포스토리즈 통합 스튜디오 v1.6</title>
   <style>
     :root {
-      --bg: #0f172a; --card: #1e293b; --card2: #263449; --border: #334155;
-      --text: #f1f5f9; --muted: #94a3b8; --accent: #38bdf8; --accent2: #818cf8;
-      --ok: #34d399; --warn: #fbbf24; --danger: #f87171;
+      --bg: #f4f6fb;
+      --card: #ffffff;
+      --border: #dce3f0;
+      --text: #111827;
+      --muted: #64748b;
+      --primary: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --green: #047857;
+      --amber: #b45309;
+      --coral: #be123c;
+      --violet: #6d28d9;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * { box-sizing: border-box; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Malgun Gothic", sans-serif;
-      background: var(--bg); color: var(--text); line-height: 1.55; padding-bottom: 60px;
+      margin: 0;
+      font-family: "Pretendard", "Malgun Gothic", -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
     }
     header {
-      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
-      border-bottom: 1px solid var(--border); padding: 14px 18px;
-      position: sticky; top: 0; z-index: 50;
+      background: linear-gradient(135deg, #0f172a, #1e3a8a);
+      color: #fff;
+      padding: 16px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
     }
-    .header-inner {
-      max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap;
-      gap: 10px; align-items: center; justify-content: space-between;
+    header h1 { margin: 0; font-size: 18px; }
+    header .sub { font-size: 12px; opacity: 0.85; }
+    .container { max-width: 1240px; margin: 18px auto 60px; padding: 0 16px; }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
     }
-    .logo { font-size: 17px; font-weight: 800; color: #fff; }
-    .logo span { color: var(--accent); }
-    .badge {
-      display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 999px;
-      background: rgba(56,189,248,0.15); color: var(--accent); border: 1px solid rgba(56,189,248,0.35);
-      margin-left: 6px; font-weight: 700;
-    }
-    .nav-tabs { max-width: 1200px; margin: 14px auto 0; padding: 0 14px; display: flex; flex-wrap: wrap; gap: 8px; }
     .tab-btn {
-      background: var(--card); color: var(--muted); border: 1px solid var(--border);
-      padding: 10px 14px; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: #334155;
+      padding: 10px 15px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
     }
-    .tab-btn:hover { color: #fff; border-color: var(--accent); }
-    .tab-btn.active { background: linear-gradient(135deg, #0284c7, #4f46e5); color: #fff; border-color: transparent; }
-    .container { max-width: 1200px; margin: 16px auto; padding: 0 14px; }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
     .panel { display: none; }
     .panel.active { display: block; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px; margin-bottom: 16px; }
-    .card h2 { font-size: 16px; margin-bottom: 10px; color: #fff; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .card h3 { font-size: 14px; margin: 12px 0 6px; color: var(--accent); }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
-    label { display: block; font-size: 12px; color: var(--muted); margin: 8px 0 4px; font-weight: 600; }
-    input[type="text"], input[type="password"], select, textarea {
-      width: 100%; background: #0b1220; color: var(--text); border: 1px solid var(--border);
-      border-radius: 9px; padding: 9px 11px; font-size: 13px; font-family: inherit;
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
     }
-    textarea { min-height: 110px; resize: vertical; line-height: 1.6; }
-    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); }
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      background: #0284c7; color: #fff; border: none; border-radius: 9px;
-      padding: 10px 14px; font-size: 13px; font-weight: 700; cursor: pointer; text-decoration: none;
+    .card h2 { margin: 0 0 12px; font-size: 16px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+    label { display: block; font-size: 12px; font-weight: 700; color: #334155; margin-bottom: 5px; }
+    input[type="text"], input[type="password"], input[type="number"], select, textarea {
+      width: 100%;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      padding: 9px 11px;
+      font-size: 13px;
+      font-family: inherit;
+      background: #fff;
     }
-    .btn:hover { background: #0369a1; }
-    .btn-hero { background: linear-gradient(135deg, #059669, #0284c7); font-size: 14px; padding: 12px 18px; }
-    .btn-purple { background: #4f46e5; }
-    .btn-purple:hover { background: #4338ca; }
-    .btn-ok { background: #059669; }
-    .btn-ok:hover { background: #047857; }
-    .btn-warn { background: #d97706; }
-    .btn-warn:hover { background: #b45309; }
-    .btn-ghost { background: var(--card2); border: 1px solid var(--border); color: var(--text); }
-    .btn-ghost:hover { border-color: var(--accent); }
-    .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 7px; }
+    textarea { min-height: 110px; resize: vertical; }
+    textarea.tall { min-height: 360px; font-size: 13.5px; line-height: 1.65; }
     .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-    .branch-pills { display: flex; flex-wrap: wrap; gap: 6px; }
-    .branch-pill {
-      padding: 7px 11px; border-radius: 9px; border: 1px solid var(--border);
-      background: #0b1220; color: var(--muted); font-size: 12px; font-weight: 700; cursor: pointer;
+    .btn {
+      border: 0;
+      border-radius: 9px;
+      padding: 9px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      background: var(--primary);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
-    .branch-pill.active { background: #0284c7; color: #fff; border-color: #38bdf8; }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-green { background: var(--green); }
+    .btn-amber { background: var(--amber); }
+    .btn-coral { background: var(--coral); }
+    .btn-violet { background: var(--violet); }
+    .btn-dark { background: #1e293b; }
+    .btn-outline { background: #fff; color: #1e293b; border: 1px solid #cbd5e1; }
+    .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 7px; }
+    .badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+    .muted { font-size: 12px; color: var(--muted); }
+    .status-box {
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 12.5px;
+      margin-top: 10px;
+      display: none;
+    }
+    .status-box.show { display: block; }
+    .progress-wrap {
+      width: 100%;
+      height: 8px;
+      background: #334155;
+      border-radius: 999px;
+      margin-top: 7px;
+      overflow: hidden;
+    }
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: #38bdf8;
+      transition: width 0.25s ease;
+    }
     .topic-item {
-      background: #0b1220; border: 1px solid var(--border); border-radius: 10px;
-      padding: 12px; margin-bottom: 8px; display: flex; flex-wrap: wrap;
-      justify-content: space-between; align-items: center; gap: 10px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 13px;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: #fafcff;
     }
-    .topic-title { font-size: 14px; font-weight: 700; color: #fff; }
-    .topic-meta { font-size: 12px; color: var(--muted); margin-top: 3px; }
-    .sub-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
-    .sub-tab {
-      background: #0b1220; color: var(--muted); border: 1px solid var(--border);
-      padding: 7px 11px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer;
+    .subtabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 10px 0 12px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
     }
-    .sub-tab.active { background: var(--accent2); color: #fff; border-color: transparent; }
-    .sub-content { display: none; }
-    .sub-content.active { display: block; }
-    .status-bar {
-      padding: 10px 14px; border-radius: 10px; font-size: 13px; margin: 10px 0;
-      background: rgba(56,189,248,0.1); border: 1px solid rgba(56,189,248,0.3); color: #bae6fd;
-      display: none; white-space: pre-line;
+    .subtab-btn {
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #334155;
+      padding: 6px 11px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
     }
-    .status-bar.show { display: block; }
-    .status-bar.err { background: rgba(248,113,113,0.12); border-color: rgba(248,113,113,0.4); color: #fecaca; }
-    .status-bar.ok { background: rgba(52,211,153,0.12); border-color: rgba(52,211,153,0.4); color: #a7f3d0; }
+    .subtab-btn.active {
+      background: #0f172a;
+      color: #fff;
+      border-color: #0f172a;
+    }
+    .subpanel { display: none; }
+    .subpanel.active { display: block; }
+    .char-counter {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-left: auto;
+    }
     .dropzone {
-      border: 2px dashed var(--accent); border-radius: 12px; padding: 24px; text-align: center;
-      background: rgba(56,189,248,0.05); cursor: pointer;
+      border: 2px dashed #94a3b8;
+      border-radius: 12px;
+      padding: 26px;
+      text-align: center;
+      background: #f8fafc;
+      cursor: pointer;
+      transition: 0.15s;
     }
-    .dropzone.dragover { background: rgba(56,189,248,0.18); border-color: #fff; }
-    .img-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; margin-top: 12px; }
-    .img-card {
-      background: #0b1220; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; padding: 8px;
-      display: flex; flex-direction: column; gap: 6px;
+    .dropzone.drag { border-color: var(--primary); background: var(--primary-soft); }
+    .stock-grid, .webp-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
     }
-    .img-card img { width: 100%; height: 145px; object-fit: cover; border-radius: 6px; background: #111; }
-    .small { font-size: 12px; color: var(--muted); }
-    .prompt-card {
-      background: #0b1220; border: 1px solid var(--border); border-radius: 10px;
-      padding: 10px 12px; margin-bottom: 8px; font-size: 12.5px;
+    .media-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
     }
-    .len-pill {
-      display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 6px;
-      background: #0b1220; border: 1px solid var(--border); color: var(--ok); font-weight: 700;
+    .media-card img { width: 100%; height: 145px; object-fit: cover; background: #e2e8f0; }
+    .media-card .body { padding: 9px; font-size: 12px; display: flex; flex-direction: column; gap: 6px; }
+    details {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      background: #f8fafc;
+      margin-top: 10px;
     }
-    .hub-links a { font-size: 12px; color: var(--accent); text-decoration: none; margin-right: 10px; }
-    details summary { cursor: pointer; font-size: 12.5px; color: var(--accent); font-weight: 700; margin-top: 8px; }
-    .step-guide {
-      background: rgba(56,189,248,0.08); border: 1px solid rgba(56,189,248,0.25);
-      border-radius: 10px; padding: 10px 14px; font-size: 12.5px; margin-bottom: 14px;
-    }
+    summary { font-size: 13px; font-weight: 700; cursor: pointer; }
   </style>
 </head>
 <body>
-
 <header>
-  <div class="header-inner">
-    <div>
-      <div class="logo">똑살마루 &amp; 인포스토리즈 <span>통합 스튜디오 v1.5</span> <span class="badge">1클릭완성 · 네이버홈판 · 이미지슬롯</span></div>
-      <div class="hub-links" style="margin-top:4px;">
-        <a href="https://nagom7.github.io/shop" target="_blank">🛒 샵</a>
-        <a href="https://nagom7.github.io/hub" target="_blank">🧭 허브</a>
-        <a href="https://nagom7.github.io/all" target="_blank">🌐 올링크</a>
-        <a href="https://ttoksal.infostoriz.com" target="_blank">6호점</a>
-      </div>
-    </div>
-    <div class="branch-pills" id="globalBranchPills"></div>
+  <div>
+    <h1>똑살마루 · 인포스토리즈 통합 스튜디오 v1.6</h1>
+    <div class="sub">분할 순차생성(중간끊김 해결) · 글자수 안전확장 · 1~6호점 SEO/GEO · 무료스톡/4종 WebP</div>
+  </div>
+  <div class="row">
+    <span class="badge" style="background:#1e293b;color:#38bdf8;">2026 기준 · 제휴/YMYL 안전모듈</span>
   </div>
 </header>
 
-<div class="nav-tabs">
-  <button class="tab-btn active" onclick="switchTab('tab-topics', this)">① 주제 10개 뽑기</button>
-  <button class="tab-btn" onclick="switchTab('tab-writer', this)">② 글 · 홈판 · 카페 · 쇼츠 생성</button>
-  <button class="tab-btn" onclick="switchTab('tab-stock', this)">③ 무료이미지 검색 (자동연동)</button>
-  <button class="tab-btn" onclick="switchTab('tab-webp', this)">④ 이미지 WebP 중복제거 (4종변형)</button>
-  <button class="tab-btn" onclick="switchTab('tab-settings', this)">⑤ API 키 (처음 1번만)</button>
-</div>
-
 <div class="container">
-  <div class="step-guide">
-    <b>💡 매일 쓰는 초간단 4단계:</b> ① 주제 고르기 → ② <b>[⚡ 1클릭 완성]</b> 누르고 <b>[💾 JSON 저장]</b> → ③ <b>무료이미지</b> 슬롯 버튼 눌러 WebP로 보내기 → ④ 확장프로그램으로 블로그 등록!
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="tab-topics">① 주제 10개 뽑기</button>
+    <button class="tab-btn" data-tab="tab-writer">② 글 · 홈판 · 카페 · 쇼츠 생성</button>
+    <button class="tab-btn" data-tab="tab-stock">③ 무료이미지 검색 (자동연동)</button>
+    <button class="tab-btn" data-tab="tab-webp">④ 이미지 WebP 중복제거 (4종변형)</button>
+    <button class="tab-btn" data-tab="tab-settings">⑤ API 키 (처음 1번만)</button>
   </div>
 
-  <div id="globalStatus" class="status-bar"></div>
-
-  <!-- TAB 1: 주제 생성 -->
+  <!-- ① 주제 10개 뽑기 -->
   <section id="tab-topics" class="panel active">
     <div class="card">
-      <h2>📌 <span id="t1BranchName">1호점 인포스토리즈</span> 오늘의 주제 10개</h2>
-      <div class="grid-2">
+      <h2>① 호점별 2026 황금 주제 10개 뽑기</h2>
+      <div class="grid-3">
         <div>
-          <label>작성 모드</label>
-          <select id="t1Mode">
-            <option value="standard">일반 블로그 / SEO·GEO 정보형</option>
-            <option value="shopping">6호점 쇼핑 · 제휴 · 렌탈 전환형</option>
-            <option value="global_news">해외(일본 구글뉴스 등) 재해석형</option>
+          <label>호점 선택</label>
+          <select id="topicBranch"></select>
+        </div>
+        <div>
+          <label>글 성격</label>
+          <select id="topicMode">
+            <option value="일반 정보형">일반 정보형 (정책/생활/건강/인테리어/부동산)</option>
+            <option value="제휴·쇼핑·렌탈형">제휴·쇼핑·렌탈형 (비교/추천/체험단)</option>
+            <option value="뉴스/기사 재가공형">뉴스/기사 재가공형 (이슈/트렌드)</option>
           </select>
         </div>
         <div>
-          <label>집중 키워드 (비워두면 2026년 최신 인기 키워드 자동 추천)</label>
-          <input type="text" id="t1Keyword" placeholder="예: 2026 소상공인 지원금, 무선청소기, 혈당 유산균" />
+          <label>집중 키워드 / 시즌 (선택)</label>
+          <input type="text" id="topicHint" placeholder="예: 2026 지원금, 봄맞이, 자취 가전 등" />
         </div>
       </div>
       <div class="row" style="margin-top:12px;">
-        <button class="btn" onclick="generateTopics()">✨ 주제 10개 자동 생성</button>
-        <button class="btn btn-ghost" onclick="window.open('https://news.google.com/?hl=ja&gl=JP&ceid=JP:ja','_blank')">🇯🇵 일본 구글뉴스</button>
-        <button class="btn btn-ghost" onclick="window.open('https://trends.google.co.kr/trending?geo=KR','_blank')">📈 구글 트렌드</button>
+        <button class="btn" id="btnGenTopics">✨ 주제 10개 생성하기</button>
+        <span class="muted">※ 생성된 주제의 [이 주제로 글쓰기]를 누르면 ②번 탭으로 자동 이동합니다.</span>
       </div>
-      <p class="small" style="margin-top:8px;">기준일: <span id="todayLabel"></span></p>
-    </div>
-
-    <div class="card">
-      <h2>📋 생성된 주제 <span class="small">(원하는 주제 누르면 ②번 글 생성으로 이동)</span></h2>
-      <div id="topicsList"><p class="small">위에서 [✨ 주제 10개 자동 생성] 버튼을 눌러주세요.</p></div>
+      <div id="topicStatus" class="status-box"></div>
+      <div id="topicList" style="margin-top:14px;"></div>
     </div>
   </section>
 
-  <!-- TAB 2: 글 생성 -->
+  <!-- ② 글 생성 -->
   <section id="tab-writer" class="panel">
     <div class="card">
-      <h2>✍️ <span id="t2BranchName">1호점</span> 올인원 글 생성기</h2>
-
-      <div class="grid-2">
+      <h2>② 글 · 홈판 · 카페 · 쇼츠 통합 생성</h2>
+      <div class="grid-3">
         <div>
-          <label>글 주제 / 제목</label>
-          <input type="text" id="wTopic" placeholder="①번 탭에서 주제를 고르거나 직접 입력" />
+          <label>호점 선택</label>
+          <select id="wBranch"></select>
         </div>
         <div>
-          <label>작성 모드</label>
+          <label>글 모드</label>
           <select id="wMode">
-            <option value="standard">일반 정보 · SEO/GEO 마스터</option>
-            <option value="shopping">6호점 쇼핑 · 제휴 · 렌탈 전환형</option>
-            <option value="global_news">해외뉴스/일본 구글뉴스 재해석 (한+일)</option>
+            <option value="일반 정보형">일반 정보형</option>
+            <option value="제휴·쇼핑·렌탈형">제휴·쇼핑·렌탈형</option>
+            <option value="뉴스/기사 재가공형">뉴스/기사 재가공형 (6단계 안전모듈)</option>
           </select>
         </div>
+        <div>
+          <label>카테고리 슬러그 (자동선택/변경 가능)</label>
+          <select id="wCategory"></select>
+        </div>
       </div>
 
-      <div class="grid-2">
+      <div class="grid-2" style="margin-top:10px;">
         <div>
-          <label>제휴 링크 / 공식 안내 링크 (선택)</label>
+          <label>글 주제 / 제목 키워드</label>
+          <input type="text" id="wTopic" placeholder="예: 2026 부천 민생지원금 신청 방법과 대상 조건 총정리" />
+        </div>
+        <div>
+          <label>제휴·공식 바로가기 링크 (선택)</label>
           <input type="text" id="wLink" placeholder="https://..." />
         </div>
-        <div>
-          <label>핵심 팩트 · 조건 · 가격 · 메모 (선택)</label>
-          <input type="text" id="wMemo" placeholder="예: 5월 신청, 월 19,900원 등" />
-        </div>
       </div>
 
-      <details>
-        <summary>🔗 [선택] 벤치마킹 / 타기사 / 해외 카드뉴스 / 상위글 분석 내용 넣기 (필요할 때만 펼치세요)</summary>
-        <div class="grid-2" style="margin-top:6px;">
+      <div style="margin-top:10px;">
+        <label>핵심 메모 / 내 경험 / 사실 근거 (선택 - 적을수록 정확해집니다)</label>
+        <textarea id="wMemo" style="min-height:70px;" placeholder="예: 신청 기간, 금액, 공식 사이트, 직접 겪은 팁 등 (확인 안 된 사실은 AI가 지어내지 않도록 금지됨)"></textarea>
+      </div>
+
+      <details id="benchDetails">
+        <summary>🔍 [선택] 경쟁 인기글 벤치마킹 / 기사 재가공 원문 붙여넣기 (확장프로그램 스크랩 결과)</summary>
+        <div class="grid-2" style="margin-top:10px;">
           <div>
-            <label>출처 (매체명 · URL · 날짜)</label>
-            <input type="text" id="wBenchSource" placeholder="확장프로그램 [1클릭 긁어오기]로 복사한 내용 중 출처" />
+            <label>참고 기사 원문 / 스크랩 내용 (재가공 시 필수 권장)</label>
+            <textarea id="wSourceText" placeholder="확장프로그램 [인기글·스크랩] 탭에서 복사한 내용이나 참고 기사 본문을 붙여넣으세요."></textarea>
           </div>
           <div>
-            <label>원문 또는 상위글 분석 결과 붙여넣기</label>
-            <textarea id="wBenchText" style="min-height:70px;" placeholder="확장프로그램에서 [1클릭 긁어오기] 또는 [상위글 분석 복사] 한 내용을 Ctrl+V 하세요."></textarea>
+            <label>경쟁 상위글 구조 분석 메모 (글자수/소제목/이미지수)</label>
+            <textarea id="wBenchNote" placeholder="상위 1~5위 글의 평균 글자수, 소제목 개수, 빠진 정보(우리가 이길 포인트)를 붙여넣으세요."></textarea>
           </div>
         </div>
       </details>
 
       <div class="row" style="margin-top:14px;">
-        <button class="btn btn-hero" onclick="generateFullAuto()">⚡ 1클릭 완성 (초안 + 장문심화 + 말투검수 한방에!)</button>
-        <button class="btn btn-ok" onclick="downloadPostJson()">💾 JSON 저장 (글저장\X호점)</button>
+        <button class="btn btn-coral" id="btnOneClick">⚡ 1클릭 완성 (초안→장문확장→인간미)</button>
+        <button class="btn" id="btnGenDraft">📝 1단계: 플랫폼별 초안 생성</button>
+        <button class="btn btn-green" id="btnHumanize">🧑 인간미 다듬기 (순차)</button>
+        <button class="btn btn-dark" id="btnDownloadJson">💾 JSON 저장 (D:\똑살마루 자동분류)</button>
       </div>
 
-      <details>
-        <summary>⚙️ 단계별 수동 버튼 보기 (원할 때만 따로 누르기)</summary>
-        <div class="row" style="margin-top:8px;">
-          <button class="btn btn-sm" onclick="generateAllContent()">1) 초안만 생성</button>
-          <button class="btn btn-sm btn-purple" onclick="expandAllBlogs()">2) 블로그 장문 심화</button>
-          <button class="btn btn-sm btn-warn" onclick="humanizeAllBlogs()">3) 사람 말투·금지어 검수</button>
+      <!-- 장문 확장 전용 박스 -->
+      <div style="margin-top:12px; padding:12px; border:1px solid #bfdbfe; background:#eff6ff; border-radius:10px;">
+        <div class="row" style="justify-content:space-between; margin-bottom:8px;">
+          <strong style="font-size:13px; color:#1e3a8a;">➕ 글자수/내용 안전 추가하기 (기존 글 절삭 방지)</strong>
+          <span class="muted">※ 한 번에 1개 플랫폼씩 순수 텍스트로 확장하여 중간에 절대 끊기지 않습니다.</span>
         </div>
-      </details>
-    </div>
-
-    <!-- 원하는 내용 더 추가하기 -->
-    <div class="card">
-      <h2>➕ 글자수/내용 더 추가하기 <span class="small">(원하는 항목만 기존 글에 자연스럽게 덧붙여 줍니다)</span></h2>
-      <div class="row">
-        <select id="extraTarget" style="max-width:210px;">
-          <option value="wp">워드프레스에 추가</option>
-          <option value="ti">티스토리·블로거에 추가</option>
-          <option value="nv">네이버 일반용에 추가</option>
-          <option value="nvHome">네이버 홈판용에 추가</option>
-        </select>
-        <input type="text" id="wExtraPrompt" style="flex:1; min-width:220px;" placeholder="예: 초보자가 자주 하는 실수 3가지와 비용 절약 팁 표를 더 추가해줘" />
-        <button class="btn btn-purple" onclick="appendExtraContent()">➕ 내용 이어붙이기</button>
-      </div>
-    </div>
-
-    <div class="card" id="seoMetaCard" style="display:none;">
-      <h2>🔍 SEO · GEO 핵심 정보</h2>
-      <div class="grid-2">
-        <div><label>최적화 제목</label><input type="text" id="outSeoTitle" /></div>
-        <div><label>카테고리 슬러그</label><input type="text" id="outCatSlug" /></div>
-      </div>
-      <div class="grid-2">
-        <div><label>주 키워드</label><input type="text" id="outMainKw" /></div>
-        <div><label>세부 키워드</label><input type="text" id="outSubKw" /></div>
-      </div>
-      <label>메타 스크립트 (90~150자)</label><input type="text" id="outMetaDesc" />
-      <label>태그 / 라벨</label><input type="text" id="outTags" />
-    </div>
-
-    <div class="card">
-      <div class="sub-tabs">
-        <button class="sub-tab active" onclick="switchSubTab('sub-wp', this)">워드프레스 <span id="len-wp" class="len-pill">0자</span></button>
-        <button class="sub-tab" onclick="switchSubTab('sub-ti', this)">티스·블로거 <span id="len-ti" class="len-pill">0자</span></button>
-        <button class="sub-tab" onclick="switchSubTab('sub-nv', this)">네이버 일반용 <span id="len-nv" class="len-pill">0자</span></button>
-        <button class="sub-tab" onclick="switchSubTab('sub-nvhome', this)">네이버 홈판용 <span id="len-nvhome" class="len-pill">0자</span></button>
-        <button class="sub-tab" onclick="switchSubTab('sub-comm', this)">네이버카페·다음·밴드</button>
-        <button class="sub-tab" onclick="switchSubTab('sub-sns', this)">카드·쇼츠·SNS·당근</button>
-        <button class="sub-tab" onclick="switchSubTab('sub-prompts', this)">플랫폼별 이미지·영상 프롬프트</button>
-      </div>
-
-      <div id="sub-wp" class="sub-content active">
-        <div class="row" style="justify-content:space-between; margin-bottom:6px;">
-          <span class="small">워드프레스 SEO HTML (이미지 추천: 썸네일 1 + 본문 3~4장)</span>
-          <button class="btn btn-sm btn-ghost" onclick="copyField('outWp')">📋 HTML 복사</button>
-        </div>
-        <textarea id="outWp" style="min-height:300px;" oninput="updateCharCounts()"></textarea>
-      </div>
-
-      <div id="sub-ti" class="sub-content">
-        <div class="row" style="justify-content:space-between; margin-bottom:6px;">
-          <span class="small">티스토리 &amp; 구글 블로거 HTML (이미지 추천: 썸네일 1 + 본문 2~3장)</span>
-          <button class="btn btn-sm btn-ghost" onclick="copyField('outTi')">📋 HTML 복사</button>
-        </div>
-        <textarea id="outTi" style="min-height:300px;" oninput="updateCharCounts()"></textarea>
-      </div>
-
-      <div id="sub-nv" class="sub-content">
-        <div class="row" style="justify-content:space-between; margin-bottom:6px;">
-          <span class="small">네이버 일반 검색용 (정보·체크·FAQ 중심 / 대표 1 + 본문 4~6장)</span>
-          <button class="btn btn-sm btn-ghost" onclick="copyField('outNv')">📋 본문 복사</button>
-        </div>
-        <textarea id="outNv" style="min-height:300px;" oninput="updateCharCounts()"></textarea>
-      </div>
-
-      <div id="sub-nvhome" class="sub-content">
-        <div class="row" style="justify-content:space-between; margin-bottom:6px;">
-          <span class="small">네이버 홈판용 (호기심·공감·경험 스토리형 / 시선 끄는 대표 1 + 본문 4~6장)</span>
-          <button class="btn btn-sm btn-ghost" onclick="copyField('outNvHome')">📋 홈판 본문 복사</button>
-        </div>
-        <textarea id="outNvHome" style="min-height:300px;" oninput="updateCharCounts()"></textarea>
-      </div>
-
-      <div id="sub-comm" class="sub-content">
         <div class="grid-3">
           <div>
-            <h3>☕ 네이버 카페용 (2곳 · 이미지 1~3장) <span id="len-nvcafe" class="len-pill">0자</span></h3>
-            <textarea id="outNvCafe" style="min-height:210px;" oninput="updateCharCounts()"></textarea>
-            <button class="btn btn-sm btn-ghost" style="margin-top:6px;" onclick="copyField('outNvCafe')">📋 복사</button>
+            <label>확장 대상</label>
+            <select id="expandScope">
+              <option value="current">현재 보고 있는 탭만 확장 (가장 빠름)</option>
+              <option value="all_blogs">블로그 4종 전체 순차 확장 (WP·티스토리·네이버일반·홈판)</option>
+            </select>
           </div>
           <div>
-            <h3>💬 다음 카페용 (1곳 · 이미지 1~3장) <span id="len-daum" class="len-pill">0자</span></h3>
-            <textarea id="outDaumCafe" style="min-height:210px;" oninput="updateCharCounts()"></textarea>
-            <button class="btn btn-sm btn-ghost" style="margin-top:6px;" onclick="copyField('outDaumCafe')">📋 복사</button>
+            <label>목표 글자수</label>
+            <select id="expandTargetLen">
+              <option value="3500">3,500자 이상으로 자세히</option>
+              <option value="4500">4,500자 이상 심층 장문</option>
+              <option value="2500">2,500자 이상 알차게</option>
+            </select>
           </div>
           <div>
-            <h3>📢 네이버 밴드용 (이미지 1~2장) <span id="len-band" class="len-pill">0자</span></h3>
-            <textarea id="outBand" style="min-height:210px;" oninput="updateCharCounts()"></textarea>
-            <button class="btn btn-sm btn-ghost" style="margin-top:6px;" onclick="copyField('outBand')">📋 복사</button>
+            <label>추가로 넣고 싶은 내용/요청 (선택)</label>
+            <input type="text" id="expandExtraPrompt" placeholder="예: 실제 신청 실패 사례 2가지와 Q&A 2개 더 추가해줘" />
           </div>
+        </div>
+        <div class="row" style="margin-top:10px;">
+          <button class="btn btn-amber" id="btnExpandSafe">➕ 글자수/내용 더 추가하기</button>
+          <button class="btn btn-outline" id="btnContinueCut">✍️ 끝이 끊긴 글 자연스럽게 이어쓰기</button>
         </div>
       </div>
 
-      <div id="sub-sns" class="sub-content">
-        <div class="grid-2">
-          <div><h3>🖼️ 카드뉴스 5장 기획안</h3><textarea id="outCard" style="min-height:175px;"></textarea><button class="btn btn-sm btn-ghost" style="margin-top:6px;" onclick="copyField('outCard')">📋 복사</button></div>
-          <div><h3>🎬 쇼츠·릴스 영상 대본 <span id="len-sh" class="len-pill">0자</span></h3><textarea id="outShorts" style="min-height:175px;" oninput="updateCharCounts()"></textarea><button class="btn btn-sm btn-ghost" style="margin-top:6px;" onclick="copyField('outShorts')">📋 복사</button></div>
-          <div><h3>🧵 스레드 / X / 페북 <span id="len-sn" class="len-pill">0자</span></h3><textarea id="outSns" style="min-height:135px;" oninput="updateCharCounts()"></textarea><button class="btn btn-sm btn-ghost" style="margin-top:6px;" onclick="copyField('outSns')">📋 복사</button></div>
-          <div><h3>🥕 당근 / 카톡 / 라인 <span id="len-sa" class="len-pill">0자</span></h3><textarea id="outSales" style="min-height:135px;" oninput="updateCharCounts()"></textarea><button class="btn btn-sm btn-ghost" style="margin-top:6px;" onclick="copyField('outSales')">📋 복사</button></div>
+      <div id="writerStatus" class="status-box">
+        <div id="writerStatusText">준비 중...</div>
+        <div class="progress-wrap"><div id="writerProgress" class="progress-bar"></div></div>
+      </div>
+    </div>
+
+    <!-- 생성 결과 카드 -->
+    <div class="card">
+      <div class="row" style="justify-content:space-between;">
+        <h2 style="margin:0;">생성 결과 확인 및 수정</h2>
+        <div class="row">
+          <label style="margin:0;display:flex;align-items:center;gap:5px;font-size:12px;">
+            <input type="checkbox" id="chkYmyl" /> YMYL 주의문구 필수 (1·3·5호점 자동)
+          </label>
         </div>
       </div>
 
-      <div id="sub-prompts" class="sub-content">
-        <div class="row" style="justify-content:space-between; margin-bottom:8px;">
-          <span class="small">플랫폼별 적정 장수에 맞춰 자동 생성된 이미지 슬롯(썸네일+본문) · AI 프롬프트입니다.</span>
-          <div class="row">
-            <a class="btn btn-sm" href="https://www.bing.com/images/create" target="_blank">Bing 이미지</a>
-            <a class="btn btn-sm btn-purple" href="https://labs.google/fx/tools/flow" target="_blank">Google Flow</a>
-            <a class="btn btn-sm btn-ghost" href="https://gemini.google.com/" target="_blank">Gemini Web</a>
-            <a class="btn btn-sm btn-ok" href="https://pika.art/" target="_blank">Pickle/Pika</a>
-            <a class="btn btn-sm btn-warn" href="https://muse.ai/" target="_blank">Muse AI</a>
-          </div>
-        </div>
-        <div id="imagePlanList"><p class="small">글을 생성하면 플랫폼별(썸네일/본문/카드/쇼츠) 이미지 프롬프트가 각각 표시됩니다.</p></div>
-        <h3>🎥 영상 · 음악 프롬프트 (Pickle/Pika · Muse AI)</h3>
-        <div class="prompt-card" id="outVidPrompt">(생성 후 표시)</div>
-        <button class="btn btn-sm btn-ghost" onclick="copyTextById('outVidPrompt')">📋 영상·음악 프롬프트 복사</button>
+      <div class="grid-2" style="margin-top:10px;">
+        <div><label>SEO 제목 (seo_title)</label><input type="text" id="out_seo_title" /></div>
+        <div><label>메인 키워드 (main_keyword)</label><input type="text" id="out_main_keyword" /></div>
+        <div><label>서브 키워드 (sub_keywords)</label><input type="text" id="out_sub_keywords" /></div>
+        <div><label>태그 / 라벨 (쉼표 구분)</label><input type="text" id="out_tags" /></div>
       </div>
+      <div style="margin-top:8px;">
+        <label>메타 설명 (meta_description, 90~150자)</label>
+        <input type="text" id="out_meta_description" />
+      </div>
+
+      <div class="subtabs" id="outSubtabs">
+        <button class="subtab-btn active" data-sub="wordpress_seo">워드프레스</button>
+        <button class="subtab-btn" data-sub="tistory_blogger">티스토리·블로거</button>
+        <button class="subtab-btn" data-sub="naver_blog">네이버 일반용</button>
+        <button class="subtab-btn" data-sub="naver_home">네이버 홈판용</button>
+        <button class="subtab-btn" data-sub="naver_cafe">네이버 카페</button>
+        <button class="subtab-btn" data-sub="daum_cafe">다음 카페</button>
+        <button class="subtab-btn" data-sub="naver_band">네이버 밴드</button>
+        <button class="subtab-btn" data-sub="card_news">5장 카드뉴스</button>
+        <button class="subtab-btn" data-sub="shorts_script">쇼츠 대본</button>
+        <button class="subtab-btn" data-sub="sns_short">SNS 단문</button>
+        <button class="subtab-btn" data-sub="sales_copy">판매·제휴 카피</button>
+        <button class="subtab-btn" data-sub="image_plan">이미지 슬롯 프롬프트</button>
+        <button class="subtab-btn" data-sub="video_music_prompt">영상·BGM 프롬프트</button>
+      </div>
+
+      <div class="row" style="margin-bottom:6px;">
+        <button class="btn btn-sm btn-outline" id="btnCopyCurrent">📋 현재 탭 텍스트 복사</button>
+        <span class="char-counter" id="currentCharCount">0자 (공백제외 0자)</span>
+      </div>
+
+      <div id="subpanelsWrap"></div>
     </div>
   </section>
 
-  <!-- TAB 3: 무료 이미지 검색 (이제 ②번 글 생성과 자동 연동!) -->
+  <!-- ③ 무료 이미지 검색 -->
   <section id="tab-stock" class="panel">
     <div class="card">
-      <h2>🔎 무료 상업용 이미지 검색 → 새 창 없이 바로 WebP 변환</h2>
-      <div id="stockQuickButtons" class="row" style="margin-bottom:10px;">
-        <span class="small">②번에서 글을 생성하면 여기에 [썸네일], [본문1~4], [카페], [쇼츠] 원클릭 검색 버튼이 자동으로 생깁니다.</span>
-      </div>
-      <div class="row">
-        <input type="text" id="stockQuery" placeholder="직접 검색할 영문 키워드 (글 생성 시 자동 입력됨)" style="flex:1; min-width:220px;" />
-        <button class="btn" onclick="searchStockImages()">🔍 Pixabay + Pexels 검색</button>
-        <a class="btn btn-ghost" href="https://www.lummi.ai/" target="_blank">🎨 Lummi AI 무료 고화질</a>
-      </div>
-    </div>
-    <div class="card">
-      <h2>검색 결과</h2>
-      <div id="stockGrid" class="img-grid"><p class="small">위 추천 슬롯 버튼을 누르거나 검색해 주세요.</p></div>
-    </div>
-  </section>
-
-  <!-- TAB 4: WebP 변환기 -->
-  <section id="tab-webp" class="panel">
-    <div class="card">
-      <h2>🖼️ 이미지 WebP 변환 &amp; 플랫폼별 4종 중복제거기</h2>
+      <h2>③ 무료 상업용 이미지 검색 & 바로 WebP 저장 (새창 안 열림)</h2>
       <div class="grid-3">
         <div>
-          <label>중복 방지 (미세 크롭 + 색감)</label>
-          <select id="webpAntiDup">
-            <option value="on">켜기 (2% 크롭 + 색감 변형 — 추천)</option>
-            <option value="off">끄기 (EXIF 삭제 + WebP 변환만)</option>
+          <label>API 키 기준 호점</label>
+          <select id="stockBranch"></select>
+        </div>
+        <div>
+          <label>검색어 (영어 키워드가 훨씬 많이 나옵니다)</label>
+          <input type="text" id="stockQuery" placeholder="예: korean street food, home interior, office desk" />
+        </div>
+        <div>
+          <label>출처</label>
+          <select id="stockSource">
+            <option value="all">Pixabay + Pexels 동시검색</option>
+            <option value="pixabay">Pixabay만</option>
+            <option value="pexels">Pexels만</option>
           </select>
         </div>
-        <div>
-          <label>워터마크 (비워두면 안 넣음)</label>
-          <input type="text" id="webpWatermark" placeholder="예: 똑살마루" />
-        </div>
-        <div>
-          <label>호점</label>
-          <input type="text" id="webpPrefix" value="1호점" readonly />
-        </div>
       </div>
-
-      <div id="dropzone" class="dropzone" style="margin-top:12px;" onclick="document.getElementById('webpFiles').click()">
-        📂 여기에 사진 여러 장을 <b>끌어다 놓거나</b> 클릭해서 불러오세요 (Bing/Flow에서 받은 사진도 여기에 넣으세요)
-        <input type="file" id="webpFiles" accept="image/*" multiple style="display:none;" onchange="handleWebpFiles(this.files)" />
+      <div class="row" style="margin-top:10px;">
+        <button class="btn" id="btnSearchStock">🔍 무료 이미지 검색</button>
+        <button class="btn btn-outline btn-sm" id="btnOpenBing">🎨 Bing 이미지 크리에이터 열기</button>
+        <button class="btn btn-outline btn-sm" id="btnOpenFlow">🎬 Google Flow 열기</button>
+        <button class="btn btn-outline btn-sm" id="btnOpenLummi">✨ Lummi 무료AI스톡</button>
       </div>
-
-      <div class="row" style="margin-top:12px;">
-        <button class="btn btn-ok" onclick="downloadAllWebp(false)">💾 1종씩 저장 (이미지\X호점)</button>
-        <button class="btn btn-purple" onclick="downloadAllWebp(true)">✨ 플랫폼별 4종 변형 일괄 저장 (WP·티스·블로거·네이버)</button>
-        <button class="btn btn-ghost" onclick="clearWebpList()">🗑️ 비우기</button>
+      <div style="margin-top:10px;">
+        <div class="muted" style="margin-bottom:5px;">②번 글 이미지 슬롯 연동 빠른 검색:</div>
+        <div class="row" id="stockQuickChips"></div>
       </div>
-    </div>
-
-    <div class="card">
-      <h2>변환 목록 (<span id="webpCount">0</span>장)</h2>
-      <div id="webpGrid" class="img-grid"></div>
+      <div id="stockStatus" class="status-box"></div>
+      <div id="stockGrid" class="stock-grid"></div>
     </div>
   </section>
 
-  <!-- TAB 5: API 키 -->
-  <section id="tab-settings" class="panel">
+  <!-- ④ 이미지 WebP 중복제거 -->
+  <section id="tab-webp" class="panel">
     <div class="card">
-      <h2>🔑 호점별 API 키 관리 (<span id="sBranchName">1호점</span>)</h2>
-      <div class="grid-3">
-        <div><label>Gemini API Key</label><input type="password" id="keyGemini" placeholder="AIza..." /></div>
-        <div><label>Pixabay API Key</label><input type="password" id="keyPixabay" placeholder="Pixabay 키" /></div>
-        <div><label>Pexels API Key (선택)</label><input type="password" id="keyPexels" placeholder="Pexels 키" /></div>
+      <h2>④ 이미지 EXIF 제거 + WebP 변환 + 4종 플랫폼 변형 (워드·티·블로거·네이버)</h2>
+      <div class="grid-3" style="margin-bottom:12px;">
+        <div>
+          <label>저장 호점명 (자동분류용)</label>
+          <select id="webpBranch"></select>
+        </div>
+        <div>
+          <label>파일 접두사</label>
+          <input type="text" id="webpPrefix" value="img" />
+        </div>
+        <div>
+          <label>워터마크 문구 (비우면 미적용)</label>
+          <input type="text" id="webpWatermark" placeholder="예: infostoriz.com / 똑살마루" />
+        </div>
+      </div>
+      <div id="webpDropzone" class="dropzone">
+        <strong>여기에 이미지를 끌어다 놓거나 클릭해서 선택하세요 (여러 장 가능)</strong><br />
+        <span class="muted">※ EXIF 정보 완전 제거 · 플랫폼별 미세 크롭/색감 자동 변형 · 새 탭 열림 방지 적용</span>
+        <input type="file" id="webpFileInput" accept="image/*" multiple style="display:none;" />
       </div>
       <div class="row" style="margin-top:12px;">
-        <button class="btn btn-ok" onclick="saveCurrentBranchKeys()">💾 키 저장</button>
-        <button class="btn btn-ghost" onclick="toggleKeyVisibility()">👁️ 보기/숨기기</button>
-        <a class="btn btn-ghost" href="https://aistudio.google.com/" target="_blank">Google AI Studio</a>
-        <a class="btn btn-ghost" href="https://pixabay.com/api/docs/" target="_blank">Pixabay API</a>
+        <button class="btn btn-green" id="btnDownloadAllWebp">⬇️ 변환된 WebP 전체 다운로드 (4종씩)</button>
+        <button class="btn btn-outline" id="btnClearWebp">🗑️ 목록 비우기</button>
       </div>
+      <div id="webpGrid" class="webp-grid"></div>
     </div>
-    <div class="card"><h2>📂 1~6호점 요약</h2><div id="branchSummaryGrid" class="grid-3"></div></div>
+  </section>
+
+  <!-- ⑤ API 키 설정 -->
+  <section id="tab-settings" class="panel">
+    <div class="card">
+      <h2>⑤ 호점별 API 키 설정 (브라우저 로컬 저장 · 처음 1번만)</h2>
+      <p class="muted">호점마다 별도 Google AI Studio(Gemini), Pixabay, Pexels 키를 넣으면 무료 한도를 6배로 넉넉히 쓸 수 있습니다.</p>
+      <div id="settingsList"></div>
+      <div class="row" style="margin-top:12px;">
+        <button class="btn btn-green" id="btnSaveKeys">💾 모든 호점 API 키 저장</button>
+      </div>
+      <div id="settingsStatus" class="status-box"></div>
+    </div>
   </section>
 </div>
 
 <script>
 const BRANCHES = [
-  { id:"1호점", name:"인포스토리즈", domain:"infostoriz.com", tone:"신뢰감 있고 차분한 정보 정리 톤", ymylDefault:true,
-    cats:["policy-guide","life-support","housing-finance","life-stage","life-tips","saving","civil-services","digital-life","local-info","economy-guide","finance","saving-tax","job-side-hustle","travel-leisure","festivals","home-life","pet-life","mobility","review-zone","recommended-items","smart-shopping","life-safety","resource-library","qna","recommended-videos"] },
-  { id:"2호점", name:"토리픽", domain:"now.infostoriz.com", tone:"트렌디하고 흡입력 있는 이슈·힐링 톤", ymylDefault:false,
-    cats:["domestic-issue","global-issue","hot-topics","culture-ent","fashion-beauty","world-culture","global-food","overseas-life","country-talk","travel-guide","life-trend","social-trends","ai-trends","digital-services","today-story","hot-video","recommended-video","shorts-video","hot-content","reviews","item-report","shopping-deals","healing-music","quotes","healing-message","praise-hymn","bible-message","healing-story"] },
-  { id:"3호점", name:"맛드리지", domain:"food-health", tone:"따뜻하고 실용적인 건강·식재료 안내 톤", ymylDefault:true,
-    cats:["korean-food","world-food","traditional-food","recipes","restaurant-guide","ingredient-benefits","seasonal-food","food-storage","nutrition","food-safety","food-guide","health-info","nutrition-vitamins","health-supplements","fitness-diet","healthy-living","herb-benefits","herb-guide","herb-uses","oriental-medicine","herbal-medicine","healthy-tea","health-encyclopedia","health-qna","healthy-home","recommended-videos","reviews","healthy-items","smart-shopping"] },
-  { id:"4호점", name:"스페이스토리", domain:"space.infostoriz.com", tone:"공간 감각이 살아 있는 실전 인테리어·렌탈 톤", ymylDefault:false,
-    cats:["studio-apartment","living-room","bedroom-guide","kitchen-interior","bathroom","balcony-garden","commercial-interior","diy-guide","lighting","interior-film","storage-solutions","minimal-style","modern-style","scandinavian-style","vintage-style","natural-style","global-interiors","furniture","appliances-home","digital-home","smart-home","rental-service","moving-cleaning","internet-telecom","home-security","local-contractors","editors-pick","review-guide","living-picks","video-showroom"] },
-  { id:"5호점", name:"리얼인사이트", domain:"real.infostoriz.com", tone:"객관적 수치·계약·세무 안전 전문 분석 톤", ymylDefault:true,
-    cats:["estate-news","gov-policy","tax-tips","sale-info","subscription-guide","unranked","home-loans","rent-info","safe-contract","area-analysis","market-trend","redevelopment","global-real-estate","invest-tips","income-property","court-auctions","residential","country-homes","land","commercial-buildings","industrial-properties","law-knowledge","land-info","terms","forms","recommended-videos","qna","realty-lounge"] },
-  { id:"6호점", name:"똑살마루", domain:"ttoksal.infostoriz.com", tone:"실사용 관점 장단점·가성비 비교 생활고수 톤", ymylDefault:false,
-    cats:["daily-musthaves","smart-items","reviews-comparisons","benefits-services","digital-deals","꿀팁모음","생활맥가이버"] }
+  {
+    id: "1호점", name: "인포스토리즈", domain: "infostoriz.com", ymylDefault: true,
+    cats: ["policy-guide","life-support","housing-finance","life-stage","life-tips","saving","civil-services","digital-life","local-info","economy-guide","finance","saving-tax","job-side-hustle","travel-leisure","festivals","home-life","pet-life","mobility","review-zone","recommended-items","smart-shopping","life-safety","resource-library","qna","recommended-videos"]
+  },
+  {
+    id: "2호점", name: "토리픽", domain: "now.infostoriz.com", ymylDefault: false,
+    cats: ["domestic-issue","global-issue","hot-topics","culture-ent","fashion-beauty","world-culture","global-food","overseas-life","country-talk","travel-guide","life-trend","social-trends","ai-trends","digital-services","today-story","hot-video","recommended-video","shorts-video","hot-content","reviews","item-report","shopping-deals","healing-music","quotes","healing-message","praise-hymn","bible-message","healing-story"]
+  },
+  {
+    id: "3호점", name: "맛드리지", domain: "food-health.infostoriz.com", ymylDefault: true,
+    cats: ["korean-food","world-food","traditional-food","recipes","restaurant-guide","ingredient-benefits","seasonal-food","food-storage","nutrition","food-safety","food-guide","health-info","nutrition-vitamins","health-supplements","fitness-diet","healthy-living","herb-benefits","herb-guide","herb-uses","oriental-medicine","herbal-medicine","healthy-tea","health-encyclopedia","health-qna","healthy-home","recommended-videos","reviews","healthy-items","smart-shopping"]
+  },
+  {
+    id: "4호점", name: "스페이스토리", domain: "space.infostoriz.com", ymylDefault: false,
+    cats: ["studio-apartment","living-room","bedroom-guide","kitchen-interior","bathroom","balcony-garden","commercial-interior","diy-guide","lighting","interior-film","storage-solutions","minimal-style","modern-style","scandinavian-style","vintage-style","natural-style","global-interiors","furniture","appliances-home","digital-home","smart-home","rental-service","moving-cleaning","internet-telecom","home-security","local-contractors","editors-pick","review-guide","living-picks","video-showroom"]
+  },
+  {
+    id: "5호점", name: "리얼인사이트", domain: "real.infostoriz.com", ymylDefault: true,
+    cats: ["estate-news","gov-policy","tax-tips","sale-info","subscription-guide","unranked","home-loans","rent-info","safe-contract","area-analysis","market-trend","redevelopment","global-real-estate","invest-tips","income-property","court-auctions","residential","country-homes","land","commercial-buildings","industrial-properties","law-knowledge","land-info","terms","forms","recommended-videos","qna","realty-lounge"]
+  },
+  {
+    id: "6호점", name: "똑살마루", domain: "ttoksal.infostoriz.com", ymylDefault: false,
+    cats: ["daily-musthaves","smart-items","reviews-comparisons","benefits-services","digital-deals","꿀팁모음","생활맥가이버"]
+  }
 ];
 
-let currentBranchId = localStorage.getItem("ttok_active_branch") || "1호점";
-let webpQueue = [];
-let currentImagePlan = [];
+const OUTPUT_KEYS = [
+  "wordpress_seo","tistory_blogger","naver_blog","naver_home",
+  "naver_cafe","daum_cafe","naver_band","card_news",
+  "shorts_script","sns_short","sales_copy","image_plan","video_music_prompt"
+];
 
 const MASTER_RULES = `
-[마스터 규격 — 100% 준수]
-1. 마크다운 기호(#, ##, **, \`\`\`) 전면 금지!
-   - wordpress_seo / tistory_blogger: 표준 HTML 태그(<h2>, <h3>, <p>, <ul>, <li>, <table>, <blockquote>, <strong>)만 사용.
-   - naver_blog / naver_home / naver_cafe / daum_cafe / naver_band: HTML 태그와 마크다운 기호 절대 금지. 소제목은 반드시 줄 맨 앞에 "■ "를 붙이고, 인용구/핵심요약은 "> "를 붙이고, 체크항목은 "✔ "를 붙이며, 바로가기 박스는 ──────── 구분선 2줄로 감싸라.
-2. AI 티 제거 & 사람 말투: "~에 대해 알아보겠습니다", "결론적으로", "따라서", "혁신적인" 금지. 담백·솔직한 톤, 마무리는 "내가 직접 정리하는 톤" + 다음 행동 1개.
-3. 필수 8단 골격(기준·체크리스트·주의사항·FAQ 포함):
-   도입 3문장(공감1+문제1+약속1) → 10초 요약 3줄 → 인용구 박스 #1 → 비교표 또는 체크리스트 → 본문(문장형 소제목 최소 6개 + [📷 이미지 N | Alt: ...] 표시) → 바로가기 박스(URL 직접 노출 금지) → 인용구 박스 #2 → Q&A 3~6개 → 마무리.
-4. 모바일 가독성: 1문단 2~4줄 이내, 문단·소제목·표 앞뒤 빈 줄 1줄 강제.
-5. H. 제휴 안전모듈(쇼핑/제휴/6호점): 고지 문구 1회 필수("일부 링크는 제휴 형태로, 구매/신청 시 수수료를 제공받을 수 있습니다. 가격과 혜택은 시점 및 옵션에 따라 달라질 수 있습니다."), 단점/주의사항 1개+, 대체안 1개+, 금지어(100%, 무조건, 확정, 보장, 절대, 단번에, 역대급, 최저가 확정) 차단.
-6. I. YMYL 필터(1·3·5호점 또는 금융/지원금/부동산/세금/건강/법률): "개인 상황에 따라 달라질 수 있습니다." 필수, 공식확인/전문가상담 안내, 치료/완치/무조건 오른다 등 금지.
-7. N. 메타 스크립트: 90~150자(대상+문제+해결+결과).
+[필수 콘텐츠 규칙 - 2026년 현재 기준]
+1. 마크다운 기호(#, ##, ###, **, __, 백틱) 절대 사용 금지!
+   - 대제목(H2): ■ 문장형 소제목
+   - 중제목(H3): ▶ 소제목
+   - 인용구/핵심박스: > 문장
+   - 체크리스트: ✔ 항목
+   - 표: | 항목 | 기준 | 비고 |
+   - 이미지 자리표시: [📷 이미지 1 | Alt: 설명]
+2. 8단 뼈대 유지: 3문장 도입부 → 10초 3줄 핵심 요약 → 인용박스#1(>) → 기준 표/체크리스트 → 문장형 소제목 6개 이상 본문 → 인용박스#2(>) → Q&A 3~6개 → "내가 직접 정리하는 톤" 결론 + 다음 행동 1가지.
+3. 모바일 가독성: 한 문단 2~4줄, 문단 사이 빈 줄.
+4. 금지어 절대 사용 금지: 100%, 무조건, 확정, 보장, 절대, 단번에, 역대급, 최저가 확정, 치료, 완치, 낫는다, 즉시 효과, 부작용 없다, 약 대신, 무조건 오른다, 확정 수익, 리스크 없다.
+5. 사실 검증: 사용자가 적지 않은 개인 경험/수치는 지어내지 말고, 확인 필요한 최신 수치는 "공식 안내 기준 확인 필요"로 표기.
+6. 문장이 중간에 끊기지 않도록 반드시 끝인사(결론)까지 완결할 것.
 `;
 
-function getTodayInfo() {
-  const now = new Date();
-  const y = now.getFullYear(), m = String(now.getMonth()+1).padStart(2,"0"), d = String(now.getDate()).padStart(2,"0");
-  return { y, full: `${y}년 ${m}월 ${d}일` };
+// 전역 드래그&드롭 새 탭 열림 방지
+window.addEventListener("dragover", e => e.preventDefault());
+window.addEventListener("drop", e => e.preventDefault());
+
+const $ = id => document.getElementById(id);
+
+function loadAllKeys() {
+  try { return JSON.parse(localStorage.getItem("ttok_branch_keys") || "{}"); }
+  catch { return {}; }
 }
-function getBranch(id = currentBranchId) { return BRANCHES.find(b => b.id === id) || BRANCHES[0]; }
-function getAllKeys() { try { return JSON.parse(localStorage.getItem("ttok_branch_keys") || "{}"); } catch { return {}; } }
-function getKeyForBranch(type) {
-  const all = getAllKeys();
-  if (all[currentBranchId]?.[type]?.trim()) return all[currentBranchId][type].trim();
-  if (all["1호점"]?.[type]?.trim()) return all["1호점"][type].trim();
-  for (const b of BRANCHES) if (all[b.id]?.[type]?.trim()) return all[b.id][type].trim();
+function getBranchKey(branchId, type) {
+  const all = loadAllKeys();
+  if (all[branchId] && all[branchId][type]) return all[branchId][type].trim();
+  for (const b of BRANCHES) {
+    if (all[b.id] && all[b.id][type]) return all[b.id][type].trim();
+  }
   return "";
 }
-function showStatus(msg, type = "info") {
-  const el = document.getElementById("globalStatus");
-  el.textContent = msg;
-  el.className = "status-bar show" + (type === "err" ? " err" : type === "ok" ? " ok" : "");
-}
-function switchTab(tabId, btn) {
-  document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
-  document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-  document.getElementById(tabId).classList.add("active");
-  if (btn) btn.classList.add("active");
-}
-function switchSubTab(subId, btn) {
-  document.querySelectorAll(".sub-content").forEach(c => c.classList.remove("active"));
-  document.querySelectorAll(".sub-tab").forEach(b => b.classList.remove("active"));
-  document.getElementById(subId).classList.add("active");
-  if (btn) btn.classList.add("active");
-}
-function renderBranchPills() {
-  const wrap = document.getElementById("globalBranchPills");
+
+function initSelects() {
+  ["topicBranch","wBranch","stockBranch","webpBranch"].forEach(id => {
+    const el = $(id);
+    el.innerHTML = "";
+    BRANCHES.forEach(b => {
+      const opt = document.createElement("option");
+      opt.value = b.id;
+      opt.textContent = `${b.id} ${b.name} (${b.domain})`;
+      el.appendChild(opt);
+    });
+  });
+
+  const wrap = $("subpanelsWrap");
   wrap.innerHTML = "";
+  OUTPUT_KEYS.forEach((k, idx) => {
+    const div = document.createElement("div");
+    div.className = "subpanel" + (idx === 0 ? " active" : "");
+    div.id = "sub_" + k;
+    const ta = document.createElement("textarea");
+    ta.id = "out_" + k;
+    ta.className = "tall";
+    ta.addEventListener("input", updateCharCount);
+    div.appendChild(ta);
+    wrap.appendChild(div);
+  });
+
+  renderSettings();
+  syncWriterBranch();
+}
+
+function syncWriterBranch() {
+  const bId = $("wBranch").value;
+  const b = BRANCHES.find(x => x.id === bId) || BRANCHES[0];
+  const catEl = $("wCategory");
+  catEl.innerHTML = "";
+  b.cats.forEach(c => {
+    const opt = document.createElement("option");
+    opt.value = c;
+    opt.textContent = c;
+    catEl.appendChild(opt);
+  });
+  $("chkYmyl").checked = !!b.ymylDefault;
+}
+
+function renderSettings() {
+  const all = loadAllKeys();
+  const list = $("settingsList");
+  list.innerHTML = "";
   BRANCHES.forEach(b => {
-    const btn = document.createElement("button");
-    btn.className = "branch-pill" + (b.id === currentBranchId ? " active" : "");
-    btn.textContent = `${b.id} ${b.name}`;
-    btn.onclick = () => selectBranch(b.id);
-    wrap.appendChild(btn);
+    const k = all[b.id] || {};
+    const card = document.createElement("div");
+    card.style.cssText = "border:1px solid #dce3f0;border-radius:10px;padding:12px;margin-bottom:10px;background:#fafcff;";
+    card.innerHTML = `
+      <div style="font-weight:700;margin-bottom:8px;">${b.id} · ${b.name} (${b.domain})</div>
+      <div class="grid-3">
+        <div><label>Gemini API 키</label><input type="password" data-b="${b.id}" data-k="gemini" value="${k.gemini || ""}" placeholder="AIza..." /></div>
+        <div><label>Pixabay API 키</label><input type="password" data-b="${b.id}" data-k="pixabay" value="${k.pixabay || ""}" placeholder="선택" /></div>
+        <div><label>Pexels API 키</label><input type="password" data-b="${b.id}" data-k="pexels" value="${k.pexels || ""}" placeholder="선택" /></div>
+      </div>
+    `;
+    list.appendChild(card);
   });
 }
-function selectBranch(branchId) {
-  currentBranchId = branchId;
-  localStorage.setItem("ttok_active_branch", branchId);
-  const b = getBranch(branchId);
-  document.getElementById("t1BranchName").textContent = `${b.id} ${b.name}`;
-  document.getElementById("t2BranchName").textContent = `${b.id} ${b.name}`;
-  document.getElementById("sBranchName").textContent = `${b.id} ${b.name}`;
-  document.getElementById("webpPrefix").value = b.id;
-  if (b.id === "6호점") { document.getElementById("t1Mode").value = "shopping"; document.getElementById("wMode").value = "shopping"; }
-  renderBranchPills(); loadBranchKeysToForm();
-}
-function loadBranchKeysToForm() {
-  const cur = getAllKeys()[currentBranchId] || {};
-  document.getElementById("keyGemini").value = cur.gemini || "";
-  document.getElementById("keyPixabay").value = cur.pixabay || "";
-  document.getElementById("keyPexels").value = cur.pexels || "";
-}
-function saveCurrentBranchKeys() {
-  const all = getAllKeys();
-  all[currentBranchId] = {
-    gemini: document.getElementById("keyGemini").value.trim(),
-    pixabay: document.getElementById("keyPixabay").value.trim(),
-    pexels: document.getElementById("keyPexels").value.trim()
-  };
-  localStorage.setItem("ttok_branch_keys", JSON.stringify(all));
-  renderBranchSummary();
-  showStatus(`✅ ${currentBranchId} API 키 저장 완료!`, "ok");
-}
-function toggleKeyVisibility() {
-  ["keyGemini","keyPixabay","keyPexels"].forEach(id => { const el = document.getElementById(id); el.type = el.type === "password" ? "text" : "password"; });
-}
-function renderBranchSummary() {
-  const all = getAllKeys();
-  document.getElementById("branchSummaryGrid").innerHTML = BRANCHES.map(b => {
-    const k = all[b.id] || {};
-    return `<div class="card" style="margin:0;background:#0b1220;"><h3>${b.id} ${b.name}</h3><div class="small">${b.domain} | 카테고리 ${b.cats.length}개</div><div class="small">Gemini:${k.gemini?"✅":"↩️공유"} Pixabay:${k.pixabay?"✅":"↩️공유"}</div></div>`;
-  }).join("");
-}
 
-function stripMarkdownArtifacts(text, keepHtml = false) {
-  if (!text) return "";
-  let s = String(text).replace(/^```(?:html|json|markdown)?\s*/gi, "").replace(/```\s*$/gi, "");
-  s = s.replace(/\*\*(.+?)\*\*/g, keepHtml ? "<strong>$1</strong>" : "$1").replace(/__(.+?)__/g, keepHtml ? "<strong>$1</strong>" : "$1");
-  if (!keepHtml) {
-    s = s.replace(/^#{1,6}\s+/gm, "■ ").replace(/<\/?(p|div|h1|h2|h3|h4|blockquote)[^>]*>/gi, "\n").replace(/<br\s*\/?>/gi, "\n")
-         .replace(/<\/?(strong|b|em|i|ul|ol|table|tr|th|td)[^>]*>/gi, "").replace(/<li[^>]*>/gi, "✔ ").replace(/<\/li>/gi, "\n").replace(/<[^>]+>/g, "");
+function setStatus(boxId, text, pct) {
+  const box = $(boxId);
+  box.classList.add("show");
+  if (boxId === "writerStatus") {
+    $("writerStatusText").textContent = text;
+    if (typeof pct === "number") $("writerProgress").style.width = pct + "%";
   } else {
-    s = s.replace(/^###\s+(.+)$/gm, "<h3>$1</h3>").replace(/^#{1,2}\s+(.+)$/gm, "<h2>$1</h2>");
-  }
-  return s.replace(/\n{3,}/g, "\n\n").trim();
-}
-
-function updateCharCounts() {
-  const strip = s => (s || "").replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim().length;
-  document.getElementById("len-wp").textContent = strip(document.getElementById("outWp").value) + "자";
-  document.getElementById("len-ti").textContent = strip(document.getElementById("outTi").value) + "자";
-  document.getElementById("len-nv").textContent = document.getElementById("outNv").value.trim().length + "자";
-  document.getElementById("len-nvhome").textContent = document.getElementById("outNvHome").value.trim().length + "자";
-  document.getElementById("len-nvcafe").textContent = document.getElementById("outNvCafe").value.trim().length + "자";
-  document.getElementById("len-daum").textContent = document.getElementById("outDaumCafe").value.trim().length + "자";
-  document.getElementById("len-band").textContent = document.getElementById("outBand").value.trim().length + "자";
-  document.getElementById("len-sh").textContent = document.getElementById("outShorts").value.trim().length + "자";
-  document.getElementById("len-sn").textContent = document.getElementById("outSns").value.trim().length + "자";
-  document.getElementById("len-sa").textContent = document.getElementById("outSales").value.trim().length + "자";
-}
-
-async function callGemini(promptText, expectJson = false, retries = 3) {
-  const apiKey = getKeyForBranch("gemini");
-  if (!apiKey) { switchTab("tab-settings", document.querySelectorAll(".tab-btn")[4]); throw new Error("Gemini API 키를 먼저 입력·저장해 주세요."); }
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(apiKey)}`;
-  const body = { contents: [{ parts: [{ text: promptText }] }], generationConfig: { temperature: 0.72, maxOutputTokens: 8192 } };
-  if (expectJson) body.generationConfig.responseMimeType = "application/json";
-
-  for (let a = 1; a <= retries; a++) {
-    const res = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
-    if (res.ok) {
-      const d = await res.json();
-      return d.candidates?.[0]?.content?.parts?.[0]?.text || "";
-    }
-    if ((res.status === 503 || res.status === 429) && a < retries) {
-      showStatus(`⏳ 구글 서버 혼잡(${res.status}) — ${a}/${retries}회 자동 재시도 중...`);
-      await new Promise(r => setTimeout(r, 3000));
-      continue;
-    }
-    throw new Error(`Gemini 오류 (${res.status}): ${await res.text()}`);
+    box.textContent = text;
   }
 }
-function parseJsonSafe(raw) { return JSON.parse(raw.replace(/^```json\s*/i, "").replace(/```$/i, "").trim()); }
 
-// 1. 주제 생성
-async function generateTopics() {
-  const b = getBranch(), mode = document.getElementById("t1Mode").value, kw = document.getElementById("t1Keyword").value.trim(), today = getTodayInfo();
-  showStatus(`⏳ ${b.id} ${today.y}년 주제 10개 생성 중...`);
-  const prompt = `오늘 날짜는 ${today.full} (${today.y}년)이다. 2024/2025년을 현재처럼 쓰지 마라.
-호점: ${b.id} ${b.name} (${b.domain}) | 카테고리: ${b.cats.join(", ")}
-모드: ${mode} | 키워드: ${kw || "2026년 시즌 최신 인기 주제 자동 추천"}
-금지어(100%, 무조건, 확정, 보장) 제외하고 클릭율 높은 주제 10개를 JSON 배열로만 출력:
-[{"title":"제목","main_keyword":"주키워드","sub_keywords":["세부1","세부2"],"category":"슬러그","hook":"검색의도"}]`;
+function getActiveOutKey() {
+  const active = document.querySelector("#outSubtabs .subtab-btn.active");
+  return active ? active.dataset.sub : "wordpress_seo";
+}
 
-  try {
-    const list = parseJsonSafe(await callGemini(prompt, true));
-    const wrap = document.getElementById("topicsList");
-    wrap.innerHTML = "";
-    list.forEach((item, idx) => {
-      const row = document.createElement("div"); row.className = "topic-item";
-      const info = document.createElement("div");
-      info.innerHTML = `<div class="topic-title">${idx+1}. ${item.title||""}</div><div class="topic-meta">카테고리:${item.category||"-"} | 키워드:${item.main_keyword||"-"} | ${item.hook||""}</div>`;
-      const btn = document.createElement("button"); btn.className = "btn btn-sm"; btn.textContent = "이걸로 글쓰기 →";
-      btn.addEventListener("click", () => {
-        document.getElementById("wTopic").value = item.title || "";
-        document.getElementById("wMode").value = mode;
-        if (item.category) document.getElementById("outCatSlug").value = item.category;
-        switchTab("tab-writer", document.querySelectorAll(".tab-btn")[1]);
+function updateCharCount() {
+  const key = getActiveOutKey();
+  const val = ($("out_" + key)?.value || "");
+  const noSpace = val.replace(/\s+/g, "").length;
+  $("currentCharCount").textContent = `현재 탭: ${val.length.toLocaleString()}자 (공백제외 ${noSpace.toLocaleString()}자)`;
+}
+
+// Gemini API 호출 (3회 재시도 + maxOutputTokens 8192 명시)
+async function callGemini(branchId, prompt, expectJson = false) {
+  const key = getBranchKey(branchId, "gemini");
+  if (!key) throw new Error(`${branchId} Gemini API 키를 ⑤번 탭에서 먼저 저장해주세요.`);
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(key)}`;
+  const body = {
+    contents: [{ parts: [{ text: prompt }] }],
+    generationConfig: {
+      temperature: 0.75,
+      maxOutputTokens: 8192,
+      ...(expectJson ? { responseMimeType: "application/json" } : {})
+    }
+  };
+
+  let lastErr = null;
+  for (let attempt = 1; attempt <= 3; attempt++) {
+    try {
+      const res = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body)
       });
-      row.appendChild(info); row.appendChild(btn); wrap.appendChild(row);
-    });
-    showStatus(`✅ 주제 10개 생성 완료!`, "ok");
-  } catch (e) { showStatus("❌ " + e.message, "err"); }
+      if (res.status === 429 || res.status === 503) {
+        await new Promise(r => setTimeout(r, 3000));
+        continue;
+      }
+      const data = await res.json();
+      if (!res.ok) throw new Error(data?.error?.message || `HTTP ${res.status}`);
+      const text = data?.candidates?.[0]?.content?.parts?.map(p => p.text || "").join("") || "";
+      if (!text) throw new Error("AI 응답이 비어 있습니다.");
+      return stripMarkdownNoise(text);
+    } catch (err) {
+      lastErr = err;
+      if (attempt < 3) await new Promise(r => setTimeout(r, 2500));
+    }
+  }
+  throw lastErr;
 }
 
-// 2. 1클릭 완전 자동 생성
-async function generateFullAuto() {
-  try {
-    showStatus("⚡ [1/3단계] 마스터 규격 올인원 초안 + 이미지 슬롯 생성 중...");
-    const ok = await generateAllContent(true);
-    if (!ok) return;
-    showStatus("⚡ [2/3단계] 워드프레스·티스토리·네이버 일반/홈판 장문 심화 중...");
-    await expandAllBlogs(true);
-    showStatus("⚡ [3/3단계] 사람 말투 · 금지어 · 모바일 가독성 최종 검수 중...");
-    await humanizeAllBlogs(true);
-    showStatus("🎉 1클릭 완전 자동 생성 완료! 이제 [💾 JSON 저장] 누른 뒤 ③ 무료이미지 탭으로 넘어가세요!", "ok");
-  } catch (e) { showStatus("❌ 진행 중 오류: " + e.message, "err"); }
+function stripMarkdownNoise(str) {
+  return str
+    .replace(/^```json\s*/i, "").replace(/^```\s*/i, "").replace(/```\s*$/i, "")
+    .replace(/\*\*(.*?)\*\*/g, "$1")
+    .trim();
 }
 
-async function generateAllContent(silent = false) {
-  const topic = document.getElementById("wTopic").value.trim();
-  if (!topic) { showStatus("⚠️ 글 주제를 먼저 입력하세요.", "err"); return false; }
-  const b = getBranch(), mode = document.getElementById("wMode").value;
-  const link = document.getElementById("wLink").value.trim(), memo = document.getElementById("wMemo").value.trim();
-  const benchSource = document.getElementById("wBenchSource").value.trim(), benchText = document.getElementById("wBenchText").value.trim();
-  const today = getTodayInfo();
-  if (!silent) showStatus(`⏳ ${b.id} 마스터 초안 생성 중...`);
+function safeParseJson(raw) {
+  let s = raw.replace(/^```json\s*/i, "").replace(/```\s*$/i, "").trim();
+  const first = s.indexOf("{");
+  const last = s.lastIndexOf("}");
+  if (first >= 0 && last > first) s = s.slice(first, last + 1);
+  return JSON.parse(s);
+}
 
-  const benchRule = (benchSource || benchText) ? `
-[J. 벤치마킹/타기사 재가공 규칙]
-- 원문 복붙 절대 금지, 사실만 추출해 새 구조로 재설계, 없는 수치/경험 지어내기 금지, 글 끝에 출처(${benchSource || "제공 원문"}) 표기.` : "";
+function extraSafetyRules() {
+  const mode = $("wMode").value;
+  const ymyl = $("chkYmyl").checked;
+  let rules = "";
+  if (mode === "제휴·쇼핑·렌탈형") {
+    rules += `
+[제휴·쇼핑·렌탈 필수 문구]
+- 글 상단/하단에 반드시 포함: "일부 링크는 제휴 형태로, 구매/신청 시 수수료를 제공받을 수 있습니다. 가격과 혜택은 시점 및 옵션에 따라 달라질 수 있습니다."
+- 단점 1개 이상, 대안 1개 이상, "시점/옵션에 따라 달라질 수 있어요" 반드시 포함.`;
+  }
+  if (mode === "뉴스/기사 재가공형") {
+    rules += `
+[기사 재가공 6단계 안전모듈]
+- 원문 문장 그대로 복붙 금지, 핵심 사실만 추려서 내 시선/생활 적용 팁으로 재해석, 하단에 참고 출처 표기.`;
+  }
+  if (ymyl) {
+    rules += `
+[YMYL 필수 안내]
+- "개인 상황에 따라 달라질 수 있습니다." 및 공식 기관/전문가 확인 권고 문구 포함.`;
+  }
+  return rules;
+}
 
-  const prompt = `오늘 날짜는 ${today.full} (${today.y}년)이다.
-호점: ${b.id} ${b.name} (${b.domain}) | 톤: ${b.tone} | YMYL기본: ${b.ymylDefault}
-주제: ${topic} | 모드: ${mode} | 링크: ${link||"없음"} | 메모: ${memo||"없음"}
-벤치마킹: ${benchSource||"없음"} / ${benchText||"없음"}
-카테고리 후보: ${b.cats.join(", ")}
-${benchRule}
+function buildContextPrompt() {
+  const b = BRANCHES.find(x => x.id === $("wBranch").value);
+  return `호점: ${b.id} ${b.name} (${b.domain})
+카테고리 슬러그: ${$("wCategory").value}
+주제: ${$("wTopic").value.trim()}
+모드: ${$("wMode").value}
+링크: ${$("wLink").value.trim() || "없음"}
+사용자 메모/근거: ${$("wMemo").value.trim() || "없음"}
+참고 원문: ${$("wSourceText").value.trim() || "없음"}
+경쟁글 분석: ${$("wBenchNote").value.trim() || "없음"}
 ${MASTER_RULES}
+${extraSafetyRules()}`;
+}
 
-반드시 아래 JSON으로만 응답하라:
+// ① 주제 10개 생성
+$("btnGenTopics").addEventListener("click", async () => {
+  const bId = $("topicBranch").value;
+  const b = BRANCHES.find(x => x.id === bId);
+  const mode = $("topicMode").value;
+  const hint = $("topicHint").value.trim();
+  setStatus("topicStatus", "2026년 기준 클릭·체류시간 높은 주제 10개 뽑는 중...");
+  try {
+    const prompt = `2026년 한국 독자 기준 ${b.id} ${b.name}(${b.domain}) 블로그의 [${mode}] 주제 10개를 JSON 배열로 뽑아줘.
+허용 카테고리 슬러그: ${b.cats.join(", ")}
+추가 힌트: ${hint || "없음"}
+금지어(100%, 무조건, 확정, 보장, 역대급 등) 제외.
+응답 형식(JSON만): {"topics":[{"title":"클릭하고 싶은 제목","category_slug":"슬러그","reason":"왜 체류시간이 높은지 1줄"}]}`;
+    const raw = await callGemini(bId, prompt, true);
+    const data = safeParseJson(raw);
+    const list = $("topicList");
+    list.innerHTML = "";
+    (data.topics || []).forEach((t, i) => {
+      const item = document.createElement("div");
+      item.className = "topic-item";
+      const info = document.createElement("div");
+      info.innerHTML = `<strong>${i + 1}. ${escapeHtml(t.title)}</strong> <span class="badge">${escapeHtml(t.category_slug || b.cats[0])}</span><div class="muted">${escapeHtml(t.reason || "")}</div>`;
+      const btn = document.createElement("button");
+      btn.className = "btn btn-sm";
+      btn.textContent = "이 주제로 글쓰기 →";
+      btn.addEventListener("click", () => {
+        $("wBranch").value = bId;
+        syncWriterBranch();
+        $("wMode").value = mode;
+        $("wTopic").value = t.title;
+        if (t.category_slug && b.cats.includes(t.category_slug)) $("wCategory").value = t.category_slug;
+        switchMainTab("tab-writer");
+      });
+      item.appendChild(info);
+      item.appendChild(btn);
+      list.appendChild(item);
+    });
+    setStatus("topicStatus", "✅ 주제 10개 생성 완료!");
+  } catch (e) {
+    setStatus("topicStatus", "❌ 오류: " + e.message);
+  }
+});
+
+// ② 분할 순차 초안 생성 (절대 중간 끊김 없음)
+async function runSplitDraft() {
+  const topic = $("wTopic").value.trim();
+  if (!topic) { alert("주제를 먼저 입력해주세요."); return false; }
+  const bId = $("wBranch").value;
+  const ctx = buildContextPrompt();
+
+  // 1단계: 메타 + 워드프레스
+  setStatus("writerStatus", "1/5 메타데이터 + 워드프레스 SEO 장문 생성 중...", 15);
+  const p1 = `${ctx}
+위 정보로 아래 JSON을 작성해줘. 마크다운 기호(#, **, 백틱) 절대 금지.
+"wordpress_seo"는 순수 텍스트 2,600~3,500자 분량의 8단 뼈대 완성글로 작성하고, 이미지 위치 4곳에 [📷 이미지 1 | Alt: 설명]~[📷 이미지 4 | Alt: 설명]을 넣고 바로가기 박스(👉 ...)를 포함해줘.
+JSON 형식:
 {
-  "category_slug": "후보 중 1개",
-  "seo_title": "클릭율 높은 SEO 제목",
-  "main_keyword": "주키워드",
-  "sub_keywords": ["세부키워드 5개"],
-  "meta_description": "90~150자 내외 (대상+문제+해결+결과)",
-  "tags": ["태그 8~10개"],
-  "wordpress_seo": "워드프레스 HTML (8단 골격, 문장형 h2 6개+, <table>, <blockquote> 2개, [📷 이미지 1~4 | Alt: ...] 포함)",
-  "tistory_blogger": "티스토리/블로거 HTML (WP와 문장 표현 다르게, 8단 골격)",
-  "naver_blog": "네이버 일반 검색용 순수텍스트 (■ 소제목 6개+, > 인용구 2개, ✔ 체크리스트, ──────── 바로가기 박스, [📷 이미지 1~6 | Alt: ...], Q&A 4개)",
-  "naver_home": "네이버 홈판용 순수텍스트 (시선 끄는 공감 스토리 도입, ■ 소제목 5개+, > 인용구 2개, [📷 이미지 1~5], 저장/댓글 유도 마무리)",
-  "naver_cafe": "네이버 카페용 커뮤니티 공유글 (550~900자, 이미지 1~3장 표시)",
-  "daum_cafe": "다음 카페용 정보 교류글 (550~900자, 이미지 1~3장 표시)",
-  "naver_band": "네이버 밴드용 모바일 요약글 (320~480자, 이미지 1~2장 표시)",
-  "card_news": "인스타/스레드 카드뉴스 5장 기획안",
-  "shorts_script": "쇼츠 40~50초 대본${mode==="global_news"?" (한국어+일본어 각각)":""}",
-  "sns_short": "스레드/X/페북 150자 단문",
-  "sales_copy": "당근/카톡/라인 90자 판매문구",
-  "stock_keywords_en": "대표 영문 검색어 3단어",
-  "image_plan": [
-    {"slot":"썸네일·대표","platforms":"WP·티스·네이버·카페 공통 (1장)","desc_ko":"표지 이미지 설명","alt_ko":"Alt 텍스트 15~35자","stock_kw_en":"영문 스톡 검색어 2~3단어","ai_prompt_en":"Bing/Flow용 고화질 영문 프롬프트 (글자없음)"},
-    {"slot":"본문1","platforms":"WP·네이버·티스토리 (핵심상황)","desc_ko":"본문1 이미지 설명","alt_ko":"Alt 텍스트","stock_kw_en":"영문 스톡 검색어","ai_prompt_en":"영문 프롬프트"},
-    {"slot":"본문2","platforms":"WP·네이버·카페 (비교/방법)","desc_ko":"본문2 이미지 설명","alt_ko":"Alt 텍스트","stock_kw_en":"영문 스톡 검색어","ai_prompt_en":"영문 프롬프트"},
-    {"slot":"본문3","platforms":"WP·네이버 (체크/주의/팁)","desc_ko":"본문3 이미지 설명","alt_ko":"Alt 텍스트","stock_kw_en":"영문 스톡 검색어","ai_prompt_en":"영문 프롬프트"},
-    {"slot":"카드뉴스·쇼츠","platforms":"카드5장·쇼츠장면용","desc_ko":"SNS/쇼츠 비주얼","alt_ko":"Alt 텍스트","stock_kw_en":"영문 스톡 검색어","ai_prompt_en":"9:16 세로형 영문 프롬프트"}
-  ],
-  "video_music_prompt": "Pickle/Pika 영상 + Muse AI 음악 영문 프롬프트"
+  "seo_title": "검색클릭형 제목",
+  "main_keyword": "메인키워드",
+  "sub_keywords": "서브1, 서브2, 서브3, 서브4",
+  "meta_description": "90~150자 클릭유도 메타설명",
+  "tags": "태그1, 태그2, 태그3, 태그4, 태그5, 태그6, 태그7, 태그8",
+  "wordpress_seo": "완성 본문"
 }`;
+  const d1 = safeParseJson(await callGemini(bId, p1, true));
+  $("out_seo_title").value = d1.seo_title || topic;
+  $("out_main_keyword").value = d1.main_keyword || "";
+  $("out_sub_keywords").value = d1.sub_keywords || "";
+  $("out_meta_description").value = d1.meta_description || "";
+  $("out_tags").value = d1.tags || "";
+  $("out_wordpress_seo").value = d1.wordpress_seo || "";
+  updateCharCount();
 
-  const data = parseJsonSafe(await callGemini(prompt, true));
-  document.getElementById("seoMetaCard").style.display = "block";
-  document.getElementById("outSeoTitle").value = data.seo_title || topic;
-  document.getElementById("outCatSlug").value = data.category_slug || b.cats[0];
-  document.getElementById("outMainKw").value = data.main_keyword || "";
-  document.getElementById("outSubKw").value = Array.isArray(data.sub_keywords) ? data.sub_keywords.join(", ") : (data.sub_keywords || "");
-  document.getElementById("outMetaDesc").value = data.meta_description || "";
-  document.getElementById("outTags").value = Array.isArray(data.tags) ? data.tags.join(", ") : (data.tags || "");
+  // 2단계: 티스토리·블로거 (단독 텍스트 요청 → 토큰 여유 100%)
+  setStatus("writerStatus", "2/5 티스토리·구글블로거 전용 글 생성 중...", 35);
+  const p2 = `${ctx}
+제목: ${$("out_seo_title").value}
+[요청] 티스토리·구글블로거에 올릴 완성 본문만 순수 텍스트로 작성해줘 (JSON 금지).
+- 워드프레스 글과 문장 표현·도입부·소제목 순서를 다르게 리라이팅해 중복문서를 피할 것.
+- 공백포함 2,600~3,400자, 8단 뼈대(■ 소제목 6개 이상, > 인용구 2개, | 표 |, ✔ 체크리스트, Q&A 4개, [📷 이미지 1~4 | Alt: ...], 👉 바로가기 안내) 포함.
+- 마지막 결론 문장까지 절대 중간에 끊지 말고 완결할 것.`;
+  $("out_tistory_blogger").value = await ensureNotCut(bId, await callGemini(bId, p2, false));
 
-  document.getElementById("outWp").value = stripMarkdownArtifacts(data.wordpress_seo || "", true);
-  document.getElementById("outTi").value = stripMarkdownArtifacts(data.tistory_blogger || "", true);
-  document.getElementById("outNv").value = stripMarkdownArtifacts(data.naver_blog || "", false);
-  document.getElementById("outNvHome").value = stripMarkdownArtifacts(data.naver_home || "", false);
-  document.getElementById("outNvCafe").value = stripMarkdownArtifacts(data.naver_cafe || "", false);
-  document.getElementById("outDaumCafe").value = stripMarkdownArtifacts(data.daum_cafe || "", false);
-  document.getElementById("outBand").value = stripMarkdownArtifacts(data.naver_band || "", false);
-  document.getElementById("outCard").value = data.card_news || "";
-  document.getElementById("outShorts").value = data.shorts_script || "";
-  document.getElementById("outSns").value = data.sns_short || "";
-  document.getElementById("outSales").value = data.sales_copy || "";
-  document.getElementById("outVidPrompt").textContent = data.video_music_prompt || "";
+  // 3단계: 네이버 블로그 일반용
+  setStatus("writerStatus", "3/5 네이버 블로그(일반용) 생성 중...", 55);
+  const p3 = `${ctx}
+제목: ${$("out_seo_title").value}
+[요청] 네이버 블로그 일반 검색용 완성 본문만 순수 텍스트로 작성해줘 (JSON 금지).
+- 친근하지만 전문적인 구어체("내가 직접 정리하는 톤"), 모바일 가독성(2~3줄마다 빈 줄).
+- 공백포함 2,500~3,300자, ■ 소제목 6개 이상, > 핵심인용박스 2개, | 비교표 |, ✔ 체크리스트, Q&A 4개, [📷 이미지 1~5 | Alt: ...] 포함.
+- 마크다운(#, **) 절대 금지, 문장 끝까지 완결할 것.`;
+  $("out_naver_blog").value = await ensureNotCut(bId, await callGemini(bId, p3, false));
 
-  currentImagePlan = Array.isArray(data.image_plan) ? data.image_plan : [];
-  renderImagePlan(data.stock_keywords_en || "");
-  updateCharCounts();
-  if (!silent) showStatus("✅ 초안 + 플랫폼별 이미지 슬롯 생성 완료!", "ok");
+  // 4단계: 네이버 홈판용
+  setStatus("writerStatus", "4/5 네이버 블로그(홈판 피드용) 생성 중...", 75);
+  const p4 = `${ctx}
+제목: ${$("out_seo_title").value}
+[요청] 네이버 홈판(모바일 피드 클릭·체류시간 특화) 완성 본문만 순수 텍스트로 작성해줘 (JSON 금지).
+- 첫 3줄 안에 궁금증·공감 후킹을 강하게 넣고, 10초 요약 박스(>)와 한눈에 보는 표(| |), 짧은 호흡 문단으로 체류시간을 끌어올릴 것.
+- 공백포함 2,200~3,000자, ■ 소제목 6개, > 박스 3개, [📷 이미지 1~5 | Alt: ...], Q&A 3~5개, 마지막 행동 유도까지 완결.`;
+  $("out_naver_home").value = await ensureNotCut(bId, await callGemini(bId, p4, false));
+
+  // 5단계: 카페·밴드·카드뉴스·쇼츠·이미지/영상 프롬프트
+  setStatus("writerStatus", "5/5 카페·밴드·카드뉴스·쇼츠·이미지 프롬프트 생성 중...", 90);
+  const p5 = `${ctx}
+제목: ${$("out_seo_title").value}
+아래 9개 채널용 짧은/중간 콘텐츠를 JSON으로 작성해줘 (마크다운 기호 # ** 백틱 금지).
+- naver_cafe: 네이버 카페 1·2호용 정보공유+댓글질문 유도 글 (이미지 2~3장 자리표시)
+- daum_cafe: 다음 카페용 핵심 요약+체크리스트 글 (이미지 1~3장 자리표시)
+- naver_band: 네이버 밴드용 인사+핵심 5줄+바로가기 글 (이미지 1~2장 자리표시)
+- card_news: 인스타/스레드 5장 카드뉴스 (1장 표지 ~ 5장 CTA, 각 슬라이드 제목+본문)
+- shorts_script: 40~55초 쇼츠/릴스 대본 (훅 3초→핵심 3가지→마무리 CTA, 한국어+일본뉴스/쇼핑 활용 팁 포함)
+- sns_short: 스레드/X/SNS 짧은 글 2종
+- sales_copy: 제휴·렌탈·상품 소개 카피 (금지어 제외, 시점/옵션 유의 포함)
+- image_plan: 플랫폼별 멀티 슬롯 이미지 프롬프트 (1번 썸네일 ~ 5번 본문용까지 각 슬롯별 [한글설명 / 영어스톡검색어 / AI생성영어프롬프트])
+- video_music_prompt: 쇼츠용 AI 영상 프롬프트(Google Flow/Pika용) + Muse AI BGM 프롬프트
+JSON 키: naver_cafe, daum_cafe, naver_band, card_news, shorts_script, sns_short, sales_copy, image_plan, video_music_prompt`;
+  const d5 = safeParseJson(await callGemini(bId, p5, true));
+  ["naver_cafe","daum_cafe","naver_band","card_news","shorts_script","sns_short","sales_copy","image_plan","video_music_prompt"].forEach(k => {
+    $("out_" + k).value = typeof d5[k] === "string" ? d5[k] : JSON.stringify(d5[k] || "", null, 2);
+  });
+
+  syncQuickStockChips();
+  updateCharCount();
+  setStatus("writerStatus", "✅ 전체 플랫폼 초안 생성 완료! (중간 끊김 없이 5단계 분할 생성됨)", 100);
   return true;
 }
 
-function renderImagePlan(defaultKw) {
-  const listEl = document.getElementById("imagePlanList");
-  const quickEl = document.getElementById("stockQuickButtons");
-  if (defaultKw) document.getElementById("stockQuery").value = defaultKw;
-
-  if (!currentImagePlan.length) {
-    listEl.innerHTML = `<p class="small">이미지 슬롯이 없습니다.</p>`;
-    return;
+// 문장 중간 끊김 감지 시 자동 이어쓰기 1회
+async function ensureNotCut(branchId, text) {
+  const t = (text || "").trim();
+  if (!t) return t;
+  const lastChar = t.slice(-1);
+  const validEnds = [".","!","?","다","요","]",")","\"","'"];
+  if (validEnds.includes(lastChar)) return t;
+  const contPrompt = `아래 글이 마지막 문장에서 중간에 끊겼습니다. 앞 내용을 반복하지 말고 끊긴 단어 바로 뒤부터 자연스럽게 이어서 남은 본문·Q&A·결론까지 끝까지 완결해줘 (마크다운 금지):\n\n${t.slice(-1200)}`;
+  try {
+    const tail = await callGemini(branchId, contPrompt, false);
+    return t + (tail.startsWith(".") || tail.startsWith(" ") ? "" : " ") + tail;
+  } catch {
+    return t;
   }
-
-  listEl.innerHTML = currentImagePlan.map((p, idx) => `
-    <div class="prompt-card">
-      <div class="row" style="justify-content:space-between;">
-        <b>[${idx+1}] ${p.slot} — <span style="color:#38bdf8">${p.platforms}</span></b>
-        <div class="row">
-          <button class="btn btn-sm btn-ghost" onclick="copyPlain('${(p.ai_prompt_en||"").replace(/'/g,"\\'")}')">📋 AI프롬프트 복사</button>
-          <button class="btn btn-sm btn-ok" onclick="quickStockSearch('${(p.stock_kw_en||defaultKw).replace(/'/g,"\\'")}')">🔎 스톡바로검색 →</button>
-        </div>
-      </div>
-      <div class="small" style="margin-top:4px;">설명: ${p.desc_ko} | Alt: ${p.alt_ko}</div>
-      <div class="small" style="color:#cbd5e1; margin-top:3px;">AI프롬프트: ${p.ai_prompt_en}</div>
-    </div>
-  `).join("");
-
-  quickEl.innerHTML = `<span class="small" style="font-weight:bold;color:#38bdf8;">✨ 원클릭 슬롯 검색:</span> ` +
-    currentImagePlan.map(p => `<button class="btn btn-sm btn-ghost" onclick="quickStockSearch('${(p.stock_kw_en||defaultKw).replace(/'/g,"\\'")}', false)">🔍 ${p.slot} (${p.stock_kw_en})</button>`).join("");
 }
 
-function quickStockSearch(kw, switchNow = true) {
-  document.getElementById("stockQuery").value = kw;
-  if (switchNow) switchTab("tab-stock", document.querySelectorAll(".tab-btn")[2]);
-  searchStockImages();
-}
+// 안전한 장문 확장 (단독 플랫폼 1개씩 순수 텍스트 처리 → 절삭 원천 차단)
+async function expandSingleField(key, targetLen, extraReq) {
+  const bId = $("wBranch").value;
+  const existing = ($("out_" + key).value || "").trim();
+  if (!existing) return;
+  if (existing.length >= targetLen && !extraReq) return;
 
-async function expandSingle(type, silent = false) {
-  const b = getBranch(), topic = document.getElementById("wTopic").value.trim(), today = getTodayInfo();
-  const cfg = {
-    wp:     { id:"outWp",     name:"워드프레스 HTML", min:"3,500~4,200자", html:true },
-    ti:     { id:"outTi",     name:"티스토리·블로거 HTML", min:"2,800~3,300자", html:true },
-    nv:     { id:"outNv",     name:"네이버 일반용", min:"2,200~2,700자", html:false },
-    nvHome: { id:"outNvHome", name:"네이버 홈판용", min:"1,800~2,300자", html:false }
-  }[type];
-  const draft = document.getElementById(cfg.id).value.trim();
-  if (!draft) return;
+  const prompt = `${MASTER_RULES}
+${extraSafetyRules()}
+[장문 확장 작업 - 매우 중요]
+아래 [기존 글]의 문장과 구조는 절대 삭제하거나 줄이지 말고 100% 그대로 살린 상태에서,
+각 소제목(■) 아래에 구체적인 실전 사례·세부 기준·주의사항·체크리스트·Q&A를 훨씬 풍부하게 덧붙여 공백 포함 최소 ${targetLen}자 이상으로 확장해줘.
+${extraReq ? `[사용자 추가 반영 요청]: ${extraReq}` : ""}
+- JSON 형식이 아니라 완성된 본문 순수 텍스트만 출력할 것.
+- 절대 기존 글보다 짧아지거나 중간에 끊기면 안 됨.
 
-  const prompt = `오늘 날짜는 ${today.full} (${today.y}년)이다.
-아래 [${cfg.name}] 초안을 공백 포함 **${cfg.min}** 수준으로 실전 사례·세부 비교·주의사항·체크리스트·Q&A 5개를 보강해 심화 확장하라.
-${MASTER_RULES}
-[초안]
-${draft}
-완성 본문만 출력하라.`;
-  const out = await callGemini(prompt, false);
-  document.getElementById(cfg.id).value = stripMarkdownArtifacts(out, cfg.html);
-  updateCharCounts();
-}
+[기존 글]
+${existing}`;
 
-async function expandAllBlogs(silent = false) {
-  if (!silent) showStatus("⏳ 블로그 4종 장문 심화 중...");
-  await expandSingle("wp", true);
-  await expandSingle("ti", true);
-  await expandSingle("nv", true);
-  await expandSingle("nvHome", true);
-  if (!silent) showStatus("✅ 장문 심화 완료!", "ok");
-}
+  let expanded = await callGemini(bId, prompt, false);
+  expanded = await ensureNotCut(bId, expanded);
 
-async function humanizeAllBlogs(silent = false) {
-  if (!silent) showStatus("⏳ 사람 말투·금지어·모바일 문단 검수 중...");
-  const check = async (id, html, label) => {
-    const val = document.getElementById(id).value.trim();
-    if (!val) return;
-    const p = `아래 [${label}] 글에서 AI 상투어(~에 대해 알아보겠습니다/결론적으로/따라서)와 금지어(100%/무조건/확정/보장/절대/치료/완치)를 제거하고 사람이 직접 정리한 담백한 구어체로 다듬어라.
-모바일 1문단 2~4줄·빈줄 1줄 유지. ${html?"표준 HTML만 사용":"HTML과 마크다운 기호 금지, ■ 소제목과 > 인용구 기호 유지"}. 분량은 줄이지 마라.
-[원본]
-${val}
-수정본만 출력.`;
-    document.getElementById(id).value = stripMarkdownArtifacts(await callGemini(p, false), html);
-  };
-  await check("outWp", true, "워드프레스");
-  await check("outTi", true, "티스토리·블로거");
-  await check("outNv", false, "네이버 일반용");
-  await check("outNvHome", false, "네이버 홈판용");
-  updateCharCounts();
-  if (!silent) showStatus("✅ 사람 말투·가독성 검수 완료!", "ok");
-}
-
-// ➕ 원하는 내용 더 추가하기
-async function appendExtraContent() {
-  const target = document.getElementById("extraTarget").value;
-  const req = document.getElementById("wExtraPrompt").value.trim();
-  if (!req) { showStatus("⚠️ 추가할 내용 요청을 입력해 주세요.", "err"); return; }
-  const idMap = { wp:"outWp", ti:"outTi", nv:"outNv", nvHome:"outNvHome" };
-  const isHtml = target === "wp" || target === "ti";
-  const cur = document.getElementById(idMap[target]).value.trim();
-  if (!cur) { showStatus("⚠️ 먼저 글을 생성해 주세요.", "err"); return; }
-
-  showStatus("⏳ 요청하신 내용을 추가 작성 중...");
-  const prompt = `기존 글의 톤을 유지하면서 아래 요청 내용을 새로운 소제목 섹션으로 자연스럽게 추가 작성하라.
-요청: ${req}
-${isHtml ? "HTML(<h2>, <p>, <table>, <ul>) 형식으로만 출력" : "순수 텍스트(■ 소제목, ✔ 목록, 빈줄 1줄)로만 출력, HTML·마크다운 금지"}. 금지어(100%/무조건/확정) 금지.
-[기존 글 주제] ${document.getElementById("outSeoTitle").value}
-새로 추가할 섹션만 출력하라.`;
-
-  try {
-    const added = stripMarkdownArtifacts(await callGemini(prompt, false), isHtml);
-    document.getElementById(idMap[target]).value = cur + "\n\n" + added;
-    updateCharCounts();
-    document.getElementById("wExtraPrompt").value = "";
-    showStatus("✅ 요청하신 내용이 기존 글에 추가되었습니다!", "ok");
-  } catch (e) { showStatus("❌ " + e.message, "err"); }
-}
-
-function downloadPostJson() {
-  const b = getBranch();
-  const title = document.getElementById("outSeoTitle").value || document.getElementById("wTopic").value || "untitled";
-  const payload = {
-    branch: b.id, branch_name: b.name, domain: b.domain, mode: document.getElementById("wMode").value,
-    topic: document.getElementById("wTopic").value, link: document.getElementById("wLink").value,
-    memo: document.getElementById("wMemo").value, createdAt: new Date().toISOString(),
-    category_slug: document.getElementById("outCatSlug").value, seo_title: title,
-    main_keyword: document.getElementById("outMainKw").value,
-    sub_keywords: document.getElementById("outSubKw").value.split(",").map(s=>s.trim()).filter(Boolean),
-    meta_description: document.getElementById("outMetaDesc").value,
-    tags: document.getElementById("outTags").value.split(",").map(s=>s.trim()).filter(Boolean),
-    wordpress_seo: document.getElementById("outWp").value,
-    tistory_blogger: document.getElementById("outTi").value,
-    naver_blog: document.getElementById("outNv").value,
-    naver_home: document.getElementById("outNvHome").value,
-    naver_cafe: document.getElementById("outNvCafe").value,
-    daum_cafe: document.getElementById("outDaumCafe").value,
-    naver_band: document.getElementById("outBand").value,
-    naver_cafe_band: document.getElementById("outNv").value,
-    card_news: document.getElementById("outCard").value,
-    shorts_script: document.getElementById("outShorts").value,
-    sns_short: document.getElementById("outSns").value,
-    sales_copy: document.getElementById("outSales").value,
-    image_plan: currentImagePlan,
-    video_music_prompt: document.getElementById("outVidPrompt").textContent
-  };
-  const safe = title.replace(/[\\/:*?"<>|]/g, "").slice(0, 40);
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(new Blob([JSON.stringify(payload, null, 2)], { type:"application/json;charset=utf-8" }));
-  a.download = `${b.id}_${safe}.json`; a.click();
-  showStatus(`💾 ${b.id}_${safe}.json 저장 완료!`, "ok");
-}
-
-function copyField(id) { navigator.clipboard.writeText(document.getElementById(id).value || ""); showStatus("📋 복사 완료!", "ok"); }
-function copyTextById(id) { navigator.clipboard.writeText(document.getElementById(id).textContent || ""); showStatus("📋 복사 완료!", "ok"); }
-function copyPlain(txt) { navigator.clipboard.writeText(txt || ""); showStatus("📋 프롬프트 복사 완료!", "ok"); }
-
-// 3. 무료 이미지 검색
-async function searchStockImages() {
-  const q = document.getElementById("stockQuery").value.trim();
-  if (!q) { showStatus("⚠️ 검색어를 입력하거나 위 슬롯 버튼을 누르세요.", "err"); return; }
-  const pixKey = getKeyForBranch("pixabay"), pexKey = getKeyForBranch("pexels");
-  if (!pixKey && !pexKey) { switchTab("tab-settings", document.querySelectorAll(".tab-btn")[4]); showStatus("⚠️ Pixabay API 키를 먼저 저장해 주세요.", "err"); return; }
-
-  showStatus(`⏳ '${q}' 무료 이미지 검색 중...`);
-  const results = [];
-  if (pixKey) try {
-    const d = await (await fetch(`https://pixabay.com/api/?key=${encodeURIComponent(pixKey)}&q=${encodeURIComponent(q)}&image_type=photo&per_page=10`)).json();
-    (d.hits||[]).forEach(h => results.push({ src:"Pixabay", thumb:h.webformatURL, full:h.largeImageURL, label:h.tags, id:h.id }));
-  } catch {}
-  if (pexKey) try {
-    const d = await (await fetch(`https://api.pexels.com/v1/search?query=${encodeURIComponent(q)}&per_page=10`, { headers:{ Authorization:pexKey } })).json();
-    (d.photos||[]).forEach(p => results.push({ src:"Pexels", thumb:p.src.medium, full:p.src.large2x||p.src.original, label:p.alt||q, id:p.id }));
-  } catch {}
-
-  const grid = document.getElementById("stockGrid");
-  if (!results.length) { grid.innerHTML = `<p class="small">결과가 없습니다. 다른 단어로 눌러보세요.</p>`; return; }
-  grid.innerHTML = results.map(item => `
-    <div class="img-card">
-      <img src="${item.thumb}" crossorigin="anonymous" />
-      <div class="small"><b>[${item.src}]</b> ${(item.label||"").slice(0,32)}</div>
-      <div class="row">
-        <button class="btn btn-sm btn-purple" onclick="fetchStockToWebp('${item.full}','${item.src}_${item.id}',false)">➡️ WebP변환기로</button>
-        <button class="btn btn-sm btn-ok" onclick="fetchStockToWebp('${item.full}','${item.src}_${item.id}',true)">💾 바로저장</button>
-      </div>
-    </div>
-  `).join("");
-  showStatus(`✅ ${results.length}장 검색 완료!`, "ok");
-}
-
-async function fetchStockToWebp(imgUrl, nameTag, direct) {
-  try {
-    showStatus("⏳ 새 창 없이 WebP 변환 중...");
-    const blob = await (await fetch(imgUrl, { mode:"cors" })).blob();
-    await addImageFileToWebpQueue(blob, nameTag);
-    renderWebpGrid();
-    if (direct) { downloadOneWebp(webpQueue.length - 1); showStatus(`✅ ${currentBranchId}_${nameTag}.webp 저장 완료!`, "ok"); }
-    else { switchTab("tab-webp", document.querySelectorAll(".tab-btn")[3]); showStatus("✅ ④번 WebP 변환기에 담겼습니다!", "ok"); }
-  } catch (e) { showStatus("⚠️ 원본 서버 차단으로 새 창을 엽니다.", "err"); window.open(imgUrl, "_blank"); }
-}
-
-// 4. WebP 변환기
-window.addEventListener("dragover", e => e.preventDefault());
-window.addEventListener("drop", e => {
-  e.preventDefault();
-  if (e.dataTransfer?.files?.length) { handleWebpFiles(e.dataTransfer.files); switchTab("tab-webp", document.querySelectorAll(".tab-btn")[3]); }
-});
-const dz = document.getElementById("dropzone");
-dz.addEventListener("dragover", e => { e.preventDefault(); e.stopPropagation(); dz.classList.add("dragover"); });
-dz.addEventListener("dragleave", () => dz.classList.remove("dragover"));
-dz.addEventListener("drop", e => { e.preventDefault(); e.stopPropagation(); dz.classList.remove("dragover"); handleWebpFiles(e.dataTransfer.files); });
-
-async function handleWebpFiles(files) {
-  const arr = Array.from(files || []).filter(f => f.type.startsWith("image/"));
-  for (const f of arr) await addImageFileToWebpQueue(f, f.name);
-  renderWebpGrid();
-  if (arr.length) showStatus(`✅ ${arr.length}장 WebP 준비 완료!`, "ok");
-}
-function loadImgFromFile(file) {
-  return new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = URL.createObjectURL(file); });
-}
-function renderCanvasWebp(img, cropRatio, filterStr, wm) {
-  return new Promise(res => {
-    const w = img.width, h = img.height, cx = Math.floor(w*cropRatio), cy = Math.floor(h*cropRatio);
-    const cw = Math.max(10, w - cx*2), ch = Math.max(10, h - cy*2);
-    const c = document.createElement("canvas"); c.width = cw; c.height = ch;
-    const ctx = c.getContext("2d"); ctx.filter = filterStr || "none"; ctx.drawImage(img, cx, cy, cw, ch, 0, 0, cw, ch); ctx.filter = "none";
-    if (wm) {
-      const fs = Math.max(14, Math.floor(cw*0.025)); ctx.font = `bold ${fs}px Malgun Gothic`;
-      ctx.fillStyle = "rgba(255,255,255,0.68)"; ctx.strokeStyle = "rgba(0,0,0,0.45)"; ctx.lineWidth = 3;
-      const tw = ctx.measureText(wm).width; ctx.strokeText(wm, cw-tw-16, ch-16); ctx.fillText(wm, cw-tw-16, ch-16);
+  // 방어장치: 기존 글보다 짧아지거나 비슷하면 절대 덮어쓰지 않고 보완 이어쓰기 시도
+  if (expanded.length < existing.length * 0.95) {
+    const addPrompt = `${MASTER_RULES}
+아래 글에 이어서, 아직 부족한 실전 사례 2가지, 세부 주의사항 표, 자주 묻는 질문(Q&A) 3개, 마무리 요약을 추가로 작성해줘 (기존 글 반복 금지, 순수 텍스트만):\n\n${existing.slice(-1000)}`;
+    const extra = await ensureNotCut(bId, await callGemini(bId, addPrompt, false));
+    if (extra && extra.length > 100) {
+      $("out_" + key).value = existing + "\n\n" + extra;
     }
-    c.toBlob(blob => res({ blob, url: URL.createObjectURL(blob), w: cw, h: ch }), "image/webp", 0.86);
+  } else {
+    $("out_" + key).value = expanded;
+  }
+  updateCharCount();
+}
+
+// 인간미 다듬기 (순차 처리)
+async function humanizeSingleField(key) {
+  const bId = $("wBranch").value;
+  const existing = ($("out_" + key).value || "").trim();
+  if (!existing) return;
+  const prompt = `${MASTER_RULES}
+아래 글의 정보·표·체크리스트·[📷 이미지] 표시·분량(${existing.length}자 이상)은 그대로 유지하면서,
+AI 특유의 딱딱한 번역투나 기계적인 반복 어미만 사람이 직접 조사해서 정리해 주는 자연스러운 한국어 톤으로 다듬어줘.
+- 글자수를 줄이지 말 것. 순수 텍스트만 출력할 것.
+
+[원본]
+${existing}`;
+  let polished = await callGemini(bId, prompt, false);
+  polished = await ensureNotCut(bId, polished);
+  if (polished.length >= existing.length * 0.85) {
+    $("out_" + key).value = polished;
+  }
+  updateCharCount();
+}
+
+$("btnGenDraft").addEventListener("click", () => runSplitDraft().catch(e => setStatus("writerStatus", "❌ 오류: " + e.message, 0)));
+
+$("btnExpandSafe").addEventListener("click", async () => {
+  const scope = $("expandScope").value;
+  const targetLen = Number($("expandTargetLen").value) || 3500;
+  const extraReq = $("expandExtraPrompt").value.trim();
+  const targets = scope === "all_blogs"
+    ? ["wordpress_seo","tistory_blogger","naver_blog","naver_home"]
+    : [getActiveOutKey()];
+
+  try {
+    for (let i = 0; i < targets.length; i++) {
+      setStatus("writerStatus", `글자수 안전 확장 중 (${i + 1}/${targets.length}): ${targets[i]} → 목표 ${targetLen}자+`, Math.round(((i + 0.5) / targets.length) * 100));
+      await expandSingleField(targets[i], targetLen, extraReq);
+    }
+    setStatus("writerStatus", "✅ 글자수/내용 추가 완료! (기존 내용 유지 + 안전 확장)", 100);
+  } catch (e) {
+    setStatus("writerStatus", "❌ 확장 오류: " + e.message, 0);
+  }
+});
+
+$("btnContinueCut").addEventListener("click", async () => {
+  const key = getActiveOutKey();
+  const existing = ($("out_" + key).value || "").trim();
+  if (!existing) { alert("현재 탭에 이어쓸 글이 없습니다."); return; }
+  setStatus("writerStatus", `${key} 마지막 부분 자연스럽게 이어쓰는 중...`, 50);
+  try {
+    const prompt = `${MASTER_RULES}
+아래 글이 마지막 부분에서 끊겼거나 내용이 더 필요합니다. 앞부분을 반복하지 말고 마지막 문장 바로 뒤부터 자연스럽게 이어서 나머지 본문·Q&A·결론까지 완결해줘 (순수 텍스트만):
+
+${existing.slice(-1500)}`;
+    const tail = await ensureNotCut($("wBranch").value, await callGemini($("wBranch").value, prompt, false));
+    $("out_" + key).value = existing + "\n\n" + tail;
+    updateCharCount();
+    setStatus("writerStatus", "✅ 이어쓰기 완료!", 100);
+  } catch (e) {
+    setStatus("writerStatus", "❌ 오류: " + e.message, 0);
+  }
+});
+
+$("btnHumanize").addEventListener("click", async () => {
+  const targets = ["wordpress_seo","tistory_blogger","naver_blog","naver_home"];
+  try {
+    for (let i = 0; i < targets.length; i++) {
+      setStatus("writerStatus", `인간미 다듬기 중 (${i + 1}/4): ${targets[i]}`, Math.round(((i + 1) / 4) * 100));
+      await humanizeSingleField(targets[i]);
+    }
+    setStatus("writerStatus", "✅ 블로그 4종 인간미 다듬기 완료!", 100);
+  } catch (e) {
+    setStatus("writerStatus", "❌ 오류: " + e.message, 0);
+  }
+});
+
+$("btnOneClick").addEventListener("click", async () => {
+  try {
+    const ok = await runSplitDraft();
+    if (!ok) return;
+    const targets = ["wordpress_seo","tistory_blogger","naver_blog","naver_home"];
+    for (let i = 0; i < targets.length; i++) {
+      const curLen = ($("out_" + targets[i]).value || "").length;
+      if (curLen < 3300) {
+        setStatus("writerStatus", `1클릭 장문 보강 중 (${i + 1}/4): ${targets[i]}`, 60 + i * 7);
+        await expandSingleField(targets[i], 3500, "");
+      }
+      setStatus("writerStatus", `1클릭 인간미 다듬기 (${i + 1}/4): ${targets[i]}`, 75 + i * 6);
+      await humanizeSingleField(targets[i]);
+    }
+    setStatus("writerStatus", "🎉 1클릭 완성 완료! 이제 [JSON 저장]을 눌러주세요.", 100);
+  } catch (e) {
+    setStatus("writerStatus", "❌ 1클릭 오류: " + e.message, 0);
+  }
+});
+
+// JSON 다운로드
+$("btnDownloadJson").addEventListener("click", () => {
+  const bId = $("wBranch").value;
+  const b = BRANCHES.find(x => x.id === bId);
+  const payload = {
+    branch: b.id,
+    branch_name: b.name,
+    domain: b.domain,
+    mode: $("wMode").value,
+    topic: $("wTopic").value.trim(),
+    link: $("wLink").value.trim(),
+    memo: $("wMemo").value.trim(),
+    createdAt: new Date().toISOString(),
+    category_slug: $("wCategory").value,
+    seo_title: $("out_seo_title").value.trim(),
+    main_keyword: $("out_main_keyword").value.trim(),
+    sub_keywords: $("out_sub_keywords").value.trim(),
+    meta_description: $("out_meta_description").value.trim(),
+    tags: $("out_tags").value.trim(),
+    naver_cafe_band: $("out_naver_cafe").value
+  };
+  OUTPUT_KEYS.forEach(k => payload[k] = $("out_" + k).value);
+  const safeTitle = (payload.seo_title || payload.topic || "글").replace(/[\\/:*?"<>|]/g, "").slice(0, 40);
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `[${bId}]_${safeTitle}.json`;
+  a.click();
+});
+
+$("btnCopyCurrent").addEventListener("click", async () => {
+  const val = $("out_" + getActiveOutKey()).value;
+  await navigator.clipboard.writeText(val);
+  alert("현재 탭 글이 복사되었습니다.");
+});
+
+// ③ 무료 이미지 검색 (CORS 직접 WebP 변환 → 새 탭 안 열림)
+function syncQuickStockChips() {
+  const wrap = $("stockQuickChips");
+  wrap.innerHTML = "";
+  const kw = $("out_main_keyword").value.trim();
+  const plan = $("out_image_plan").value || "";
+  const candidates = [];
+  if (kw) candidates.push(kw);
+  const engMatches = plan.match(/[A-Za-z][A-Za-z0-9 ,-]{4,40}/g) || [];
+  engMatches.slice(0, 6).forEach(m => {
+    const clean = m.trim().replace(/,$/, "");
+    if (clean.split(" ").length <= 5 && !candidates.includes(clean)) candidates.push(clean);
+  });
+  candidates.forEach((q, idx) => {
+    const btn = document.createElement("button");
+    btn.className = "btn btn-sm btn-outline";
+    btn.textContent = `슬롯${idx + 1}: ${q}`;
+    btn.addEventListener("click", () => { $("stockQuery").value = q; $("btnSearchStock").click(); });
+    wrap.appendChild(btn);
   });
 }
-async function addImageFileToWebpQueue(fileOrBlob, rawName) {
-  const antiDup = document.getElementById("webpAntiDup").value === "on", wm = document.getElementById("webpWatermark").value.trim();
-  const img = await loadImgFromFile(fileOrBlob);
-  const res = await renderCanvasWebp(img, antiDup ? 0.02 : 0, antiDup ? "brightness(1.02) contrast(1.03) saturate(1.04)" : "none", wm);
-  const baseName = (rawName || "image").replace(/\.[^.]+$/, "").replace(/[\\/:*?"<>|]/g, "");
-  webpQueue.push({ img, baseName, wm, previewUrl: res.url, blob: res.blob, w: res.w, h: res.h });
-}
-function renderWebpGrid() {
-  document.getElementById("webpCount").textContent = webpQueue.length;
-  document.getElementById("webpGrid").innerHTML = webpQueue.map((item, i) => `
-    <div class="img-card">
-      <img src="${item.previewUrl}" />
-      <div class="small" style="word-break:break-all;"><b>${currentBranchId}_${item.baseName}.webp</b></div>
-      <div class="small">${item.w}×${item.h} | ${(item.blob.size/1024).toFixed(1)}KB</div>
-      <div class="row">
-        <button class="btn btn-sm btn-ok" onclick="downloadOneWebp(${i})">💾 1장</button>
-        <button class="btn btn-sm btn-purple" onclick="download4Variants(${i})">✨ 4종</button>
-      </div>
-    </div>
-  `).join("");
-}
-function triggerDownloadBlob(blob, filename) {
-  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = filename;
-  document.body.appendChild(a); a.click(); a.remove();
-}
-function downloadOneWebp(i) { triggerDownloadBlob(webpQueue[i].blob, `${currentBranchId}_${webpQueue[i].baseName}.webp`); }
-async function download4Variants(i) {
-  const item = webpQueue[i];
-  for (const v of [
-    { tag:"wp", crop:0.015, filter:"brightness(1.02) contrast(1.03)" },
-    { tag:"tistory", crop:0.025, filter:"brightness(0.99) contrast(1.05) saturate(1.05)" },
-    { tag:"blogger", crop:0.032, filter:"brightness(1.03) saturate(0.97)" },
-    { tag:"naver", crop:0.020, filter:"brightness(1.01) contrast(1.04) hue-rotate(1deg)" }
-  ]) {
-    const out = await renderCanvasWebp(item.img, v.crop, v.filter, item.wm);
-    triggerDownloadBlob(out.blob, `${currentBranchId}_${v.tag}_${item.baseName}.webp`);
-    await new Promise(r => setTimeout(r, 250));
-  }
-}
-async function downloadAllWebp(four) {
-  if (!webpQueue.length) { showStatus("⚠️ 사진을 먼저 넣어주세요.", "err"); return; }
-  for (let i = 0; i < webpQueue.length; i++) {
-    if (four) await download4Variants(i);
-    else { downloadOneWebp(i); await new Promise(r => setTimeout(r, 250)); }
-  }
-  showStatus(`✅ 저장 요청 완료! (D:\\똑살마루\\이미지\\${currentBranchId}\\)`, "ok");
-}
-function clearWebpList() { webpQueue = []; renderWebpGrid(); }
 
-document.getElementById("todayLabel").textContent = getTodayInfo().full;
-selectBranch(currentBranchId);
-renderBranchSummary();
+$("btnSearchStock").addEventListener("click", async () => {
+  const bId = $("stockBranch").value;
+  const q = $("stockQuery").value.trim();
+  if (!q) { alert("검색어를 입력하세요."); return; }
+  const src = $("stockSource").value;
+  const grid = $("stockGrid");
+  grid.innerHTML = "";
+  setStatus("stockStatus", "무료 상업용 이미지 검색 중...");
+  const results = [];
+
+  try {
+    if (src === "all" || src === "pixabay") {
+      const pk = getBranchKey(bId, "pixabay");
+      if (pk) {
+        const r = await fetch(`https://pixabay.com/api/?key=${encodeURIComponent(pk)}&q=${encodeURIComponent(q)}&image_type=photo&per_page=12`);
+        const d = await r.json();
+        (d.hits || []).forEach(h => results.push({ thumb: h.webformatURL, full: h.largeImageURL, label: "Pixabay" }));
+      }
+    }
+    if (src === "all" || src === "pexels") {
+      const px = getBranchKey(bId, "pexels");
+      if (px) {
+        const r = await fetch(`https://api.pexels.com/v1/search?query=${encodeURIComponent(q)}&per_page=12`, {
+          headers: { Authorization: px }
+        });
+        const d = await r.json();
+        (d.photos || []).forEach(p => results.push({ thumb: p.src.medium, full: p.src.large, label: "Pexels" }));
+      }
+    }
+    if (!results.length) {
+      setStatus("stockStatus", "검색 결과가 없거나 ⑤번 탭에 Pixabay/Pexels API 키가 없습니다.");
+      return;
+    }
+    setStatus("stockStatus", `✅ ${results.length}장 검색 완료! [WebP 바로저장]을 누르면 새창 없이 바로 저장됩니다.`);
+    results.forEach((item, idx) => {
+      const card = document.createElement("div");
+      card.className = "media-card";
+      const img = document.createElement("img");
+      img.src = item.thumb;
+      img.crossOrigin = "anonymous";
+      const body = document.createElement("div");
+      body.className = "body";
+      const btnSave = document.createElement("button");
+      btnSave.className = "btn btn-sm btn-green";
+      btnSave.textContent = "⬇️ WebP 바로저장";
+      btnSave.addEventListener("click", () => downloadStockAsWebp(item.full, `${bId}_stock_${idx + 1}.webp`));
+      const btnSend = document.createElement("button");
+      btnSend.className = "btn btn-sm btn-outline";
+      btnSend.textContent = "④ 4종변형으로 보내기";
+      btnSend.addEventListener("click", () => sendUrlToWebpTab(item.full, `stock_${idx + 1}`));
+      body.innerHTML = `<span class="badge">${item.label}</span>`;
+      body.appendChild(btnSave);
+      body.appendChild(btnSend);
+      card.appendChild(img);
+      card.appendChild(body);
+      grid.appendChild(card);
+    });
+  } catch (e) {
+    setStatus("stockStatus", "❌ 검색 오류: " + e.message);
+  }
+});
+
+async function fetchImageToCanvas(url) {
+  const res = await fetch(url, { mode: "cors" });
+  const blob = await res.blob();
+  const bmp = await createImageBitmap(blob);
+  const c = document.createElement("canvas");
+  c.width = bmp.width; c.height = bmp.height;
+  c.getContext("2d").drawImage(bmp, 0, 0);
+  return c;
+}
+
+async function downloadStockAsWebp(url, filename) {
+  try {
+    const c = await fetchImageToCanvas(url);
+    c.toBlob(b => {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(b);
+      a.download = `[${$("stockBranch").value}]_${filename}`;
+      a.click();
+    }, "image/webp", 0.9);
+  } catch {
+    alert("해당 이미지 서버가 직접 변환을 막아 ④번 탭에 저장 후 넣어주세요.");
+  }
+}
+
+async function sendUrlToWebpTab(url, name) {
+  try {
+    const res = await fetch(url, { mode: "cors" });
+    const blob = await res.blob();
+    const file = new File([blob], `${name}.jpg`, { type: blob.type });
+    await processWebpFiles([file]);
+    switchMainTab("tab-webp");
+  } catch (e) {
+    alert("이미지 불러오기 실패: " + e.message);
+  }
+}
+
+$("btnOpenBing").addEventListener("click", () => window.open("https://www.bing.com/images/create", "_blank"));
+$("btnOpenFlow").addEventListener("click", () => window.open("https://labs.google/fx/tools/flow", "_blank"));
+$("btnOpenLummi").addEventListener("click", () => window.open("https://www.lummi.ai/", "_blank"));
+
+// ④ WebP 4종 변형 중복제거
+let webpItems = [];
+const dz = $("webpDropzone");
+dz.addEventListener("click", () => $("webpFileInput").click());
+dz.addEventListener("dragover", e => { e.preventDefault(); dz.classList.add("drag"); });
+dz.addEventListener("dragleave", () => dz.classList.remove("drag"));
+dz.addEventListener("drop", e => {
+  e.preventDefault();
+  dz.classList.remove("drag");
+  if (e.dataTransfer.files.length) processWebpFiles([...e.dataTransfer.files]);
+});
+$("webpFileInput").addEventListener("change", e => {
+  if (e.target.files.length) processWebpFiles([...e.target.files]);
+});
+
+const VARIANTS = [
+  { key: "wp", label: "워드프레스", crop: 0.015, filter: "brightness(1.02) contrast(1.03)" },
+  { key: "tistory", label: "티스토리", crop: 0.025, filter: "brightness(0.99) saturate(1.05)" },
+  { key: "blogger", label: "구글블로거", crop: 0.02, filter: "contrast(1.04) saturate(0.97)" },
+  { key: "naver", label: "네이버", crop: 0.03, filter: "brightness(1.03) saturate(1.06)" }
+];
+
+async function processWebpFiles(files) {
+  const wm = $("webpWatermark").value.trim();
+  for (const file of files) {
+    if (!file.type.startsWith("image/")) continue;
+    const bmp = await createImageBitmap(file);
+    const variants = [];
+    for (const v of VARIANTS) {
+      const c = document.createElement("canvas");
+      const sx = Math.round(bmp.width * v.crop);
+      const sy = Math.round(bmp.height * v.crop);
+      const sw = bmp.width - sx * 2;
+      const sh = bmp.height - sy * 2;
+      c.width = sw; c.height = sh;
+      const ctx = c.getContext("2d");
+      ctx.filter = v.filter;
+      ctx.drawImage(bmp, sx, sy, sw, sh, 0, 0, sw, sh);
+      ctx.filter = "none";
+      if (wm) {
+        ctx.font = `bold ${Math.max(14, Math.round(sw * 0.022))}px sans-serif`;
+        ctx.fillStyle = "rgba(255,255,255,0.68)";
+        ctx.strokeStyle = "rgba(0,0,0,0.45)";
+        ctx.lineWidth = 3;
+        const x = sw - ctx.measureText(wm).width - 16;
+        const y = sh - 16;
+        ctx.strokeText(wm, x, y);
+        ctx.fillText(wm, x, y);
+      }
+      const blob = await new Promise(r => c.toBlob(r, "image/webp", 0.9));
+      variants.push({ ...v, blob, url: URL.createObjectURL(blob) });
+    }
+    webpItems.push({ name: file.name, variants });
+  }
+  renderWebpGrid();
+}
+
+function renderWebpGrid() {
+  const grid = $("webpGrid");
+  grid.innerHTML = "";
+  const bId = $("webpBranch").value;
+  const prefix = ($("webpPrefix").value || "img").trim();
+  webpItems.forEach((item, idx) => {
+    item.variants.forEach(v => {
+      const card = document.createElement("div");
+      card.className = "media-card";
+      const fname = `[${bId}]_${prefix}${idx + 1}_${v.key}.webp`;
+      card.innerHTML = `<img src="${v.url}" /><div class="body"><strong>${v.label}</strong><span class="muted">${fname}</span></div>`;
+      const btn = document.createElement("button");
+      btn.className = "btn btn-sm";
+      btn.textContent = "⬇️ 저장";
+      btn.addEventListener("click", () => triggerDownload(v.url, fname));
+      card.querySelector(".body").appendChild(btn);
+      grid.appendChild(card);
+    });
+  });
+}
+
+function triggerDownload(url, filename) {
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  a.click();
+}
+
+$("btnDownloadAllWebp").addEventListener("click", async () => {
+  const bId = $("webpBranch").value;
+  const prefix = ($("webpPrefix").value || "img").trim();
+  for (let i = 0; i < webpItems.length; i++) {
+    for (const v of webpItems[i].variants) {
+      triggerDownload(v.url, `[${bId}]_${prefix}${i + 1}_${v.key}.webp`);
+      await new Promise(r => setTimeout(r, 180));
+    }
+  }
+});
+
+$("btnClearWebp").addEventListener("click", () => { webpItems = []; renderWebpGrid(); });
+
+// ⑤ API 키 저장
+$("btnSaveKeys").addEventListener("click", () => {
+  const data = {};
+  document.querySelectorAll("#settingsList input[data-b]").forEach(inp => {
+    const b = inp.dataset.b, k = inp.dataset.k;
+    if (!data[b]) data[b] = {};
+    data[b][k] = inp.value.trim();
+  });
+  localStorage.setItem("ttok_branch_keys", JSON.stringify(data));
+  setStatus("settingsStatus", "✅ 모든 호점 API 키가 안전하게 저장되었습니다!");
+});
+
+// 탭 전환
+function switchMainTab(tabId) {
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tabId));
+  document.querySelectorAll(".panel").forEach(p => p.classList.toggle("active", p.id === tabId));
+}
+document.querySelectorAll(".tab-btn").forEach(b => b.addEventListener("click", () => switchMainTab(b.dataset.tab)));
+document.querySelectorAll("#outSubtabs .subtab-btn").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll("#outSubtabs .subtab-btn").forEach(x => x.classList.remove("active"));
+  b.classList.add("active");
+  document.querySelectorAll(".subpanel").forEach(p => p.classList.remove("active"));
+  $("sub_" + b.dataset.sub).classList.add("active");
+  updateCharCount();
+}));
+$("wBranch").addEventListener("change", syncWriterBranch);
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[m]));
+}
+
+initSelects();
 </script>
 </body>
 </html>
