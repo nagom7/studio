@@ -229,7 +229,6 @@
     <span class="badge" style="background:#1e293b;color:#38bdf8;">2026 기준 · 제휴/YMYL 안전모듈</span>
   </div>
 </header>
-
 <div class="container">
   <div class="tabs">
     <button class="tab-btn active" data-tab="tab-topics">① 주제 10개 뽑기</button>
@@ -238,7 +237,6 @@
     <button class="tab-btn" data-tab="tab-webp">④ 이미지 WebP 중복제거 (4종변형)</button>
     <button class="tab-btn" data-tab="tab-settings">⑤ API 키 (처음 1번만)</button>
   </div>
-
   <!-- ① 주제 10개 뽑기 -->
   <section id="tab-topics" class="panel active">
     <div class="card">
@@ -269,7 +267,6 @@
       <div id="topicList" style="margin-top:14px;"></div>
     </div>
   </section>
-
   <!-- ② 글 생성 -->
   <section id="tab-writer" class="panel">
     <div class="card">
@@ -292,7 +289,6 @@
           <select id="wCategory"></select>
         </div>
       </div>
-
       <div class="grid-2" style="margin-top:10px;">
         <div>
           <label>글 주제 / 제목 키워드</label>
@@ -303,12 +299,10 @@
           <input type="text" id="wLink" placeholder="https://..." />
         </div>
       </div>
-
       <div style="margin-top:10px;">
         <label>핵심 메모 / 내 경험 / 사실 근거 (선택 - 적을수록 정확해집니다)</label>
         <textarea id="wMemo" style="min-height:70px;" placeholder="예: 신청 기간, 금액, 공식 사이트, 직접 겪은 팁 등 (확인 안 된 사실은 AI가 지어내지 않도록 금지됨)"></textarea>
       </div>
-
       <details id="benchDetails">
         <summary>🔍 [선택] 경쟁 인기글 벤치마킹 / 기사 재가공 원문 붙여넣기 (확장프로그램 스크랩 결과)</summary>
         <div class="grid-2" style="margin-top:10px;">
@@ -322,14 +316,12 @@
           </div>
         </div>
       </details>
-
       <div class="row" style="margin-top:14px;">
         <button class="btn btn-coral" id="btnOneClick">⚡ 1클릭 완성 (초안→장문확장→인간미)</button>
         <button class="btn" id="btnGenDraft">📝 1단계: 플랫폼별 초안 생성</button>
         <button class="btn btn-green" id="btnHumanize">🧑 인간미 다듬기 (순차)</button>
         <button class="btn btn-dark" id="btnDownloadJson">💾 JSON 저장 (D:\똑살마루 자동분류)</button>
       </div>
-
       <!-- 장문 확장 전용 박스 -->
       <div style="margin-top:12px; padding:12px; border:1px solid #bfdbfe; background:#eff6ff; border-radius:10px;">
         <div class="row" style="justify-content:space-between; margin-bottom:8px;">
@@ -362,13 +354,11 @@
           <button class="btn btn-outline" id="btnContinueCut">✍️ 끝이 끊긴 글 자연스럽게 이어쓰기</button>
         </div>
       </div>
-
       <div id="writerStatus" class="status-box">
         <div id="writerStatusText">준비 중...</div>
         <div class="progress-wrap"><div id="writerProgress" class="progress-bar"></div></div>
       </div>
     </div>
-
     <!-- 생성 결과 카드 -->
     <div class="card">
       <div class="row" style="justify-content:space-between;">
@@ -379,7 +369,6 @@
           </label>
         </div>
       </div>
-
       <div class="grid-2" style="margin-top:10px;">
         <div><label>SEO 제목 (seo_title)</label><input type="text" id="out_seo_title" /></div>
         <div><label>메인 키워드 (main_keyword)</label><input type="text" id="out_main_keyword" /></div>
@@ -390,7 +379,6 @@
         <label>메타 설명 (meta_description, 90~150자)</label>
         <input type="text" id="out_meta_description" />
       </div>
-
       <div class="subtabs" id="outSubtabs">
         <button class="subtab-btn active" data-sub="wordpress_seo">워드프레스</button>
         <button class="subtab-btn" data-sub="tistory_blogger">티스토리·블로거</button>
@@ -406,16 +394,13 @@
         <button class="subtab-btn" data-sub="image_plan">이미지 슬롯 프롬프트</button>
         <button class="subtab-btn" data-sub="video_music_prompt">영상·BGM 프롬프트</button>
       </div>
-
       <div class="row" style="margin-bottom:6px;">
         <button class="btn btn-sm btn-outline" id="btnCopyCurrent">📋 현재 탭 텍스트 복사</button>
         <span class="char-counter" id="currentCharCount">0자 (공백제외 0자)</span>
       </div>
-
       <div id="subpanelsWrap"></div>
     </div>
   </section>
-
   <!-- ③ 무료 이미지 검색 -->
   <section id="tab-stock" class="panel">
     <div class="card">
@@ -458,7 +443,6 @@
       <div id="stockGrid" class="stock-grid"></div>
     </div>
   </section>
-
   <!-- ④ 이미지 WebP 중복제거 -->
   <section id="tab-webp" class="panel">
     <div class="card">
@@ -489,7 +473,6 @@
       <div id="webpGrid" class="webp-grid"></div>
     </div>
   </section>
-
   <!-- ⑤ API 키 설정 -->
   <section id="tab-settings" class="panel">
     <div class="card">
@@ -503,7 +486,6 @@
     </div>
   </section>
 </div>
-
 <script>
 const BRANCHES = [
   {
@@ -531,13 +513,11 @@ const BRANCHES = [
     cats: ["daily-musthaves","smart-items","reviews-comparisons","benefits-services","digital-deals","꿀팁모음","생활맥가이버"]
   }
 ];
-
 const OUTPUT_KEYS = [
   "wordpress_seo","tistory_blogger","naver_blog","naver_home",
   "naver_cafe","daum_cafe","naver_band","card_news",
   "shorts_script","sns_short","sales_copy","image_plan","video_music_prompt"
 ];
-
 const MASTER_RULES = `
 [필수 콘텐츠 규칙 - 2026년 현재 기준]
 1. 마크다운 기호(#, ##, ###, **, __, 백틱) 절대 사용 금지!
@@ -554,12 +534,9 @@ const MASTER_RULES = `
 6. 사실 검증: 사용자가 적지 않은 개인 경험/수치는 지어내지 말고, 확인 필요한 최신 수치는 "공식 안내 기준 확인 필요"로 표기.
 7. 문장이 중간에 끊기지 않도록 반드시 끝인사(결론)까지 완결할 것.
 `;
-
 window.addEventListener("dragover", e => e.preventDefault());
 window.addEventListener("drop", e => e.preventDefault());
-
 const $ = id => document.getElementById(id);
-
 function loadAllKeys() {
   try { return JSON.parse(localStorage.getItem("ttok_branch_keys") || "{}"); }
   catch { return {}; }
@@ -572,7 +549,6 @@ function getBranchKey(branchId, type) {
   }
   return "";
 }
-
 function initSelects() {
   ["topicBranch","wBranch","stockBranch","webpBranch"].forEach(id => {
     const el = $(id);
@@ -584,7 +560,6 @@ function initSelects() {
       el.appendChild(opt);
     });
   });
-
   const wrap = $("subpanelsWrap");
   wrap.innerHTML = "";
   OUTPUT_KEYS.forEach((k, idx) => {
@@ -601,12 +576,10 @@ function initSelects() {
     div.appendChild(ta);
     wrap.appendChild(div);
   });
-
   renderSettings();
   syncWriterBranch();
   syncQuickStockChips();
 }
-
 function syncWriterBranch() {
   const bId = $("wBranch").value;
   const b = BRANCHES.find(x => x.id === bId) || BRANCHES[0];
@@ -620,7 +593,6 @@ function syncWriterBranch() {
   });
   $("chkYmyl").checked = !!b.ymylDefault;
 }
-
 function renderSettings() {
   const all = loadAllKeys();
   const list = $("settingsList");
@@ -640,7 +612,6 @@ function renderSettings() {
     list.appendChild(card);
   });
 }
-
 function setStatus(boxId, text, pct) {
   const box = $(boxId);
   box.classList.add("show");
@@ -651,19 +622,16 @@ function setStatus(boxId, text, pct) {
     box.textContent = text;
   }
 }
-
 function getActiveOutKey() {
   const active = document.querySelector("#outSubtabs .subtab-btn.active");
   return active ? active.dataset.sub : "wordpress_seo";
 }
-
 function updateCharCount() {
   const key = getActiveOutKey();
   const val = ($("out_" + key)?.value || "");
   const noSpace = val.replace(/\s+/g, "").length;
   $("currentCharCount").textContent = `현재 탭: ${val.length.toLocaleString()}자 (공백제외 ${noSpace.toLocaleString()}자)`;
 }
-
 async function callGemini(branchId, prompt, expectJson = false) {
   const key = getBranchKey(branchId, "gemini");
   if (!key) throw new Error(`${branchId} Gemini API 키를 ⑤번 탭에서 먼저 저장해주세요.`);
@@ -676,7 +644,6 @@ async function callGemini(branchId, prompt, expectJson = false) {
       ...(expectJson ? { responseMimeType: "application/json" } : {})
     }
   };
-
   let lastErr = null;
   for (let attempt = 1; attempt <= 3; attempt++) {
     try {
@@ -701,14 +668,12 @@ async function callGemini(branchId, prompt, expectJson = false) {
   }
   throw lastErr;
 }
-
 function stripMarkdownNoise(str) {
   return str
     .replace(/^```json\s*/i, "").replace(/^```\s*/i, "").replace(/```\s*$/i, "")
     .replace(/\*\*(.*?)\*\*/g, "$1")
     .trim();
 }
-
 // 본문 첫 줄에 "제목: ..." 또는 SEO 제목이 중복으로 들어온 경우 자동 제거
 function cleanBodyTitlePrefix(text) {
   let lines = String(text || "").replace(/\r\n/g, "\n").split("\n");
@@ -719,7 +684,6 @@ function cleanBodyTitlePrefix(text) {
   }
   return lines.join("\n").trim();
 }
-
 function safeParseJson(raw) {
   let s = raw.replace(/^```json\s*/i, "").replace(/^```\s*/i, "").replace(/```\s*$/i, "").trim();
   const first = s.indexOf("{");
@@ -734,7 +698,6 @@ function safeParseJson(raw) {
     try { return JSON.parse(fixed); } catch { return {}; }
   }
 }
-
 function parseDelimitedSections(raw, keys) {
   const result = {};
   const text = String(raw || "");
@@ -750,7 +713,6 @@ function parseDelimitedSections(raw, keys) {
   });
   return result;
 }
-
 function extraSafetyRules() {
   const mode = $("wMode").value;
   const ymyl = $("chkYmyl").checked;
@@ -773,7 +735,6 @@ function extraSafetyRules() {
   }
   return rules;
 }
-
 function buildContextPrompt() {
   const b = BRANCHES.find(x => x.id === $("wBranch").value);
   return `호점: ${b.id} ${b.name} (${b.domain})
@@ -787,7 +748,6 @@ function buildContextPrompt() {
 ${MASTER_RULES}
 ${extraSafetyRules()}`;
 }
-
 // ① 주제 10개 생성
 $("btnGenTopics").addEventListener("click", async () => {
   const bId = $("topicBranch").value;
@@ -830,14 +790,12 @@ $("btnGenTopics").addEventListener("click", async () => {
     setStatus("topicStatus", "❌ 오류: " + e.message);
   }
 });
-
 // ② 완전 분리 순차 생성
 async function runSplitDraft() {
   const topic = $("wTopic").value.trim();
   if (!topic) { alert("주제를 먼저 입력해주세요."); return false; }
   const bId = $("wBranch").value;
   const ctx = buildContextPrompt();
-
   setStatus("writerStatus", "1/6 SEO 제목·키워드·태그·메타설명 생성 중...", 10);
   const pMeta = `${ctx}
 위 정보에 맞는 짧은 SEO 메타정보만 JSON으로 답해줘.
@@ -849,9 +807,7 @@ async function runSplitDraft() {
   $("out_sub_keywords").value = dMeta.sub_keywords || "";
   $("out_meta_description").value = dMeta.meta_description || "";
   $("out_tags").value = dMeta.tags || "";
-
   const noTitleRule = `참고할 글 제목은 "${seoTitle}" 입니다. 단, 본문 첫 줄에 "제목:" 이나 글 제목을 절대 적지 말고 바로 도입부 첫 문장부터 시작하세요.`;
-
   setStatus("writerStatus", "2/6 워드프레스 SEO 장문 생성 중...", 25);
   const pWp = `${ctx}
 ${noTitleRule}
@@ -860,7 +816,6 @@ ${noTitleRule}
 - 마지막 결론 문장까지 완결할 것.`;
   $("out_wordpress_seo").value = cleanBodyTitlePrefix(await ensureNotCut(bId, await callGemini(bId, pWp, false)));
   updateCharCount();
-
   setStatus("writerStatus", "3/6 티스토리·구글블로거 전용 글 생성 중...", 45);
   const pTis = `${ctx}
 ${noTitleRule}
@@ -869,7 +824,6 @@ ${noTitleRule}
 - 공백포함 2,600~3,400자, 8단 뼈대(■ 소제목 6개 이상, > 인용구 2개, | 표 |, ✔ 체크리스트, Q&A 4개, [📷 이미지 1~4 | Alt: ...], 👉 바로가기 안내) 포함.
 - 마지막 결론 문장까지 완결할 것.`;
   $("out_tistory_blogger").value = cleanBodyTitlePrefix(await ensureNotCut(bId, await callGemini(bId, pTis, false)));
-
   setStatus("writerStatus", "4/6 네이버 블로그(일반용) 생성 중...", 65);
   const pNav = `${ctx}
 ${noTitleRule}
@@ -878,7 +832,6 @@ ${noTitleRule}
 - 공백포함 2,500~3,300자, ■ 소제목 6개 이상, > 핵심인용박스 2개, | 비교표 |, ✔ 체크리스트, Q&A 4개, [📷 이미지 1~5 | Alt: ...] 포함.
 - 마지막 결론까지 완결할 것.`;
   $("out_naver_blog").value = cleanBodyTitlePrefix(await ensureNotCut(bId, await callGemini(bId, pNav, false)));
-
   setStatus("writerStatus", "5/6 네이버 블로그(홈판 피드용) 생성 중...", 80);
   const pHome = `${ctx}
 ${noTitleRule}
@@ -886,56 +839,43 @@ ${noTitleRule}
 - 첫 3줄 안에 궁금증·공감 후킹을 강하게 넣고, 10초 요약 박스(>)와 한눈에 보는 표(| |), 짧은 호흡 문단으로 체류시간을 끌어올릴 것.
 - 공백포함 2,200~3,000자, ■ 소제목 6개, > 박스 3개, [📷 이미지 1~5 | Alt: ...], Q&A 3~5개, 마지막 행동 유도까지 완결.`;
   $("out_naver_home").value = cleanBodyTitlePrefix(await ensureNotCut(bId, await callGemini(bId, pHome, false)));
-
   setStatus("writerStatus", "6/6 카페·밴드·카드뉴스·쇼츠·이미지 프롬프트 생성 중...", 92);
   const commKeys = ["naver_cafe","daum_cafe","naver_band","card_news","shorts_script","sns_short","sales_copy","image_plan","video_music_prompt"];
   const pComm = `${ctx}
 참고 제목: ${seoTitle}
 아래 9개 구분자([[[]]])를 정확히 지켜서 순수 텍스트로 각각 작성해줘 (JSON 사용 금지, 마크다운 # ** 금지):
-
 [[[naver_cafe]]]
 네이버 카페 1·2호용 정보공유 + 댓글 질문 유도 글 (이미지 2~3장 자리표시)
-
 [[[daum_cafe]]]
 다음 카페용 핵심 요약 + 체크리스트 글 (이미지 1~3장 자리표시)
-
 [[[naver_band]]]
 네이버 밴드용 인사 + 핵심 5줄 + 바로가기 글 (이미지 1~2장 자리표시)
-
 [[[card_news]]]
 인스타/스레드 5장 카드뉴스 (1장 표지 ~ 5장 CTA, 각 슬라이드 제목+본문)
-
 [[[shorts_script]]]
 40~55초 쇼츠/릴스 대본 (훅 3초→핵심 3가지→마무리 CTA, 한국어 + 일본 뉴스/쇼핑 활용 팁 포함)
-
 [[[sns_short]]]
 스레드/X/SNS 짧은 글 2종
-
 [[[sales_copy]]]
 제휴·렌탈·상품 소개 카피 (금지어 제외, 시점/옵션 유의 포함)
-
 [[[image_plan]]]
 1번 썸네일 ~ 5번 본문용까지 각 슬롯별로 반드시 아래 줄 형식을 지켜서 작성:
 [슬롯 1 - 썸네일]
 한글설명: ...
 스톡검색어: 2~4단어 영어 키워드 (예: korean cafe mobile payment)
 AI프롬프트: 상세한 영어 이미지 생성 프롬프트
-
 [[[video_music_prompt]]]
 쇼츠용 AI 영상 프롬프트(Google Flow/Pika용) + Muse AI BGM 프롬프트`;
-
   const rawComm = await callGemini(bId, pComm, false);
   const parsedComm = parseDelimitedSections(rawComm, commKeys);
   commKeys.forEach(k => {
     $("out_" + k).value = parsedComm[k] || "";
   });
-
   syncQuickStockChips();
   updateCharCount();
   setStatus("writerStatus", "✅ 전체 플랫폼 초안 생성 완료! (제목 중복 제거 + 6단계 분할 생성됨)", 100);
   return true;
 }
-
 async function ensureNotCut(branchId, text) {
   const t = (text || "").trim();
   if (!t) return t;
@@ -950,13 +890,11 @@ async function ensureNotCut(branchId, text) {
     return t;
   }
 }
-
 async function expandSingleField(key, targetLen, extraReq) {
   const bId = $("wBranch").value;
   const existing = cleanBodyTitlePrefix($("out_" + key).value || "");
   if (!existing) return;
   if (existing.length >= targetLen && !extraReq) return;
-
   const prompt = `${MASTER_RULES}
 ${extraSafetyRules()}
 [장문 확장 작업 - 매우 중요]
@@ -965,12 +903,9 @@ ${extraSafetyRules()}
 ${extraReq ? `[사용자 추가 반영 요청]: ${extraReq}` : ""}
 - 본문 첫 줄에 "제목:" 적지 말 것. 순수 텍스트만 출력할 것 (JSON 금지).
 - 절대 기존 글보다 짧아지거나 중간에 끊기면 안 됨.
-
 [기존 글]
 ${existing}`;
-
   let expanded = cleanBodyTitlePrefix(await ensureNotCut(bId, await callGemini(bId, prompt, false)));
-
   if (expanded.length < existing.length * 0.95) {
     const addPrompt = `${MASTER_RULES}
 아래 글에 이어서, 아직 부족한 실전 사례 2가지, 세부 주의사항 표, 자주 묻는 질문(Q&A) 3개, 마무리 요약을 추가로 작성해줘 (기존 글 반복 금지, 순수 텍스트만):\n\n${existing.slice(-1000)}`;
@@ -983,7 +918,6 @@ ${existing}`;
   }
   updateCharCount();
 }
-
 async function humanizeSingleField(key) {
   const bId = $("wBranch").value;
   const existing = cleanBodyTitlePrefix($("out_" + key).value || "");
@@ -992,7 +926,6 @@ async function humanizeSingleField(key) {
 아래 글의 정보·표·체크리스트·[📷 이미지] 표시·분량(${existing.length}자 이상)은 그대로 유지하면서,
 AI 특유의 딱딱한 번역투나 기계적인 반복 어미만 사람이 직접 조사해서 정리해 주는 자연스러운 한국어 톤으로 다듬어줘.
 - 첫 줄에 "제목:" 적지 말 것. 글자수를 줄이지 말 것. 순수 텍스트만 출력할 것.
-
 [원본]
 ${existing}`;
   let polished = cleanBodyTitlePrefix(await ensureNotCut(bId, await callGemini(bId, prompt, false)));
@@ -1001,9 +934,7 @@ ${existing}`;
   }
   updateCharCount();
 }
-
 $("btnGenDraft").addEventListener("click", () => runSplitDraft().catch(e => setStatus("writerStatus", "❌ 오류: " + e.message, 0)));
-
 $("btnExpandSafe").addEventListener("click", async () => {
   const scope = $("expandScope").value;
   const targetLen = Number($("expandTargetLen").value) || 3500;
@@ -1011,7 +942,6 @@ $("btnExpandSafe").addEventListener("click", async () => {
   const targets = scope === "all_blogs"
     ? ["wordpress_seo","tistory_blogger","naver_blog","naver_home"]
     : [getActiveOutKey()];
-
   try {
     for (let i = 0; i < targets.length; i++) {
       setStatus("writerStatus", `글자수 안전 확장 중 (${i + 1}/${targets.length}): ${targets[i]} → 목표 ${targetLen}자+`, Math.round(((i + 0.5) / targets.length) * 100));
@@ -1022,7 +952,6 @@ $("btnExpandSafe").addEventListener("click", async () => {
     setStatus("writerStatus", "❌ 확장 오류: " + e.message, 0);
   }
 });
-
 $("btnContinueCut").addEventListener("click", async () => {
   const key = getActiveOutKey();
   const existing = ($("out_" + key).value || "").trim();
@@ -1031,7 +960,6 @@ $("btnContinueCut").addEventListener("click", async () => {
   try {
     const prompt = `${MASTER_RULES}
 아래 글이 마지막 부분에서 끊겼거나 내용이 더 필요합니다. 앞부분을 반복하지 말고 마지막 문장 바로 뒤부터 자연스럽게 이어서 나머지 본문·Q&A·결론까지 완결해줘 (순수 텍스트만):
-
 ${existing.slice(-1500)}`;
     const tail = await ensureNotCut($("wBranch").value, await callGemini($("wBranch").value, prompt, false));
     $("out_" + key).value = existing + "\n\n" + tail;
@@ -1041,7 +969,6 @@ ${existing.slice(-1500)}`;
     setStatus("writerStatus", "❌ 오류: " + e.message, 0);
   }
 });
-
 $("btnHumanize").addEventListener("click", async () => {
   const targets = ["wordpress_seo","tistory_blogger","naver_blog","naver_home"];
   try {
@@ -1054,7 +981,6 @@ $("btnHumanize").addEventListener("click", async () => {
     setStatus("writerStatus", "❌ 오류: " + e.message, 0);
   }
 });
-
 $("btnOneClick").addEventListener("click", async () => {
   try {
     const ok = await runSplitDraft();
@@ -1074,7 +1000,6 @@ $("btnOneClick").addEventListener("click", async () => {
     setStatus("writerStatus", "❌ 1클릭 오류: " + e.message, 0);
   }
 });
-
 $("btnDownloadJson").addEventListener("click", () => {
   const bId = $("wBranch").value;
   const b = BRANCHES.find(x => x.id === bId);
@@ -1108,20 +1033,17 @@ $("btnDownloadJson").addEventListener("click", () => {
   a.download = `[${bId}]_${safeTitle}.json`;
   a.click();
 });
-
 $("btnCopyCurrent").addEventListener("click", async () => {
   const val = $("out_" + getActiveOutKey()).value;
   await navigator.clipboard.writeText(val);
   alert("현재 탭 글이 복사되었습니다.");
 });
-
 // ③ 무료 이미지 슬롯 빠른 검색 연동 (항상 버튼이 나오도록 강화)
 function syncQuickStockChips() {
   const wrap = $("stockQuickChips");
   wrap.innerHTML = "";
   const plan = ($("out_image_plan")?.value || "").trim();
   if ($("stockPlanPreview")) $("stockPlanPreview").value = plan;
-
   const candidates = [];
   // 1) "스톡검색어:" 줄 우선 추출
   const stockLines = [...plan.matchAll(/스톡검색어\s*[:：]\s*([^\n\r]+)/g)];
@@ -1129,7 +1051,6 @@ function syncQuickStockChips() {
     const clean = m[1].replace(/[^A-Za-z0-9가-힣 ,-]/g, "").trim();
     if (clean && !candidates.includes(clean)) candidates.push(clean);
   });
-
   // 2) 일반 영어 프롬프트에서 핵심 검색어 추출 (단어 4개까지만)
   if (!candidates.length && plan) {
     const engMatches = plan.match(/[A-Za-z][A-Za-z0-9 ,-]{4,80}/g) || [];
@@ -1139,18 +1060,15 @@ function syncQuickStockChips() {
       if (shortQ.length >= 4 && !candidates.includes(shortQ)) candidates.push(shortQ);
     });
   }
-
   // 3) 메인 키워드 / 주제도 추가
   const kw = ($("out_main_keyword")?.value || "").trim();
   const topic = ($("wTopic")?.value || "").trim();
   if (kw && !candidates.includes(kw)) candidates.push(kw);
   else if (topic && !candidates.includes(topic)) candidates.push(topic);
-
   if (!candidates.length) {
     wrap.innerHTML = `<span class="muted">②번 탭에서 먼저 글을 생성하면 1~5번 이미지 슬롯 검색 버튼이 자동으로 생깁니다.</span>`;
     return;
   }
-
   candidates.slice(0, 7).forEach((q, idx) => {
     const btn = document.createElement("button");
     btn.className = "btn btn-sm btn-outline";
@@ -1162,7 +1080,6 @@ function syncQuickStockChips() {
     wrap.appendChild(btn);
   });
 }
-
 $("btnSearchStock").addEventListener("click", async () => {
   const bId = $("stockBranch").value;
   const q = $("stockQuery").value.trim();
@@ -1172,7 +1089,6 @@ $("btnSearchStock").addEventListener("click", async () => {
   grid.innerHTML = "";
   setStatus("stockStatus", `[${q}] 무료 상업용 이미지 검색 중...`);
   const results = [];
-
   try {
     if (src === "all" || src === "pixabay") {
       const pk = getBranchKey(bId, "pixabay");
@@ -1224,7 +1140,6 @@ $("btnSearchStock").addEventListener("click", async () => {
     setStatus("stockStatus", "❌ 검색 오류: " + e.message);
   }
 });
-
 async function fetchImageToCanvas(url) {
   const res = await fetch(url, { mode: "cors" });
   const blob = await res.blob();
@@ -1234,7 +1149,6 @@ async function fetchImageToCanvas(url) {
   c.getContext("2d").drawImage(bmp, 0, 0);
   return c;
 }
-
 async function downloadStockAsWebp(url, filename) {
   try {
     const c = await fetchImageToCanvas(url);
@@ -1248,7 +1162,6 @@ async function downloadStockAsWebp(url, filename) {
     alert("해당 이미지 서버가 직접 변환을 막아 ④번 탭에 저장 후 넣어주세요.");
   }
 }
-
 async function sendUrlToWebpTab(url, name) {
   try {
     const res = await fetch(url, { mode: "cors" });
@@ -1260,11 +1173,9 @@ async function sendUrlToWebpTab(url, name) {
     alert("이미지 불러오기 실패: " + e.message);
   }
 }
-
 $("btnOpenBing").addEventListener("click", () => window.open("https://www.bing.com/images/create", "_blank"));
 $("btnOpenFlow").addEventListener("click", () => window.open("https://labs.google/fx/tools/flow", "_blank"));
 $("btnOpenLummi").addEventListener("click", () => window.open("https://www.lummi.ai/", "_blank"));
-
 // ④ WebP 4종 변형 중복제거
 let webpItems = [];
 const dz = $("webpDropzone");
@@ -1279,14 +1190,12 @@ dz.addEventListener("drop", e => {
 $("webpFileInput").addEventListener("change", e => {
   if (e.target.files.length) processWebpFiles([...e.target.files]);
 });
-
 const VARIANTS = [
   { key: "wp", label: "워드프레스", crop: 0.015, filter: "brightness(1.02) contrast(1.03)" },
   { key: "tistory", label: "티스토리", crop: 0.025, filter: "brightness(0.99) saturate(1.05)" },
   { key: "blogger", label: "구글블로거", crop: 0.02, filter: "contrast(1.04) saturate(0.97)" },
   { key: "naver", label: "네이버", crop: 0.03, filter: "brightness(1.03) saturate(1.06)" }
 ];
-
 async function processWebpFiles(files) {
   const wm = $("webpWatermark").value.trim();
   for (const file of files) {
@@ -1321,7 +1230,6 @@ async function processWebpFiles(files) {
   }
   renderWebpGrid();
 }
-
 function renderWebpGrid() {
   const grid = $("webpGrid");
   grid.innerHTML = "";
@@ -1342,14 +1250,12 @@ function renderWebpGrid() {
     });
   });
 }
-
 function triggerDownload(url, filename) {
   const a = document.createElement("a");
   a.href = url;
   a.download = filename;
   a.click();
 }
-
 $("btnDownloadAllWebp").addEventListener("click", async () => {
   const bId = $("webpBranch").value;
   const prefix = ($("webpPrefix").value || "img").trim();
@@ -1360,9 +1266,7 @@ $("btnDownloadAllWebp").addEventListener("click", async () => {
     }
   }
 });
-
 $("btnClearWebp").addEventListener("click", () => { webpItems = []; renderWebpGrid(); });
-
 $("btnSaveKeys").addEventListener("click", () => {
   const data = {};
   document.querySelectorAll("#settingsList input[data-b]").forEach(inp => {
@@ -1373,7 +1277,6 @@ $("btnSaveKeys").addEventListener("click", () => {
   localStorage.setItem("ttok_branch_keys", JSON.stringify(data));
   setStatus("settingsStatus", "✅ 모든 호점 API 키가 안전하게 저장되었습니다!");
 });
-
 function switchMainTab(tabId) {
   document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tabId));
   document.querySelectorAll(".panel").forEach(p => p.classList.toggle("active", p.id === tabId));
@@ -1388,11 +1291,9 @@ document.querySelectorAll("#outSubtabs .subtab-btn").forEach(b => b.addEventList
   updateCharCount();
 }));
 $("wBranch").addEventListener("change", syncWriterBranch);
-
 function escapeHtml(s) {
   return String(s).replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[m]));
 }
-
 initSelects();
 </script>
 </body>
